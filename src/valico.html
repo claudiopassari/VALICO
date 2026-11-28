@@ -343,6 +343,19 @@ html[data-gr="1"] .row.grp .c{background-image:linear-gradient(color-mix(in srgb
 html[data-er="1"] .trow.emp{border-bottom-color:var(--line)}
 html[data-er="1"] .trow.emp:nth-child(even){background:var(--stripe)}
 #tlBody{overscroll-behavior:contain}
+.rmview{display:none}
+html[data-kind="roadmap"]{--tl-head:calc(var(--tlr)*2)}
+html[data-kind="roadmap"] #pTimeline #tlHead,html[data-kind="roadmap"] #pTimeline #tlBody,html[data-kind="roadmap"] #pTimeline .zoombar,html[data-kind="roadmap"] #pTimeline #scTl{display:none}
+html[data-kind="roadmap"] .rmview{display:block;flex:1 1 0;min-height:0;overflow:auto;scrollbar-gutter:stable;background:var(--panel);-webkit-user-select:none;user-select:none}
+.rmview svg{display:block}
+.rmview .rm-sym{cursor:pointer}
+.rmview circle.rm-sym.sel{stroke:var(--accent);stroke-width:3}
+.rmview rect.rm-sym.sel{stroke:var(--accent);stroke-width:2.5}
+.rmview text.rm-sym.sel{text-decoration:underline}
+.rmview line.rm-sym.sel{stroke-opacity:1;stroke-width:2}
+.rmempty{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;height:100%;min-height:160px;padding:24px;color:var(--muted);font-size:calc(13px*var(--k))}
+.rmempty b{color:var(--text);font-size:calc(14px*var(--k))}
+.rmx{display:none!important}
 *::-webkit-scrollbar{width:12px;height:12px}
 *::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}
 *::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 42%,transparent);border-radius:6px;border:3px solid transparent;background-clip:padding-box}
@@ -618,7 +631,7 @@ dialog::backdrop{background:rgba(0,0,0,.38)}
 .ptin{height:calc(26px*var(--k));border:1px solid var(--accent);border-radius:8px;padding:0 8px;background:var(--panel);outline:none;box-shadow:0 0 0 3px var(--accent2);font-weight:600;min-width:20ch}
 #pTimeline .phead h2{flex:none;white-space:nowrap}
 #tlCmds{min-width:0}
-.icmds{align-items:center}.tcap{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);flex:none}.tcap:not(:has(> :not(.ov))){display:none}.tcap .tbtn{border-radius:8px}.tcap .seg{background:transparent;margin:0}.tcap .seg:has(button[data-lv]),.tcap .seg:has(button[data-vk="groupMode"]){gap:0;padding:1px}.tcap .seg button[data-lv]{padding:4px 2px;min-width:calc(17px*var(--k));text-align:center}.tcap .seg button[data-vk="groupMode"]{padding:4px 3px}.tcap:has(> .seg button[data-lv]){gap:0}.vgap{width:8px;flex:none}.vgap.far{margin-left:auto;min-width:18px}#tlCmds{flex:1;overflow:hidden;gap:0}#pTimeline .phead .sp{display:none}#itemCmds{gap:8px}.phead .vsep{background:var(--muted);opacity:.4}
+.icmds{align-items:center}.tcap{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);flex:none}.tcap:not(:has(> :not(.ov,.rmx))){display:none}.tcap .tbtn{border-radius:8px}.tcap .seg{background:transparent;margin:0}.tcap .seg:has(button[data-lv]),.tcap .seg:has(button[data-vk="groupMode"]){gap:0;padding:1px}.tcap .seg button[data-lv]{padding:4px 2px;min-width:calc(17px*var(--k));text-align:center}.tcap .seg button[data-vk="groupMode"]{padding:4px 3px}.tcap:has(> .seg button[data-lv]){gap:0}.vgap{width:8px;flex:none}.vgap.far{margin-left:auto;min-width:18px}#tlCmds{flex:1;overflow:hidden;gap:0}#pTimeline .phead .sp{display:none}#itemCmds{gap:8px}.phead .vsep{background:var(--muted);opacity:.4}
 .icmds .vsep{margin:0 4px}
 .tcap{box-sizing:border-box;height:calc(30px*var(--k));padding:2px;border-radius:10px;border-color:color-mix(in srgb,var(--line) 70%,transparent)}.tcap>.tbtn{height:100%;min-width:calc(27px*var(--k));padding:0 3px}.tcap>.seg{height:100%;box-sizing:border-box;align-items:stretch}.tcap>.seg button{display:inline-flex;align-items:center}
 #pTimeline .phead .vsep{display:none}#pTimeline .phead h2{margin-right:10px}.vgap{width:6px}
@@ -862,6 +875,7 @@ html[data-mob] #mnav .mmode{flex-basis:96px}
       <div class="phead"><h2>Timeline</h2><span class="vsep"></span><div class="icmds" id="tlCmds"></div><span class="sp"></span></div>
       <div class="tlhead" id="tlHead"></div>
       <div class="body" id="tlBody"></div>
+      <div class="rmview" id="rmView" aria-label="Roadmap"></div>
       <div class="zoombar" data-tip="Trascina il corpo per scorrere; trascina una maniglia per lo zoom (con Ctrl in modo simmetrico); doppio clic: tutta la timeline nella vista, di nuovo: vista precedente"><div class="zbtrack" id="zbTrack"><div class="zbthumb" id="zbThumb"><i class="zh zl"></i><i class="zh zr"></i></div></div></div>
       <div class="shortcuts" id="scTl">Trascina la barra: sposta (con più barre selezionate le sposta tutte; Alt+Maiusc+←/→: un giorno lavorativo) · bordi: ridimensiona (con Ctrl in modo simmetrico) · Ctrl+trascina in verticale: riordina · tieni premuto Maiusc: punti di collegamento · doppio clic: etichetta · tasto destro: menu · rotella: scorre in verticale · Alt+rotella: in orizzontale · Ctrl+rotella: zoom · Esc: annulla il gesto</div>
     </section>
@@ -1028,8 +1042,9 @@ html[data-mob] #mnav .mmode{flex-basis:96px}
 'use strict';
 
 /* ===================== Configurazione ===================== */
-var APP = { name:'Valico', version:'0.14.0', date:'2026-11-28', contact:'', schema:2, author:'Claudio Passari',
+var APP = { name:'Valico', version:'0.15.0', date:'2026-11-28', contact:'', schema:2, author:'Claudio Passari',
   notes:[
+    "0.15.0: vista Roadmap dal vivo, in sola lettura, per i progetti di tipo Roadmap. Al posto della timeline Gantt compare la linea dei traguardi: le Milestone sono pallini sull\'asse (grandi al livello 1, medi al 2, piccoli dal 3) con nome e data in alto o in basso, i gruppi del livello più alto visibile sono fasce sotto l\'asse, con la linea di oggi. Il selettore dei livelli decide che cosa è visibile; il clic su un simbolo seleziona la riga e viceversa. La tabella e i dati sono invariati e il passaggio a Cronoprogramma ripristina il Gantt. Attività, scadenze, attese, marker e periodi nella roadmap arriveranno nei passi successivi.",
     "0.14.0: schermata iniziale all\'avvio (Nuovo progetto, Apri un progetto da computer o da cartella sincronizzata, progetto di esempio, guida introduttiva) e tipo di progetto, Cronoprogramma o Roadmap, scelto alla creazione e salvato nel file (project.kind). Il tipo compare accanto al titolo e si cambia con un clic, senza perdere dati e con possibilità di annullare; i file precedenti sono cronoprogrammi. La Roadmap parte con scala a mesi e colonne essenziali (Nome, Inizio, Fine, Scadenza); la sua rappresentazione sulla timeline è in preparazione. La guida a schede si apre dalla schermata iniziale; \'Non mostrare più all\'avvio\' vale per entrambe.",
     "0.13.1: assistente AI, modalità assistita con Copilot: istruzioni passo-passo nella finestra e prompt utilizzabile anche senza testo, per lavorare sull\'email o sul documento già aperto in Copilot (per esempio nel riquadro di Outlook).",
     "0.13.0: assistente AI (menu Altro del pannello Item, disattivato in modo predefinito). Trasforma testo libero, email incollate o dettatura vocale in righe che vengono AGGIUNTE al progetto (in fondo o dopo l\'item selezionato) con lo stesso criterio dell\'importazione da Excel: validazione, anteprima con i problemi rilevati, conferma e un solo passo di annullamento. Fornitori con la propria chiave API (Claude, ChatGPT, Gemini, Perplexity), senza account e senza server di Valico; la chiave non è salvata se non su richiesta esplicita. Microsoft Copilot in tutte le modalità: assistita (Valico prepara il prompt e analizza la risposta incollata, senza alcuna connessione, adatta all\'accesso con l\'account aziendale e al caso della posta di Outlook) e diretta sperimentale tramite la Chat API di Microsoft 365 Copilot (richiede registrazione in Entra ID, consenso amministratore e licenza). La modalità assistita è disponibile per ogni fornitore, anche senza chiave.",
@@ -2688,7 +2703,7 @@ function refreshSel(){
     cells = r.querySelectorAll('.c[data-col]');
     for(j = 0; j < cells.length; j++) cells[j].classList.toggle('act', !!(!ui.rowSel && ui.cell && ui.cell.uid === u && ui.cell.col === cells[j].getAttribute('data-col')));
   }
-  renderToolbarState(); tlSel();
+  renderToolbarState(); tlSel(); rmSyncSel();
 }
 function afterSelect(){ refreshSel(); if(ui.sheetOff && ui.sel[0] !== ui.sheetOff) ui.sheetOff = null; mobSheetUpdate(); renderDetails(); renderToolbarState(); if(document.activeElement && document.activeElement !== document.body && document.activeElement.blur && !(ui.edit && ui.edit.el === document.activeElement)) document.activeElement.blur(); }
 function scrollToRow(u){
@@ -6270,7 +6285,7 @@ function lyShort(iso){ if(virtOn()) return fmtISO(iso); var m = /^(\d{4})-(\d{2}
 function lyHex(p, i){ var cv = itemColorCV(p, i), c = cv.c === 'bianco' ? 'grigio' : cv.c; return PALETTE[c][cv.v === 0 ? 1 : cv.v]; }
 function lyTxt(x, y, t, o){
   o = o || {};
-  return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + (o.s || 11) + '"' + (o.b ? ' font-weight="700"' : '') + (o.a ? ' text-anchor="' + o.a + '"' : '') + ' fill="' + (o.f || '#000') + '"' + (o.op ? ' fill-opacity="' + o.op + '"' : '') + '>' + lyEsc(t) + '</text>';
+  return '<text' + (o.u ? ' class="rm-sym" data-uid="' + lyEsc(o.u) + '"' : '') + ' x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + (o.s || 11) + '"' + (o.b ? ' font-weight="700"' : '') + (o.a ? ' text-anchor="' + o.a + '"' : '') + ' fill="' + (o.f || '#000') + '"' + (o.op ? ' fill-opacity="' + o.op + '"' : '') + '>' + lyEsc(t) + '</text>';
 }
 function lyData(o, def){
   var p = P, maxLv = o.levels && o.levels !== 'all' ? +o.levels : 99, arr = [], i, it, s, e;   /* «Tutti» include ogni livello (il valore predefinito del layout non limita più) */
@@ -6338,15 +6353,18 @@ function lyMsPlace(c, ms, sides){
 function lyMsDraw(c, pl, yLine, below0){
   var TH = 34;
   pl.list.forEach(function(r){
-    var xs = r.x, up = r.side === 'u', ty, y1, y2;
+    var xs = r.x, up = r.side === 'u', ty, y1, y2, u = c.live && r.q.it ? r.q.it.uid : null, ua = u ? ' class="rm-sym" data-uid="' + lyEsc(u) + '"' : '';
     if(up){ ty = yLine - 12 - r.tier * TH; y1 = yLine; y2 = ty - 24; }
     else { ty = below0 + 12 + r.tier * TH; y1 = yLine; y2 = ty - 12; }
-    c.out.push('<line x1="' + xs.toFixed(1) + '" y1="' + y1 + '" x2="' + xs.toFixed(1) + '" y2="' + (up ? y2 : ty + 10) + '" stroke="' + r.q.hex + '" stroke-opacity=".55" stroke-dasharray="2 2"/>');
+    c.out.push('<line' + ua + ' x1="' + xs.toFixed(1) + '" y1="' + y1 + '" x2="' + xs.toFixed(1) + '" y2="' + (up ? y2 : ty + 10) + '" stroke="' + r.q.hex + '" stroke-opacity=".55" stroke-dasharray="2 2"/>');
     var ax = r.flip ? 'end' : 'start', tx = r.flip ? xs - 5 : xs + 5;
-    if(up){ c.out.push(lyTxt(tx, ty - 12, r.nm, { s:10.5, b:1, f:c.T.text, a:ax })); c.out.push(lyTxt(tx, ty, lyShort(r.q.sIso), { s:9, f:c.T.muted, a:ax })); }
-    else { c.out.push(lyTxt(tx, ty, r.nm, { s:10.5, b:1, f:c.T.text, a:ax })); c.out.push(lyTxt(tx, ty + 12, lyShort(r.q.sIso), { s:9, f:c.T.muted, a:ax })); }
+    if(up){ c.out.push(lyTxt(tx, ty - 12, r.nm, { s:10.5, b:1, f:c.T.text, a:ax, u:u })); c.out.push(lyTxt(tx, ty, lyShort(r.q.sIso), { s:9, f:c.T.muted, a:ax, u:u })); }
+    else { c.out.push(lyTxt(tx, ty, r.nm, { s:10.5, b:1, f:c.T.text, a:ax, u:u })); c.out.push(lyTxt(tx, ty + 12, lyShort(r.q.sIso), { s:9, f:c.T.muted, a:ax, u:u })); }
   });
-  pl.list.forEach(function(r){ c.out.push('<circle cx="' + r.x.toFixed(1) + '" cy="' + yLine + '" r="5.5" fill="' + r.q.hex + '" stroke="' + c.T.bg + '" stroke-width="2"/>'); });
+  pl.list.forEach(function(r){
+    var u = c.live && r.q.it ? r.q.it.uid : null, ua = u ? ' class="rm-sym" data-uid="' + lyEsc(u) + '"' : '', rr = r.q.r || 5.5;
+    c.out.push('<circle' + ua + ' cx="' + r.x.toFixed(1) + '" cy="' + yLine + '" r="' + rr + '" fill="' + r.q.hex + '" stroke="' + c.T.bg + '" stroke-width="2">' + (u ? '<title>' + lyEsc(r.q.name + ' · ' + lyDateTxt(r.q.sIso)) + '</title>' : '') + '</circle>');
+  });
 }
 function lyDiamond(x, y, r, fill, stroke){ return '<polygon points="' + (x - r) + ',' + y + ' ' + x + ',' + (y - r) + ' ' + (x + r) + ',' + y + ' ' + x + ',' + (y + r) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="1.5"' : '') + '/>'; }
 
@@ -6446,6 +6464,74 @@ function lyMlineLayout(c){
     var t = lyFit(q.name, w - 12, 9, 1); if(t !== q.name) q.tr = true; if(t) c.out.push(lyTxt(xs + 7, by + 11.3, t, { s:9, b:1, f:inkFor(q.hex) }));
   });
   return lyDetailRows(c, Math.max(below0 + (pl.nd ? pl.nd * 34 + 6 : 0), yLine + 14 + nr * (BH + 5) + 10), ph.filter(function(q){ return !q.tr; }).concat(ms.filter(function(q){ return q.it; })));
+}
+/* ===================== 0.15.0 · Vista roadmap dal vivo (progetti di tipo Roadmap) ===================== */
+function rmData(){
+  var vis = {}; visRows().forEach(function(i){ vis[i] = 1; });
+  return lyData({ levels:'all' }, 99).filter(function(q){ return vis[q.i]; });
+}
+/* linea dei traguardi: traguardi sull'asse (dimensione secondo il livello), gruppi come fasce sotto; solo ciò che è visibile nell'elenco */
+function rmLayout(c){
+  var y = lyAxis(c, 6), ms = c.arr.filter(function(q){ return q.ms; }), lvG = 99, ph, BH = 18, GP = 5;
+  c.arr.forEach(function(q){ if(q.grp && q.lv < lvG) lvG = q.lv; });
+  ph = c.arr.filter(function(q){ return q.grp && q.lv === lvG; });
+  ms.forEach(function(q){ q.r = q.lv <= 1 ? 9 : q.lv === 2 ? 7 : 5.5; });
+  var pl = lyMsPlace(c, ms, ['u', 'd']), yLine = y + 14 + pl.nu * 34 + 12, below0 = yLine + 10;
+  var ybot = pl.nd ? below0 + 12 + (pl.nd - 1) * 34 + 24 : yLine + 14, nr = ph.length ? lyPack(ph, function(q){ var xs = c.x(q.s), xe = c.x(q.e + 1); return [xs, Math.max(xe, xs + 30)]; }) : 0, yb = ybot + 12;
+  c.out.push('<line x1="' + c.L + '" y1="' + yLine + '" x2="' + c.R + '" y2="' + yLine + '" stroke="' + c.T.line + '" stroke-width="2"/>');
+  lyMsDraw(c, pl, yLine, below0);
+  ph.forEach(function(q){
+    var xs = c.x(q.s), w = Math.max(c.x(q.e + 1) - xs, 6), by = yb + q.row * (BH + GP), u = lyEsc(q.it.uid), t = lyFit(q.name, w - 12, 9.5, 1);
+    c.out.push('<rect class="rm-sym" data-uid="' + u + '" x="' + xs.toFixed(1) + '" y="' + by + '" width="' + w.toFixed(1) + '" height="' + BH + '" rx="' + (BH / 2) + '" fill="' + q.hex + '"><title>' + lyEsc(q.name + ' · ' + lyDateTxt(q.sIso) + ' – ' + lyDateTxt(q.eIso)) + '</title></rect>');
+    if(t) c.out.push(lyTxt(xs + 8, by + 12.4, t, { s:9.5, b:1, f:inkFor(q.hex), u:q.it.uid }));
+  });
+  return ph.length ? yb + nr * (BH + GP) : ybot;
+}
+function rmBuild(W){
+  var arr = rmData(), a = 1e9, b = -1e9, k, lvG = 99, used = [];
+  arr.forEach(function(q){ if(q.grp && q.lv < lvG) lvG = q.lv; });
+  arr.forEach(function(q){ if(q.ms || (q.grp && q.lv === lvG)){ used.push(q); if(q.s < a) a = q.s; if(q.e > b) b = q.e; } });
+  if(!used.length) return { empty:true };
+  var pad = Math.max(7, Math.round((b - a) * 0.04)); a -= pad; b += pad;
+  var cs = window.getComputedStyle(document.documentElement);
+  function cv(n, d){ var v = (cs.getPropertyValue(n) || '').trim(); return v || d; }
+  var T = { bg:cv('--panel', '#ffffff'), text:cv('--text', '#1c1c1e'), muted:cv('--muted', '#6c6c72'), line:cv('--line', '#e4e4ea'), band:cv('--bg', '#f2f2f5') };
+  var M = 26, c = { arr:arr, top:1, a:a, b:b, W:W, M:M, T:T, virt:virtOn(), lw:0, out:[], gx:[], gTop:0, L:M, R:W - M, live:true };
+  c.x = function(dn){ return c.L + (dn - c.a) / (c.b - c.a + 1) * (c.R - c.L); };
+  var bottom = rmLayout(c), H = Math.round(bottom + 28), back = [], tdn = todayDN(P);
+  c.gx.forEach(function(gx){ back.push('<line x1="' + gx.toFixed(1) + '" y1="' + c.gTop + '" x2="' + gx.toFixed(1) + '" y2="' + (H - 12) + '" stroke="' + T.line + '" stroke-opacity=".7"/>'); });
+  if(prefs.todayHl !== false && tdn !== null && tdn >= c.a && tdn <= c.b){
+    var tx = c.x(tdn + 0.5);
+    back.push('<line x1="' + tx.toFixed(1) + '" y1="' + c.gTop + '" x2="' + tx.toFixed(1) + '" y2="' + (H - 12) + '" stroke="#e5384a" stroke-width="1.5" stroke-dasharray="4 3"/>');
+    back.push('<text x="' + (tx + 4).toFixed(1) + '" y="' + (c.gTop + 11) + '" font-size="8.5" font-weight="700" fill="#e5384a" stroke="' + T.bg + '" stroke-width="3" paint-order="stroke">Oggi</text>');
+  }
+  return { svg:'<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Roadmap del progetto">' + back.join('') + c.out.join('') + '</svg>', w:W, h:H };
+}
+function renderRoadmap(){
+  var box = $('#rmView'); if(!box) return;
+  if(projKind(P) !== 'roadmap'){ box.textContent = ''; return; }
+  var W = Math.max(420, (box.clientWidth || 900) - 4), r;
+  ui.rmW = box.clientWidth;
+  try{ r = rmBuild(W); }catch(err){ r = { error:true }; setTimeout(function(){ throw err; }, 0); }
+  if(r.empty || r.error){
+    box.innerHTML = '<div class="rmempty"><b>' + (r.error ? 'La roadmap non può essere disegnata.' : 'Nessun traguardo da rappresentare.') + '</b><span>' + (r.error ? 'I dati del progetto non sono stati modificati.' : 'Nella tabella degli item inserisci una Milestone con la data di inizio: diventa un pallino sull\'asse. Un gruppo con date diventa una fascia sotto l\'asse.') + '</span></div>';
+    return;
+  }
+  box.innerHTML = r.svg; rmSyncSel();
+}
+function rmSyncSel(){
+  var box = $('#rmView'); if(!box || projKind(P) !== 'roadmap') return;
+  var els = box.querySelectorAll('[data-uid]'), k;
+  for(k = 0; k < els.length; k++) els[k].classList.toggle('sel', ui.sel.indexOf(els[k].getAttribute('data-uid')) >= 0);
+}
+function initRoadmap(){
+  var box = $('#rmView'); if(!box) return;
+  box.addEventListener('click', function(ev){
+    var el = ev.target.closest ? ev.target.closest('[data-uid]') : null, u;
+    if(!el){ if(ui.sel.length){ ui.sel = []; ui.anchor = null; ui.cell = null; afterSelect(); } return; }
+    u = el.getAttribute('data-uid'); setActive(u, null, ev.shiftKey ? 'range' : (ev.ctrlKey || ev.metaKey) ? 'toggle' : 'single', ev); scrollToRow(u);
+  });
+  if(window.ResizeObserver) new ResizeObserver(function(){ var w = box.clientWidth; if(w && w !== ui.rmW && projKind(P) === 'roadmap') renderRoadmap(); }).observe(box);
 }
 function lyStatus(q, tdn){
   if(q.pr >= 100) return ['Completata', '#2fb457'];
@@ -6672,7 +6758,12 @@ function exportNameWidth(){   /* larghezza (non scalata) della colonna Nome per 
   }
   return Math.min(NAME_EXP_MAX, Math.max(NAME_MIN, Math.ceil(w / zk)));
 }
-function expBuild(o){
+function expBuild(o){   /* nei progetti Roadmap la timeline Gantt è nascosta: per i layout che la leggono dal video si mostra per il tempo del calcolo */
+  if(isNativeLay(o) || projKind(P) !== 'roadmap') return expBuild0(o);
+  var root = document.documentElement; root.setAttribute('data-kind', 'schedule');
+  try{ return expBuild0(o); } finally{ root.setAttribute('data-kind', 'roadmap'); }
+}
+function expBuild0(o){
   if(isNativeLay(o)) return expLayout(o);
   var g = ui.geo, cv = $('#tlCv'), head = $('#tlHead'), vr = visRows(), n = vr.length, iw = $('#itemsWrap'), ic = $('#itemsCols'), ib = $('#itemsBody');
   if(!g || !cv || !head || !n || !iw || !ic || !ib) return null;
@@ -7944,7 +8035,20 @@ function openRevDialog(){
 }
 
 /* ===================== Interfaccia: render ===================== */
-function render(){ applyItemsWidth(); renderHeader(); renderToolbarState(); renderItems(); renderDetails(); renderTimeline(); renderStatus(); mobSheetUpdate(); }
+function render(){ applyKind(); applyItemsWidth(); renderHeader(); renderToolbarState(); renderItems(); renderDetails(); renderTimeline(); renderRoadmap(); renderStatus(); mobSheetUpdate(); }
+/* tipo di progetto: la roadmap sostituisce la timeline Gantt (che resta nascosta e non perde il suo stato); i comandi del Gantt non pertinenti spariscono */
+var RM_KEEP = ['Livelli dei gruppi'];
+function applyKind(){
+  var k = projKind(P), root = document.documentElement;
+  var ch = root.getAttribute('data-kind') !== k;
+  if(ch){
+    if(ui.kindPrev === 'roadmap' && k !== 'roadmap') ui.tlInit = false;   /* tornando al Gantt la timeline si ricentra su oggi con la larghezza reale */
+    root.setAttribute('data-kind', k);
+  }
+  ui.kindPrev = k;
+  if(typeof TLC !== 'undefined') TLC.forEach(function(it){ if(it.el) it.el.classList.toggle('rmx', k === 'roadmap' && RM_KEEP.indexOf(it.label) < 0); });
+  if(ch && typeof layoutTlCmds === 'function') layoutTlCmds();
+}
 function curRevEntry(){ return P.revLog.length ? P.revLog[P.revLog.length-1] : null; }
 function revIsDraft(){ return !!P.rev && (P.revState === 'draft' || ui.dirty); }
 function fmtDM(iso){ var d = new Date(iso); return isNaN(d) ? '—' : fmtDate(d)+', '+pad(d.getHours())+':'+pad(d.getMinutes()); }
@@ -9133,7 +9237,7 @@ function init(){
   $('#logClose').addEventListener('click',function(){ var d = $('#dlgLog'); if(d.close) d.close(); else d.removeAttribute('open'); });
   $('#logEdit').addEventListener('click',function(e){ ui.logEdit = !ui.logEdit; e.currentTarget.setAttribute('aria-checked',String(ui.logEdit)); buildLog(); });
   if(window.matchMedia){ var mq = window.matchMedia('(prefers-color-scheme: dark)'); var cb = function(){ if(prefs.theme==='auto') applyTheme(); }; if(mq.addEventListener) mq.addEventListener('change',cb); }
-  initWelcome(); initStart();
+  initWelcome(); initStart(); initRoadmap();
   setInterval(autoSaveTick, 60000);
   buildThemeCss(); applyTheme(); applyFont(); applyFontSize(); applyDensity(); applyGroupStyle(); applyItemScale(); applyShortcuts(); scRefreshLabels();
   render(); layoutTlCmds();

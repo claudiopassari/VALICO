@@ -2,6 +2,10 @@
 
 Elenco delle novità per versione (stesso testo mostrato in Valico, finestra Informazioni › Novità delle versioni).
 
+## 0.15.0
+
+Vista Roadmap dal vivo, in sola lettura, per i progetti di tipo Roadmap. Al posto della timeline Gantt compare la linea dei traguardi: le Milestone sono pallini sull'asse (grandi al livello 1, medi al 2, piccoli dal 3) con nome e data in alto o in basso; i gruppi del livello più alto visibile sono fasce sotto l'asse; linea di oggi. Il selettore dei livelli decide che cosa è visibile; il clic su un simbolo seleziona la riga e viceversa. Tabella e dati invariati; il passaggio a Cronoprogramma ripristina il Gantt. Attività, scadenze, attese, marker e periodi nella roadmap arriveranno nei passi successivi.
+
 ## 0.14.0
 
 Schermata iniziale all'avvio (Nuovo progetto, Apri un progetto da computer o da cartella sincronizzata, progetto di esempio, guida introduttiva) e tipo di progetto, Cronoprogramma o Roadmap, scelto alla creazione e salvato nel file (`project.kind`). Il tipo compare nella barra di stato e si cambia con un clic, senza perdere dati e con possibilità di annullare; i file precedenti sono cronoprogrammi. La Roadmap parte con scala a mesi e colonne essenziali (Nome, Inizio, Fine, Scadenza); la sua rappresentazione sulla timeline è in preparazione. La guida a schede si apre dalla schermata iniziale; «Non mostrare più all'avvio» vale per entrambe.
