@@ -2,6 +2,10 @@
 
 Elenco delle novità per versione (stesso testo mostrato in Valico, finestra Informazioni › Novità delle versioni).
 
+## 0.16.0
+
+Vista Roadmap completata nei simboli. Le scadenze diventano bandierine rosse con nome e data; le attese sono segmenti tratteggiati sull'asse con la durata; i marker (inclusi Inizio e Fine lavori) sono linee tratteggiate con etichetta; i periodi sono fasce sul fondo, sopra la striscia degli anni; le attività sono capsule con avanzamento, visibili entro il livello scelto; una legenda riporta i soli simboli presenti. Le impostazioni di vista su marker e periodi e l'occhio dei singoli elementi valgono anche qui.
+
 ## 0.15.0
 
 Vista Roadmap dal vivo, in sola lettura, per i progetti di tipo Roadmap. Al posto della timeline Gantt compare la linea dei traguardi: le Milestone sono pallini sull'asse (grandi al livello 1, medi al 2, piccoli dal 3) con nome e data in alto o in basso; i gruppi del livello più alto visibile sono fasce sotto l'asse; linea di oggi. Il selettore dei livelli decide che cosa è visibile; il clic su un simbolo seleziona la riga e viceversa. Tabella e dati invariati; il passaggio a Cronoprogramma ripristina il Gantt. Attività, scadenze, attese, marker e periodi nella roadmap arriveranno nei passi successivi.

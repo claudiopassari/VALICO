@@ -351,6 +351,8 @@ html[data-kind="roadmap"] .rmview{display:block;flex:1 1 0;min-height:0;overflow
 .rmview .rm-sym{cursor:pointer}
 .rmview circle.rm-sym.sel{stroke:var(--accent);stroke-width:3}
 .rmview rect.rm-sym.sel{stroke:var(--accent);stroke-width:2.5}
+.rmview g.rm-sym.sel rect{stroke:var(--accent);stroke-width:2.5}
+.rmview g.rm-sym.sel line,.rmview g.rm-sym.sel polygon{stroke:var(--accent)}
 .rmview text.rm-sym.sel{text-decoration:underline}
 .rmview line.rm-sym.sel{stroke-opacity:1;stroke-width:2}
 .rmempty{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;height:100%;min-height:160px;padding:24px;color:var(--muted);font-size:calc(13px*var(--k))}
@@ -1042,8 +1044,9 @@ html[data-mob] #mnav .mmode{flex-basis:96px}
 'use strict';
 
 /* ===================== Configurazione ===================== */
-var APP = { name:'Valico', version:'0.15.0', date:'2026-11-28', contact:'', schema:2, author:'Claudio Passari',
+var APP = { name:'Valico', version:'0.16.0', date:'2026-11-28', contact:'', schema:2, author:'Claudio Passari',
   notes:[
+    "0.16.0: vista Roadmap completata nei simboli. Le scadenze diventano bandierine rosse con nome e data; le attese sono segmenti tratteggiati sull\'asse con la durata; i marker (inclusi Inizio e Fine lavori) sono linee tratteggiate con etichetta; i periodi sono fasce sul fondo, sopra la striscia degli anni; le attività sono capsule con avanzamento, visibili entro il livello scelto; una legenda riporta i soli simboli presenti. Le impostazioni di vista su marker e periodi e l\'occhio dei singoli elementi valgono anche qui.",
     "0.15.0: vista Roadmap dal vivo, in sola lettura, per i progetti di tipo Roadmap. Al posto della timeline Gantt compare la linea dei traguardi: le Milestone sono pallini sull\'asse (grandi al livello 1, medi al 2, piccoli dal 3) con nome e data in alto o in basso, i gruppi del livello più alto visibile sono fasce sotto l\'asse, con la linea di oggi. Il selettore dei livelli decide che cosa è visibile; il clic su un simbolo seleziona la riga e viceversa. La tabella e i dati sono invariati e il passaggio a Cronoprogramma ripristina il Gantt. Attività, scadenze, attese, marker e periodi nella roadmap arriveranno nei passi successivi.",
     "0.14.0: schermata iniziale all\'avvio (Nuovo progetto, Apri un progetto da computer o da cartella sincronizzata, progetto di esempio, guida introduttiva) e tipo di progetto, Cronoprogramma o Roadmap, scelto alla creazione e salvato nel file (project.kind). Il tipo compare accanto al titolo e si cambia con un clic, senza perdere dati e con possibilità di annullare; i file precedenti sono cronoprogrammi. La Roadmap parte con scala a mesi e colonne essenziali (Nome, Inizio, Fine, Scadenza); la sua rappresentazione sulla timeline è in preparazione. La guida a schede si apre dalla schermata iniziale; \'Non mostrare più all\'avvio\' vale per entrambe.",
     "0.13.1: assistente AI, modalità assistita con Copilot: istruzioni passo-passo nella finestra e prompt utilizzabile anche senza testo, per lavorare sull\'email o sul documento già aperto in Copilot (per esempio nel riquadro di Outlook).",
@@ -6354,8 +6357,8 @@ function lyMsDraw(c, pl, yLine, below0){
   var TH = 34;
   pl.list.forEach(function(r){
     var xs = r.x, up = r.side === 'u', ty, y1, y2, u = c.live && r.q.it ? r.q.it.uid : null, ua = u ? ' class="rm-sym" data-uid="' + lyEsc(u) + '"' : '';
-    if(up){ ty = yLine - 12 - r.tier * TH; y1 = yLine; y2 = ty - 24; }
-    else { ty = below0 + 12 + r.tier * TH; y1 = yLine; y2 = ty - 12; }
+    if(up){ ty = yLine - 12 - (c.fo || 0) - r.tier * TH; y1 = yLine; y2 = ty - 24; }
+    else { ty = below0 + 12 + (c.fo || 0) + r.tier * TH; y1 = yLine; y2 = ty - 12; }
     c.out.push('<line' + ua + ' x1="' + xs.toFixed(1) + '" y1="' + y1 + '" x2="' + xs.toFixed(1) + '" y2="' + (up ? y2 : ty + 10) + '" stroke="' + r.q.hex + '" stroke-opacity=".55" stroke-dasharray="2 2"/>');
     var ax = r.flip ? 'end' : 'start', tx = r.flip ? xs - 5 : xs + 5;
     if(up){ c.out.push(lyTxt(tx, ty - 12, r.nm, { s:10.5, b:1, f:c.T.text, a:ax, u:u })); c.out.push(lyTxt(tx, ty, lyShort(r.q.sIso), { s:9, f:c.T.muted, a:ax, u:u })); }
@@ -6363,6 +6366,11 @@ function lyMsDraw(c, pl, yLine, below0){
   });
   pl.list.forEach(function(r){
     var u = c.live && r.q.it ? r.q.it.uid : null, ua = u ? ' class="rm-sym" data-uid="' + lyEsc(u) + '"' : '', rr = r.q.r || 5.5;
+    if(r.q.flag){   /* scadenza: bandierina rossa sull'asse, rivolta dal lato dell'etichetta */
+      var d = r.side === 'u' ? -1 : 1, fx = r.x.toFixed(1), fy = yLine;
+      c.out.push('<g' + ua + '><title>' + lyEsc(r.q.name + ' · ' + lyDateTxt(r.q.sIso)) + '</title><line x1="' + fx + '" y1="' + fy + '" x2="' + fx + '" y2="' + (fy + d * 13) + '" stroke="' + r.q.hex + '" stroke-width="1.6"/><polygon points="' + fx + ',' + (fy + d * 13) + ' ' + (r.x + 9).toFixed(1) + ',' + (fy + d * 9.5) + ' ' + fx + ',' + (fy + d * 6) + '" fill="' + r.q.hex + '"/><circle cx="' + fx + '" cy="' + fy + '" r="2.6" fill="' + r.q.hex + '" stroke="' + c.T.bg + '" stroke-width="1.5"/></g>');
+      return;
+    }
     c.out.push('<circle' + ua + ' cx="' + r.x.toFixed(1) + '" cy="' + yLine + '" r="' + rr + '" fill="' + r.q.hex + '" stroke="' + c.T.bg + '" stroke-width="2">' + (u ? '<title>' + lyEsc(r.q.name + ' · ' + lyDateTxt(r.q.sIso)) + '</title>' : '') + '</circle>');
   });
 }
@@ -6470,40 +6478,141 @@ function rmData(){
   var vis = {}; visRows().forEach(function(i){ vis[i] = 1; });
   return lyData({ levels:'all' }, 99).filter(function(q){ return vis[q.i]; });
 }
-/* linea dei traguardi: traguardi sull'asse (dimensione secondo il livello), gruppi come fasce sotto; solo ciò che è visibile nell'elenco */
+var RM_RED = '#e5384a';
+/* roadmap: asse con traguardi (dimensione secondo il livello), scadenze, attese; sotto fasce dei gruppi, attività, periodi, anni e legenda */
 function rmLayout(c){
-  var y = lyAxis(c, 6), ms = c.arr.filter(function(q){ return q.ms; }), lvG = 99, ph, BH = 18, GP = 5;
+  var y = lyAxis(c, 6), BH = 18, GP = 5, lvG = 99, k, back = c.back, used = {};
   c.arr.forEach(function(q){ if(q.grp && q.lv < lvG) lvG = q.lv; });
-  ph = c.arr.filter(function(q){ return q.grp && q.lv === lvG; });
+  var ms = c.arr.filter(function(q){ return q.ms; }), ph = c.arr.filter(function(q){ return q.grp && q.lv === lvG; }),
+      waits = c.arr.filter(function(q){ return !q.ms && !q.grp && q.it.type === 'wait'; }),
+      acts = c.arr.filter(function(q){ return !q.ms && !q.grp && q.it.type !== 'wait'; }), flags = [];
   ms.forEach(function(q){ q.r = q.lv <= 1 ? 9 : q.lv === 2 ? 7 : 5.5; });
-  var pl = lyMsPlace(c, ms, ['u', 'd']), yLine = y + 14 + pl.nu * 34 + 12, below0 = yLine + 10;
-  var ybot = pl.nd ? below0 + 12 + (pl.nd - 1) * 34 + 24 : yLine + 14, nr = ph.length ? lyPack(ph, function(q){ var xs = c.x(q.s), xe = c.x(q.e + 1); return [xs, Math.max(xe, xs + 30)]; }) : 0, yb = ybot + 12;
+  c.arr.forEach(function(q){
+    var d = q.it.deadline ? toDN(q.it.deadline) : NaN; if(isNaN(d) || (q.ms && d === q.s)) return;
+    flags.push({ it:q.it, flag:true, name:'Scad. ' + q.name, s:d, e:d, sIso:q.it.deadline, hex:RM_RED, lv:q.lv });
+  });
+  /* marker personali e di sistema: etichette sotto l'asse, linee tratteggiate su tutta l'altezza */
+  var ex = { mn:1e9, mx:-1e9 }, mks = [], nl = 0;
+  P.items.forEach(function(it){ var a = toDN(it.start), b = toDN(it.end || it.start); if(!isNaN(a) && a < ex.mn) ex.mn = a; if(!isNaN(b) && b > ex.mx) ex.mx = b; });
+  if(ex.mn > ex.mx){ ex.mn = null; ex.mx = null; }
+  if(!P.view.markersOff) (P.markers || []).forEach(function(m){
+    if(!m || m.hidden || (m.kind === 'today' && prefs.todayHl !== false)) return;   /* «Oggi» è già la linea rossa */
+    var ds = mkDate(m, P, ex), d1 = ds ? toDN(ds) : NaN, d2 = m.dateEnd ? toDN(m.dateEnd) : NaN; if(isNaN(d1) || d1 < c.a || d1 > c.b) return;
+    var col = colorOf(m.color) || PALETTE.blu[1], nm = String(m.name || ''), w = lyW(nm, 9, 1) + 10, x = c.x(d1 + (m.kind === 'end' ? 1 : 0)), lo = Math.max(c.L, Math.min(x - w / 2, c.R - w)), e = { m:m, col:col, nm:nm, x:x, lo:lo, hi:lo + w, w:w, d2:isNaN(d2) || d2 < d1 ? null : d2, lane:0 };
+    mks.push(e);
+  });
+  mks.forEach(function(e, i){ var ln = 0, q, clash; for(; ln < 3; ln++){ clash = false; for(q = 0; q < i; q++) if(mks[q].lane === ln && mks[q].lo < e.hi + 3 && mks[q].hi > e.lo - 3){ clash = true; break; } if(!clash) break; } e.lane = ln; if(ln + 1 > nl) nl = ln + 1; });
+  mks.forEach(function(e){
+    var yy = y + 3 + e.lane * 15, u = e.m.uid;
+    c.mk.push({ x:e.x, d2:e.d2 !== null ? c.x(e.d2 + 1) : null, col:e.col });
+    c.out.push('<g><title>' + lyEsc(e.nm + (e.m.date ? ' · ' + lyDateTxt(e.m.date) : '')) + '</title><rect x="' + e.lo.toFixed(1) + '" y="' + yy + '" width="' + e.w.toFixed(1) + '" height="13" rx="6.5" fill="' + e.col + '"/>' + lyTxt(e.lo + e.w / 2, yy + 9.6, lyFit(e.nm, e.w - 8, 9, 1), { s:9, b:1, f:inkFor(e.col), a:'middle' }) + '</g>');
+  });
+  if(nl) y += 6 + nl * 15;
+  c.fo = flags.length ? 6 : 0;
+  var all = ms.concat(flags).sort(function(p, q){ return p.s - q.s; });
+  var pl = lyMsPlace(c, all, ['u', 'd']), yLine = y + 14 + pl.nu * 34 + 12 + c.fo, below0 = yLine + 10;
+  var ybot = pl.nd ? below0 + 12 + c.fo + (pl.nd - 1) * 34 + 24 : yLine + 14;
   c.out.push('<line x1="' + c.L + '" y1="' + yLine + '" x2="' + c.R + '" y2="' + yLine + '" stroke="' + c.T.line + '" stroke-width="2"/>');
+  waits.forEach(function(q){
+    var xs = c.x(q.s), w = Math.max(c.x(q.e + 1) - xs, 6), n = q.it.duration > 0 ? q.it.duration : q.e - q.s + 1, t = n + ' gg', u = lyEsc(q.it.uid);
+    c.out.push('<rect class="rm-sym" data-uid="' + u + '" x="' + xs.toFixed(1) + '" y="' + (yLine - 5) + '" width="' + w.toFixed(1) + '" height="10" rx="2" fill="' + q.hex + '" fill-opacity=".3" stroke="' + q.hex + '" stroke-width="1.4" stroke-dasharray="4 2.5"><title>' + lyEsc('Attesa · ' + q.name + ' · ' + lyDateTxt(q.sIso) + ' – ' + lyDateTxt(q.eIso)) + '</title></rect>');
+    if(lyW(t, 8, 1) + 6 < w) c.out.push(lyTxt(xs + w / 2, yLine + 2.9, t, { s:8, b:1, f:c.T.text, a:'middle', u:q.it.uid }));
+    used.wait = 1;
+  });
   lyMsDraw(c, pl, yLine, below0);
+  if(ms.length) used.ms = 1; if(flags.length) used.flag = 1;
+  var yb = ybot + 12, nr = 0, bandBot;
+  if(ph.length){ nr = lyPack(ph, function(q){ var xs = c.x(q.s), xe = c.x(q.e + 1); return [xs, Math.max(xe, xs + 30)]; }); used.grp = 1; }
   ph.forEach(function(q){
     var xs = c.x(q.s), w = Math.max(c.x(q.e + 1) - xs, 6), by = yb + q.row * (BH + GP), u = lyEsc(q.it.uid), t = lyFit(q.name, w - 12, 9.5, 1);
     c.out.push('<rect class="rm-sym" data-uid="' + u + '" x="' + xs.toFixed(1) + '" y="' + by + '" width="' + w.toFixed(1) + '" height="' + BH + '" rx="' + (BH / 2) + '" fill="' + q.hex + '"><title>' + lyEsc(q.name + ' · ' + lyDateTxt(q.sIso) + ' – ' + lyDateTxt(q.eIso)) + '</title></rect>');
     if(t) c.out.push(lyTxt(xs + 8, by + 12.4, t, { s:9.5, b:1, f:inkFor(q.hex), u:q.it.uid }));
   });
-  return ph.length ? yb + nr * (BH + GP) : ybot;
+  bandBot = ph.length ? yb + nr * (BH + GP) : ybot;
+  if(acts.length){   /* attività: capsule con avanzamento, entro il livello scelto */
+    var ya = bandBot + 6, AH = 16, na = lyPack(acts, function(q){ var xs = c.x(q.s), xe = c.x(q.e + 1); return [xs, Math.max(xe, xs + 24)]; });
+    used.act = 1;
+    acts.forEach(function(q){
+      var xs = c.x(q.s), w = Math.max(c.x(q.e + 1) - xs, 6), by = ya + q.row * (AH + 4), u = lyEsc(q.it.uid), t = lyFit(q.name, w - 10, 9, 0), pw = Math.max(0, Math.min(100, q.pr)) / 100 * w;
+      c.out.push('<g class="rm-sym" data-uid="' + u + '"><title>' + lyEsc(q.name + ' · ' + lyDateTxt(q.sIso) + ' – ' + lyDateTxt(q.eIso) + (q.pr ? ' · ' + Math.round(q.pr) + '%' : '')) + '</title><rect x="' + xs.toFixed(1) + '" y="' + by + '" width="' + w.toFixed(1) + '" height="' + AH + '" rx="4" fill="' + q.hex + '" fill-opacity=".28" stroke="' + q.hex + '" stroke-width="1"/>' + (pw > 0 ? '<rect x="' + xs.toFixed(1) + '" y="' + by + '" width="' + pw.toFixed(1) + '" height="' + AH + '" rx="4" fill="' + q.hex + '" fill-opacity=".75"/>' : '') + '</g>');
+      if(t) c.out.push(lyTxt(xs + 5, by + 11.4, t, { s:9, f:c.T.text, u:q.it.uid }));
+    });
+    bandBot = ya + na * (AH + 4);
+  }
+  var yp = bandBot + 10;
+  /* periodi: fasce sul fondo, poi la striscia degli anni */
+  var pers = [];
+  if(P.view.periodBand !== false) (P.periods || []).forEach(function(pr){
+    if(!pr || pr.hidden || !pr.start || !pr.end) return;
+    var a = toDN(pr.start), b = toDN(pr.end); if(isNaN(a) || isNaN(b) || b < c.a || a > c.b) return;
+    pers.push({ pr:pr, s:Math.max(a, c.a), e:Math.min(b, c.b), hex:colorOf(pr.color) || '#9aa0aa' });
+  });
+  if(pers.length){
+    var np = lyPack(pers, function(q){ return [c.x(q.s), Math.max(c.x(q.e + 1), c.x(q.s) + 30)]; }); used.per = 1;
+    pers.forEach(function(q){
+      var xs = c.x(q.s), w = Math.max(c.x(q.e + 1) - xs, 6), by = yp + q.row * 17, t = lyFit(String(q.pr.name || ''), w - 10, 9, 1);
+      c.out.push('<g><title>' + lyEsc((q.pr.name || 'Periodo') + ' · ' + lyDateTxt(q.pr.start) + ' – ' + lyDateTxt(q.pr.end)) + '</title><rect x="' + xs.toFixed(1) + '" y="' + by + '" width="' + w.toFixed(1) + '" height="14" rx="3" fill="' + q.hex + '" fill-opacity=".4"/>' + (t ? lyTxt(xs + w / 2, by + 10.2, t, { s:9, b:1, f:c.T.text, a:'middle' }) : '') + '</g>');
+    });
+    yp += np * 17 + 2;
+  }
+  c.yEnd = yp - 2;
+  var n0 = c.virt ? 1 : +fromDN(c.a).slice(0, 4), n1 = c.virt ? 0 : +fromDN(c.b).slice(0, 4), yy;   /* in modalità virtuale (giorni G1…) non esistono anni */
+  for(yy = n0; yy <= n1; yy++){
+    var xa = Math.max(c.L, c.x(toDN(yy + '-01-01'))), xb = Math.min(c.R, c.x(toDN((yy + 1) + '-01-01')));
+    if(xb - xa < 4) continue;
+    c.out.push('<rect x="' + xa.toFixed(1) + '" y="' + yp + '" width="' + (xb - xa - 1).toFixed(1) + '" height="15" fill="' + c.T.band + '"/>' + (xb - xa > lyW(String(yy), 9.5, 1) + 8 ? lyTxt((xa + xb) / 2, yp + 10.8, String(yy), { s:9.5, b:1, f:c.T.muted, a:'middle' }) : ''));
+  }
+  yp += 15 + 12;
+  /* legenda dei soli simboli presenti */
+  var items = [], lx = c.L, ly = yp, LH = 16;
+  if(used.ms) items.push(['ms', 'Milestone (grande = livello 1)', 150]);
+  if(used.flag) items.push(['flag', 'Scadenza', 60]);
+  if(used.wait) items.push(['wait', 'Attesa', 50]);
+  if(used.grp) items.push(['grp', 'Gruppo', 52]);
+  if(used.act) items.push(['act', 'Attività', 56]);
+  if(mks.length) items.push(['mk', 'Marker', 52]);
+  if(used.per) items.push(['per', 'Periodo', 56]);
+  items.forEach(function(it){
+    var w = it[2] + 26;
+    if(lx + w > c.R && lx > c.L){ lx = c.L; ly += LH; }
+    var g = it[0], tx = lx + 22, cy = ly + 5;
+    if(g === 'ms') c.out.push('<circle cx="' + (lx + 5) + '" cy="' + cy + '" r="5" fill="' + c.T.muted + '"/>');
+    else if(g === 'flag') c.out.push('<line x1="' + (lx + 3) + '" y1="' + (cy + 5) + '" x2="' + (lx + 3) + '" y2="' + (cy - 6) + '" stroke="' + RM_RED + '" stroke-width="1.6"/><polygon points="' + (lx + 3) + ',' + (cy - 6) + ' ' + (lx + 11) + ',' + (cy - 3) + ' ' + (lx + 3) + ',' + cy + '" fill="' + RM_RED + '"/>');
+    else if(g === 'wait') c.out.push('<rect x="' + lx + '" y="' + (cy - 4) + '" width="16" height="8" rx="2" fill="' + c.T.muted + '" fill-opacity=".3" stroke="' + c.T.muted + '" stroke-dasharray="3 2"/>');
+    else if(g === 'grp') c.out.push('<rect x="' + lx + '" y="' + (cy - 4.5) + '" width="16" height="9" rx="4.5" fill="' + c.T.muted + '"/>');
+    else if(g === 'act') c.out.push('<rect x="' + lx + '" y="' + (cy - 4.5) + '" width="16" height="9" rx="2.5" fill="' + c.T.muted + '" fill-opacity=".28" stroke="' + c.T.muted + '"/><rect x="' + lx + '" y="' + (cy - 4.5) + '" width="8" height="9" rx="2.5" fill="' + c.T.muted + '" fill-opacity=".75"/>');
+    else if(g === 'mk') c.out.push('<line x1="' + (lx + 8) + '" y1="' + (cy - 6) + '" x2="' + (lx + 8) + '" y2="' + (cy + 6) + '" stroke="' + c.T.muted + '" stroke-dasharray="2 2" stroke-width="1.5"/>');
+    else if(g === 'per') c.out.push('<rect x="' + lx + '" y="' + (cy - 4.5) + '" width="16" height="9" rx="2" fill="' + c.T.muted + '" fill-opacity=".4"/>');
+    c.out.push(lyTxt(tx, ly + 8.6, it[1], { s:9.5, f:c.T.muted }));
+    lx += w;
+  });
+  return ly + LH;
 }
 function rmBuild(W){
-  var arr = rmData(), a = 1e9, b = -1e9, k, lvG = 99, used = [];
-  arr.forEach(function(q){ if(q.grp && q.lv < lvG) lvG = q.lv; });
-  arr.forEach(function(q){ if(q.ms || (q.grp && q.lv === lvG)){ used.push(q); if(q.s < a) a = q.s; if(q.e > b) b = q.e; } });
-  if(!used.length) return { empty:true };
+  var arr = rmData(), a = 1e9, b = -1e9, used = 0;
+  arr.forEach(function(q){
+    var d = q.it.deadline ? toDN(q.it.deadline) : NaN; used++;
+    if(q.s < a) a = q.s; if(q.e > b) b = q.e;
+    if(!isNaN(d)){ if(d < a) a = d; if(d > b) b = d; }
+  });
+  if(!used) return { empty:true };
+  var xs = expExtraSpan(); if(xs){ if(xs[0] < a) a = xs[0]; if(xs[1] > b) b = xs[1]; }
   var pad = Math.max(7, Math.round((b - a) * 0.04)); a -= pad; b += pad;
   var cs = window.getComputedStyle(document.documentElement);
   function cv(n, d){ var v = (cs.getPropertyValue(n) || '').trim(); return v || d; }
   var T = { bg:cv('--panel', '#ffffff'), text:cv('--text', '#1c1c1e'), muted:cv('--muted', '#6c6c72'), line:cv('--line', '#e4e4ea'), band:cv('--bg', '#f2f2f5') };
-  var M = 26, c = { arr:arr, top:1, a:a, b:b, W:W, M:M, T:T, virt:virtOn(), lw:0, out:[], gx:[], gTop:0, L:M, R:W - M, live:true };
+  var M = 26, c = { arr:arr, top:1, a:a, b:b, W:W, M:M, T:T, virt:virtOn(), lw:0, out:[], gx:[], gTop:0, L:M, R:W - M, live:true, mk:[], fo:0 };
   c.x = function(dn){ return c.L + (dn - c.a) / (c.b - c.a + 1) * (c.R - c.L); };
-  var bottom = rmLayout(c), H = Math.round(bottom + 28), back = [], tdn = todayDN(P);
-  c.gx.forEach(function(gx){ back.push('<line x1="' + gx.toFixed(1) + '" y1="' + c.gTop + '" x2="' + gx.toFixed(1) + '" y2="' + (H - 12) + '" stroke="' + T.line + '" stroke-opacity=".7"/>'); });
+  var bottom = rmLayout(c), H = Math.round(bottom + 14), back = [], tdn = todayDN(P), YE = Math.round(c.yEnd);
+  c.gx.forEach(function(gx){ back.push('<line x1="' + gx.toFixed(1) + '" y1="' + c.gTop + '" x2="' + gx.toFixed(1) + '" y2="' + YE + '" stroke="' + T.line + '" stroke-opacity=".7"/>'); });
+  c.mk.forEach(function(m){
+    if(m.d2 !== null) back.push('<rect x="' + m.x.toFixed(1) + '" y="' + c.gTop + '" width="' + Math.max(1, m.d2 - m.x).toFixed(1) + '" height="' + (YE - c.gTop) + '" fill="' + m.col + '" fill-opacity=".1"/>');
+    back.push('<line x1="' + m.x.toFixed(1) + '" y1="' + c.gTop + '" x2="' + m.x.toFixed(1) + '" y2="' + YE + '" stroke="' + m.col + '" stroke-width="1.3" stroke-dasharray="4 3"/>');
+  });
   if(prefs.todayHl !== false && tdn !== null && tdn >= c.a && tdn <= c.b){
     var tx = c.x(tdn + 0.5);
-    back.push('<line x1="' + tx.toFixed(1) + '" y1="' + c.gTop + '" x2="' + tx.toFixed(1) + '" y2="' + (H - 12) + '" stroke="#e5384a" stroke-width="1.5" stroke-dasharray="4 3"/>');
-    back.push('<text x="' + (tx + 4).toFixed(1) + '" y="' + (c.gTop + 11) + '" font-size="8.5" font-weight="700" fill="#e5384a" stroke="' + T.bg + '" stroke-width="3" paint-order="stroke">Oggi</text>');
+    back.push('<line x1="' + tx.toFixed(1) + '" y1="' + c.gTop + '" x2="' + tx.toFixed(1) + '" y2="' + YE + '" stroke="' + RM_RED + '" stroke-width="1.5" stroke-dasharray="4 3"/>');
+    back.push('<text x="' + (tx + 4).toFixed(1) + '" y="' + (c.gTop + 11) + '" font-size="8.5" font-weight="700" fill="' + RM_RED + '" stroke="' + T.bg + '" stroke-width="3" paint-order="stroke">Oggi</text>');
   }
   return { svg:'<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Roadmap del progetto">' + back.join('') + c.out.join('') + '</svg>', w:W, h:H };
 }

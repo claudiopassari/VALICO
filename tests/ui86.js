@@ -17,7 +17,7 @@ await p.goto(url+'?start=1');await W(500);
 ok(await isOpen('dlgStart'),'?start=1 apre la schermata iniziale');
 eq(await p.locator('#dlgStart .stact').allInnerTexts().then(a=>a.map(t=>t.split('\n')[0])),['Nuovo progetto','Apri un progetto','Progetto di esempio','Guida introduttiva'],'quattro azioni');
 ok((await p.locator('#dlgStart').innerText()).includes('SharePoint'),'cita SharePoint e OneDrive');
-ok((await p.locator('#stPill').innerText())==='v0.15.0','versione nella schermata');
+ok((await p.locator('#stPill').innerText())==='v0.16.0','versione nella schermata');
 // 3 nuovo progetto roadmap
 await p.locator('#dlgStart .stact[data-st="Nuovo progetto"]').click();await W(250);
 ok(await isOpen('dlgNew')&&await isOpen('dlgStart'),'la scelta del tipo si apre sopra la schermata iniziale');

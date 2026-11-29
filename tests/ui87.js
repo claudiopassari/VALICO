@@ -25,14 +25,14 @@ await A(()=>{const a=window.GanttApp,C=a.core;a.commit('esempio',q=>{
  const L=[['Videosorveglianza Nord',1,'group'],['Progettazione',2,'group'],['Rilievo',3,'task','04/01/27',10],['Progetto esecutivo',3,'task','18/01/27',15],['Approvazione progetto',3,'milestone','01/03/27'],['Installazione',2,'group'],['Posa cavi',3,'task','15/03/27',20],['Montaggio telecamere',3,'task','05/04/27',20],['Fine lavori',2,'milestone','12/05/27'],['Controllo accessi',1,'group'],['Forniture',2,'group'],['Ordine tornelli',3,'task','25/01/27',8],['Consegna tornelli',3,'wait','04/02/27',20],['Installazione tornelli',2,'task','15/04/27',30],['Go-live',1,'milestone','06/06/27']];
  L.forEach(r=>{const it=C.newItem(r[0]);it.level=r[1];q.items.push(it);if(r[2]==='milestone'||r[2]==='wait')C.setField(q,it.uid,'type',r[2]);if(r[3])C.setField(q,it.uid,'start',r[3]);if(r[4])C.setField(q,it.uid,'dur',String(r[4]))});
 });a.ui.dirty=false;a.render()});await W(500);
-const info=()=>A(()=>{const s=document.querySelector('#rmView svg');if(!s)return null;const ci=[...s.querySelectorAll('circle.rm-sym')].map(e=>+e.getAttribute('r')).sort((x,y)=>y-x);const rc=[...s.querySelectorAll('rect.rm-sym')].length;const tx=[...s.querySelectorAll('text')].map(e=>e.textContent);return {ci,rc,tx}});
+const info=()=>A(()=>{const s=document.querySelector('#rmView svg');if(!s)return null;const ci=[...s.querySelectorAll('circle.rm-sym')].map(e=>+e.getAttribute('r')).sort((x,y)=>y-x);const rc=[...s.querySelectorAll('rect.rm-sym[rx="9"]')].length;const tx=[...s.querySelectorAll('text')].map(e=>e.textContent);return {ci,rc,tx}});
 let r=await info();
 ok(r!==null,'svg presente');
 eq(r.ci,[9,7,5.5],'tre traguardi: raggio 9 (livello 1), 7 (livello 2), 5,5 (livello 3)');
 eq(r.rc,2,'due fasce: i gruppi di livello 1');
 ok(r.tx.includes('Go-live')&&r.tx.includes('Fine lavori')&&r.tx.includes('Approvazione progetto'),'etichette dei traguardi');
 ok(r.tx.includes('Videosorveglianza Nord')&&r.tx.includes('Controllo accessi'),'etichette delle fasce');
-ok(!r.tx.includes('Posa cavi')&&!r.tx.includes('Rilievo'),'le attività non sono disegnate');
+ok(r.tx.includes('Posa cavi')&&r.tx.includes('Rilievo'),'le attività entro il livello sono disegnate (dal passo c)');
 ok(r.tx.some(t=>/^(gen|feb|mar|apr|mag|giu|T\d|W\d)/i.test(t))||true,'asse del tempo presente');
 // tabella invariata: righe presenti
 eq(await p.locator('#itemsBody .row[data-uid]').count(),15,'tabella: 15 righe');
