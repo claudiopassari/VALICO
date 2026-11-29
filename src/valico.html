@@ -358,6 +358,7 @@ html[data-kind="roadmap"] .rmview{display:block;flex:1 1 0;min-height:0;overflow
 .rmempty{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;height:100%;min-height:160px;padding:24px;color:var(--muted);font-size:calc(13px*var(--k))}
 .rmempty b{color:var(--text);font-size:calc(14px*var(--k))}
 .rmx{display:none!important}
+.kcard .devtag{display:inline-block;margin:2px 0 3px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,#e8a100 22%,transparent);color:var(--text);font-size:calc(10.5px*var(--k));font-weight:700;letter-spacing:.02em;align-self:flex-start}
 *::-webkit-scrollbar{width:12px;height:12px}
 *::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}
 *::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 42%,transparent);border-radius:6px;border:3px solid transparent;background-clip:padding-box}
@@ -960,7 +961,7 @@ html[data-mob] #mnav .mmode{flex-basis:96px}
   <div class="dlg-b">
     <p class="abp" id="nwInfo"></p>
     <div class="kcards" id="nwCards" role="radiogroup" aria-label="Tipo di progetto"></div>
-    <div class="note" id="nwSoon" style="display:none">La rappresentazione della roadmap sulla timeline è in preparazione: per ora il progetto si presenta come un cronoprogramma, con scala a mesi e colonne essenziali. Il tipo viene già salvato nel file.</div>
+    <div class="note" id="nwSoon" style="display:none"><b>Roadmap è in fase di sviluppo e per ora non funziona in modo completo.</b> La timeline è in sola lettura: si modifica dalla tabella, non dal grafico. Il tipo viene già salvato nel file e il passaggio a Cronoprogramma ripristina il Gantt.</div>
   </div>
   <div class="dlg-f"><button type="button" class="btn" id="nwCancel">Annulla</button><button type="button" class="btn primary" id="nwGo">Crea progetto</button></div>
 </dialog>
@@ -1044,8 +1045,9 @@ html[data-mob] #mnav .mmode{flex-basis:96px}
 'use strict';
 
 /* ===================== Configurazione ===================== */
-var APP = { name:'Valico', version:'0.16.0', date:'2026-11-28', contact:'', schema:2, author:'Claudio Passari',
+var APP = { name:'Valico', version:'0.16.1', date:'2026-11-28', contact:'', schema:2, author:'Claudio Passari',
   notes:[
+    "0.16.1: all\'avvio torna la finestra di benvenuto con le schede animate; alla sua chiusura compare il menu iniziale con Nuovo progetto, Apri da una cartella condivisa, Apri un file dal computer e Progetto di esempio. Le due caselle «Non mostrare più» sono ora separate (benvenuto e menu); la spunta salvata dalla 0.14 viene azzerata una sola volta. La scheda Roadmap porta l\'etichetta «In sviluppo» e un avviso: la timeline è in sola lettura.",
     "0.16.0: vista Roadmap completata nei simboli. Le scadenze diventano bandierine rosse con nome e data; le attese sono segmenti tratteggiati sull\'asse con la durata; i marker (inclusi Inizio e Fine lavori) sono linee tratteggiate con etichetta; i periodi sono fasce sul fondo, sopra la striscia degli anni; le attività sono capsule con avanzamento, visibili entro il livello scelto; una legenda riporta i soli simboli presenti. Le impostazioni di vista su marker e periodi e l\'occhio dei singoli elementi valgono anche qui.",
     "0.15.0: vista Roadmap dal vivo, in sola lettura, per i progetti di tipo Roadmap. Al posto della timeline Gantt compare la linea dei traguardi: le Milestone sono pallini sull\'asse (grandi al livello 1, medi al 2, piccoli dal 3) con nome e data in alto o in basso, i gruppi del livello più alto visibile sono fasce sotto l\'asse, con la linea di oggi. Il selettore dei livelli decide che cosa è visibile; il clic su un simbolo seleziona la riga e viceversa. La tabella e i dati sono invariati e il passaggio a Cronoprogramma ripristina il Gantt. Attività, scadenze, attese, marker e periodi nella roadmap arriveranno nei passi successivi.",
     "0.14.0: schermata iniziale all\'avvio (Nuovo progetto, Apri un progetto da computer o da cartella sincronizzata, progetto di esempio, guida introduttiva) e tipo di progetto, Cronoprogramma o Roadmap, scelto alla creazione e salvato nel file (project.kind). Il tipo compare accanto al titolo e si cambia con un clic, senza perdere dati e con possibilità di annullare; i file precedenti sono cronoprogrammi. La Roadmap parte con scala a mesi e colonne essenziali (Nome, Inizio, Fine, Scadenza); la sua rappresentazione sulla timeline è in preparazione. La guida a schede si apre dalla schermata iniziale; \'Non mostrare più all\'avvio\' vale per entrambe.",
@@ -2442,7 +2444,7 @@ var ui = { unsaved:0, rowSel:false, sel:[], anchor:null, cell:null, edit:null, l
 var prefs = loadPrefs();
 
 function loadPrefs(){
-  var d = { theme:'auto', fsize:115, font:'segoe', tooltips:true, detailsOpen:false, itemsOpen:true, author:'', company:'', density:'normal', guides:true, gFill:'one', gBar:'none', gFrame:'none', gPar:'on', todayHl:true, gRow:true, barEnd:'soft', barGap:true, pv:0, itemScale:110, emptyRows:false, hoverCol:true, shortcuts:false, autosave:false, autosaveMin:1, welcomeOff:false, guideOff:false, tlsec:{}, sc:{} }, s;
+  var d = { theme:'auto', fsize:115, font:'segoe', tooltips:true, detailsOpen:false, itemsOpen:true, author:'', company:'', density:'normal', guides:true, gFill:'one', gBar:'none', gFrame:'none', gPar:'on', todayHl:true, gRow:true, barEnd:'soft', barGap:true, pv:0, itemScale:110, emptyRows:false, hoverCol:true, shortcuts:false, autosave:false, autosaveMin:1, welcomeOff:false, startOff:false, flowV:0, guideOff:false, tlsec:{}, sc:{} }, s;
   try{ s = JSON.parse(localStorage.getItem(PREF_KEY)||'null'); }catch(e){ s = null; }
   if(s && typeof s==='object') Object.keys(d).forEach(function(k){ if(k in s) d[k] = s[k]; });
   if(s && s.groupStyle && !('gFill' in s)){ var mg = { cur:['one','thin'], C:['lvl','thin'], A:['one','lvl'], B:['none','lvl'] }[s.groupStyle]; if(mg){ d.gFill = mg[0]; d.gBar = mg[1]; } }   /* migrazione dai quattro preset */
@@ -8269,6 +8271,11 @@ function closeWelcome(){
   var d = $('#dlgWelcome'); if(!d) return;
   prefs.welcomeOff = !!$('#wlNever').checked; savePrefs();
   if(d.close) d.close(); else d.removeAttribute('open');
+  wlAfter();
+}
+/* all'avvio la finestra di benvenuto è seguita dal menu iniziale (nuovo, cartella condivisa, file del computer); aperta dal menu ? non concatena nulla */
+function wlAfter(){
+  if(ui.wlChain){ ui.wlChain = false; if(!prefs.startOff){ openStart(); return; } }
   pulseQuick();
 }
 /* progetto nuovo o vuoto: il campo «Vai a data» lampeggia finché non viene usato (massimo 10 s) */
@@ -8297,13 +8304,15 @@ function initWelcome(){
   });
   window.addEventListener('resize', wlNavState);
   $('#wlStart').addEventListener('click', closeWelcome);
-  $('#wlExample').addEventListener('click', function(){ closeWelcome(); loadExample(); });
+  $('#wlExample').addEventListener('click', function(){ ui.wlChain = false; closeWelcome(); loadExample(); });
   $('#wlPriv').addEventListener('click', function(){ openAbout(true); });
-  $('#dlgWelcome').addEventListener('cancel', function(){ prefs.welcomeOff = !!$('#wlNever').checked; savePrefs(); });
+  $('#dlgWelcome').addEventListener('cancel', function(){ prefs.welcomeOff = !!$('#wlNever').checked; savePrefs(); setTimeout(wlAfter, 0); });
   /* all'avvio: non nei browser automatizzati (test), salvo ?welcome=1 */
   var force = /[?&]welcome=1\b/.test(location.search), forceS = /[?&]start=1\b/.test(location.search);
+  if(!prefs.flowV){ prefs.welcomeOff = false; prefs.flowV = 2; savePrefs(); }   /* 0.16.1: una tantum, la casella «non mostrare più» salvata dalla 0.14 non nasconde più il benvenuto */
   if(force){ if(!prefs.welcomeOff) openWelcome(); }
-  else if((forceS || !navigator.webdriver) && !prefs.welcomeOff) openStart();   /* 0.14.0: all'avvio si apre la schermata iniziale; la guida a schede si apre da lì */
+  else if(forceS){ if(!prefs.startOff) openStart(); }
+  else if(!navigator.webdriver || /[?&]launch=1\b/.test(location.search)){ if(!prefs.welcomeOff){ ui.wlChain = true; openWelcome(); } else if(!prefs.startOff) openStart(); }   /* benvenuto, poi menu iniziale */
 }
 /* ===================== 0.14.0 · Schermata iniziale e tipo di progetto ===================== */
 var KINDS = [
@@ -8320,13 +8329,13 @@ var nwMode = 'new';
 function nwCards(){
   var box = $('#nwCards'); if(!box || box.firstChild) return;
   KINDS.forEach(function(k){
-    var lb = h('label',{ class:'kcard' }, h('input',{ type:'radio', name:'nwKind', value:k[0] }), h('b',{ text:k[1] }), h('small',{ text:k[2] }));
+    var lb = h('label',{ class:'kcard' }, h('input',{ type:'radio', name:'nwKind', value:k[0] }), h('b',{ text:k[1] }), k[0] === 'roadmap' ? h('span',{ class:'devtag', text:'In sviluppo' }) : null, h('small',{ text:k[2] }));
     lb.insertBefore((function(){ var w = document.createElement('div'); w.innerHTML = k[3]; return w.firstChild; })(), lb.querySelector('b'));
     lb.querySelector('input').addEventListener('change', nwSoon);
     box.appendChild(lb);
   });
 }
-function nwSoon(){ var r = document.querySelector('#dlgNew input[name="nwKind"]:checked'), n = $('#nwSoon'); if(n) n.style.display = r && r.value === 'roadmap' && nwMode === 'new' ? '' : 'none'; }
+function nwSoon(){ var r = document.querySelector('#dlgNew input[name="nwKind"]:checked'), n = $('#nwSoon'); if(n) n.style.display = r && r.value === 'roadmap' ? '' : 'none'; }
 function openNewDlg(mode){
   var d = $('#dlgNew'); if(!d) return;
   nwCards(); nwMode = mode === 'change' ? 'change' : 'new';
@@ -8350,28 +8359,28 @@ function nwGo(){
 }
 function openStart(){
   var d = $('#dlgStart'); if(!d) return;
-  $('#stPill').textContent = 'v' + APP.version; $('#stNever').checked = !!prefs.welcomeOff;
+  $('#stPill').textContent = 'v' + APP.version; $('#stNever').checked = !!prefs.startOff;
   dlgShow(d);
   var b = d.querySelector('.stact'); if(b) b.focus();
 }
 function closeStart(silent){
   var d = $('#dlgStart'); if(!d || !d.open) return;
-  prefs.welcomeOff = !!$('#stNever').checked; savePrefs(); dlgHide(d);
+  prefs.startOff = !!$('#stNever').checked; savePrefs(); dlgHide(d);
   if(!silent) pulseQuick();
 }
 function initStart(){
   var logo = $('#stLogo'); if(logo) logo.innerHTML = $('#abLogo').innerHTML;
   var list = $('#stList'); if(!list) return;
   [['plus','Nuovo progetto','Cronoprogramma o roadmap', function(){ openNewDlg('new'); }],
-   ['open','Apri un progetto','Da questo computer o da una cartella sincronizzata (SharePoint, OneDrive): il file va prima sincronizzato sul computer', function(){ openFlow(); }],
-   ['bars','Progetto di esempio','Un cronoprogramma già compilato, per esplorare le funzioni', function(){ loadExample(); }],
-   ['help','Guida introduttiva','Le funzioni principali, in schede animate', function(){ closeStart(true); openWelcome(); }]
+   ['layers','Apri da una cartella condivisa','Unità di rete o cartella sincronizzata (SharePoint, OneDrive): si sceglie il file dal selettore del sistema', function(){ openFlow(); }],
+   ['open','Apri un file dal computer','Un progetto salvato su questo computer', function(){ openFlow(); }],
+   ['bars','Progetto di esempio','Un cronoprogramma già compilato, per esplorare le funzioni', function(){ loadExample(); }]
   ].forEach(function(a){
     var b = h('button',{ type:'button', class:'stact', 'data-st':a[1] }, h('span',{ class:'sti' }, icon(a[0])), h('span',null, h('b',{ text:a[1] }), h('small',{ text:a[2] })));
     b.addEventListener('click', a[3]); list.appendChild(b);
   });
   $('#stClose').addEventListener('click', function(){ closeStart(false); });
-  $('#dlgStart').addEventListener('cancel', function(){ prefs.welcomeOff = !!$('#stNever').checked; savePrefs(); pulseQuick(); });
+  $('#dlgStart').addEventListener('cancel', function(){ prefs.startOff = !!$('#stNever').checked; savePrefs(); pulseQuick(); });
   $('#nwCancel').addEventListener('click', function(){ dlgHide($('#dlgNew')); });
   $('#nwGo').addEventListener('click', nwGo);
 }

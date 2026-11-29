@@ -2,6 +2,10 @@
 
 Elenco delle novità per versione (stesso testo mostrato in Valico, finestra Informazioni › Novità delle versioni).
 
+## 0.16.1
+
+All'avvio torna la finestra di benvenuto con le schede animate; alla sua chiusura compare il menu iniziale con Nuovo progetto, Apri da una cartella condivisa, Apri un file dal computer e Progetto di esempio. Le due caselle «Non mostrare più» sono separate (benvenuto e menu); la spunta salvata dalla 0.14 viene azzerata una sola volta. La scheda Roadmap porta l'etichetta «In sviluppo» e un avviso: la timeline è in sola lettura.
+
 ## 0.16.0
 
 Vista Roadmap completata nei simboli. Le scadenze diventano bandierine rosse con nome e data; le attese sono segmenti tratteggiati sull'asse con la durata; i marker (inclusi Inizio e Fine lavori) sono linee tratteggiate con etichetta; i periodi sono fasce sul fondo, sopra la striscia degli anni; le attività sono capsule con avanzamento, visibili entro il livello scelto; una legenda riporta i soli simboli presenti. Le impostazioni di vista su marker e periodi e l'occhio dei singoli elementi valgono anche qui.

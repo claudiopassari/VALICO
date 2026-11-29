@@ -15,9 +15,9 @@ ok(await A(()=>window.GanttApp.P.view.scale)==='weeks','cronoprogramma: scala a 
 // 2 avvio forzato
 await p.goto(url+'?start=1');await W(500);
 ok(await isOpen('dlgStart'),'?start=1 apre la schermata iniziale');
-eq(await p.locator('#dlgStart .stact').allInnerTexts().then(a=>a.map(t=>t.split('\n')[0])),['Nuovo progetto','Apri un progetto','Progetto di esempio','Guida introduttiva'],'quattro azioni');
+eq(await p.locator('#dlgStart .stact').allInnerTexts().then(a=>a.map(t=>t.split('\n')[0])),['Nuovo progetto','Apri da una cartella condivisa','Apri un file dal computer','Progetto di esempio'],'quattro azioni');
 ok((await p.locator('#dlgStart').innerText()).includes('SharePoint'),'cita SharePoint e OneDrive');
-ok((await p.locator('#stPill').innerText())==='v0.16.0','versione nella schermata');
+ok((await p.locator('#stPill').innerText())==='v0.16.1','versione nella schermata');
 // 3 nuovo progetto roadmap
 await p.locator('#dlgStart .stact[data-st="Nuovo progetto"]').click();await W(250);
 ok(await isOpen('dlgNew')&&await isOpen('dlgStart'),'la scelta del tipo si apre sopra la schermata iniziale');
@@ -50,7 +50,7 @@ eq(await p.locator('#nwTitle').innerText(),'Tipo di progetto','titolo in modalit
 eq(await p.locator('#nwGo').innerText(),'Applica','pulsante Applica');
 ok(await p.locator('#dlgNew input[value="schedule"]').isChecked(),'selezione = tipo corrente');
 await p.locator('#dlgNew .kcard',{hasText:'Roadmap'}).click();await W(100);
-ok(!(await p.locator('#nwSoon').isVisible()),'in modalità cambio niente avviso di creazione');
+ok(await p.locator('#nwSoon').isVisible(),'in modalità cambio: avviso di sviluppo per Roadmap');
 await p.locator('#nwGo').click();await W(400);
 eq(await A(()=>[window.GanttApp.P.project.kind,document.getElementById('kindPill').textContent]),['roadmap','Roadmap'],'tipo cambiato');
 ok(await A(()=>JSON.stringify(window.GanttApp.P.items))===items0,'gli item non cambiano');
@@ -79,7 +79,7 @@ eq(await A(()=>window.GanttApp.P.project.kind),'schedule','senza blocco project:
 await p.addInitScript(()=>{});
 await p.goto(url+'?start=1');await W(400);
 await p.evaluate(o=>{window.showOpenFilePicker=async()=>[{getFile:async()=>new File([JSON.stringify(o)],'aperto.json',{type:'application/json'}),createWritable:async()=>({})}]},o2);
-await p.locator('#dlgStart .stact[data-st="Apri un progetto"]').click();await W(600);
+await p.locator('#dlgStart .stact[data-st="Apri un file dal computer"]').click();await W(600);
 ok(!(await isOpen('dlgStart')),'Apri: la schermata iniziale si chiude dopo l\'apertura');
 eq(await A(()=>window.GanttApp.P.project.kind),'roadmap','Apri: tipo letto dal file');
 // 8 esempio
@@ -90,8 +90,7 @@ ok(await A(()=>window.GanttApp.P.items.length)>10,'Esempio: progetto caricato');
 eq(await A(()=>window.GanttApp.P.project.kind),'schedule','Esempio: cronoprogramma');
 // 9 guida
 await p.goto(url+'?start=1');await W(400);
-await p.locator('#dlgStart .stact[data-st="Guida introduttiva"]').click();await W(400);
-ok(await isOpen('dlgWelcome')&&!(await isOpen('dlgStart')),'Guida: si apre la guida a schede');
+ok(await p.locator('#dlgStart .stact[data-st="Guida introduttiva"]').count()===0,'la guida non è più una voce del menu (si apre all\'avvio)');
 await p.keyboard.press('Escape');await W(150);
 // 10 chiudi e non mostrare più (contesto separato, senza precaricamento delle preferenze)
 {const c2=await b.newContext({viewport:{width:1700,height:900}});const q=await c2.newPage();q.on('dialog',d=>d.accept());
@@ -99,11 +98,11 @@ const QA=f=>q.evaluate(f);const qo=id=>q.evaluate(i=>document.getElementById(i).
 await q.goto(url+'?start=1');await W(400);
 ok(await qo('dlgStart'),'secondo contesto: schermata mostrata');
 await q.locator('#stNever').check();await q.locator('#stClose').click();await W(200);
-ok(await QA(()=>JSON.parse(localStorage.getItem('gantt.prefs.v1')).welcomeOff===true),'preferenza salvata');
+ok(await QA(()=>JSON.parse(localStorage.getItem('gantt.prefs.v1')).startOff===true),'preferenza salvata');
 ok(await QA(()=>document.getElementById('gtQuick').classList.contains('pulse')),'Chiudi: Vai a data lampeggia sul progetto vuoto');
 await q.goto(url+'?start=1');await W(400);
 ok(!(await qo('dlgStart')),'Non mostrare più: rispettato');
-await QA(()=>{const x=JSON.parse(localStorage.getItem('gantt.prefs.v1'));x.welcomeOff=false;localStorage.setItem('gantt.prefs.v1',JSON.stringify(x))});
+await QA(()=>{const x=JSON.parse(localStorage.getItem('gantt.prefs.v1'));x.startOff=false;localStorage.setItem('gantt.prefs.v1',JSON.stringify(x))});
 await q.goto(url+'?start=1');await W(400);
 ok(await qo('dlgStart'),'preferenza azzerata: torna a comparire');
 await q.keyboard.press('Escape');await W(150);
