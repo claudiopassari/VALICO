@@ -31,7 +31,10 @@ const days=await A(()=>[...document.querySelectorAll('.rngcal button.d:not(.o)')
 await p.mouse.move(days[0][0],days[0][1]);await p.mouse.down();await p.mouse.move(days[3][0],days[3][1],{steps:5});
 ok(await p.locator('.rngcal .d.rg').count()===4,'intervallo evidenziato durante il trascinamento: '+await p.locator('.rngcal .d.rg').count());
 await p.mouse.up();await W(300);
-ok(await p.locator('.gotop').count()===0,'popover chiuso dopo la selezione');
+ok(await p.locator('.gotop').count()===1&&/4 giorni solari/.test(await p.locator('#gtSum').innerText()),'selezione: il popover resta aperto con il riepilogo dei giorni: '+await p.locator('#gtSum').innerText());
+ok(/lavorativ/.test(await p.locator('#gtSum').innerText())&&/non lavorativi/.test(await p.locator('#gtSum').innerText()),'riepilogo con giorni solari, lavorativi e non lavorativi');
+await p.locator('.gotop [data-g="go"]').click();await W(300);
+ok(await p.locator('.gotop').count()===0,'popover chiuso dopo la selezione e Vai');
 ok(errs.length===0,'nessun errore: '+errs.join('|'));
 // calendario virtuale: Vai a data con griglia G1..G35 e trascinamento
 await A(()=>{const A=window.GanttApp;A.commit('virt',q=>{A.core.opToVirtual(q)})});await W(300);
@@ -41,6 +44,8 @@ ok(await p.locator('.rngcal button.d').count()===35,'35 giorni numerati per pagi
 const vd=await A(()=>[...document.querySelectorAll('.rngcal button.d')].slice(2,6).map(x=>{const r=x.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,x.textContent]}));
 eq(vd.map(x=>x[2]),['G3','G4','G5','G6'],'etichette G');
 await p.mouse.move(vd[0][0],vd[0][1]);await p.mouse.down();await p.mouse.move(vd[3][0],vd[3][1],{steps:5});await p.mouse.up();await W(300);
-ok(await p.locator('.gotop').count()===0,'popover chiuso dopo la selezione dell\'intervallo virtuale');
+ok(/4 giorni solari · 4 lavorativi · 0 non lavorativi/.test(await p.locator('#gtSum').innerText()),'virtuale: tutti i giorni lavorativi: '+await p.locator('#gtSum').innerText());
+await p.locator('.gotop [data-g="go"]').click();await W(300);
+ok(await p.locator('.gotop').count()===0,'popover chiuso dopo la selezione dell\'intervallo virtuale e Vai');
 ok(errs.length===0,'nessun errore (virtuale): '+errs.join('|'));
 console.log('pass',pass,'fail',fail);await b.close()})();

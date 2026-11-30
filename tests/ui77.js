@@ -23,7 +23,7 @@ ok(await p.locator('.calp').count()===0,'il selettore si chiude');
 // annulla: una sola operazione
 await ev(()=>GanttApp.undo());await W(200);const d2=await dates();ok(JSON.stringify(d2)!==JSON.stringify(d1),'un solo annulla ripristina entrambe le date');
 // clic singolo: immediato
-await open('end');await p.locator('.calp .d:not(.o)').nth(20).click();await W(300);
+await open('end');await p.locator('.calp .d:not(.o)').last().click();await W(300);
 const d3=await dates();ok(d3[1]&&d3[1]!==d2[1],'clic singolo sulla fine: immediato '+JSON.stringify(d3));
 // trascinamento dalla parte opposta (verso sinistra)
 await open('start');const dd=p.locator('.calp .d:not(.o)');await dd.nth(18).hover();await p.mouse.down();await dd.nth(12).hover();await p.mouse.up();await W(300);

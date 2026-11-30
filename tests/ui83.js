@@ -56,7 +56,8 @@ await A(()=>window.GanttApp.act&&0);
 await AA(()=>{const A=window.GanttApp,P=A.P;const a=P.items.find(i=>i.name==='Scavi').uid,b=P.items.find(i=>i.name==='Casseri').uid;A.commit('rig',q=>A.core.opSetRigid(q,a,b,true))});
 await W(200);
 ok(await p.locator('#tlBody .tdeps .dep.rigid').count()>=1,'freccia rigida con classe dedicata');
-ok((await p.locator('#tlBody .tdeps .lagb').allTextContents()).some(t=>/R/.test(t)),'badge R presente');
+ok(!(await p.locator('#tlBody .tdeps .lagb').allTextContents()).some(t=>/R/.test(t)),'nessuna sigla R');
+ok(await p.locator('#tlBody .tdeps .dep.rigid').first().evaluate(e=>{const c=getComputedStyle(e);return parseFloat(c.strokeWidth)<=1.6&&c.strokeDasharray!=='none'}),'rigido: tratto sottile e tratteggiato, come un collegamento normale');
 // 9) gesto a due clic con Maiusc
 await AA(()=>{const A=window.GanttApp,P=A.P;A.commit('clr',q=>{q.items.forEach(x=>{x.predecessors=[]})})});await W(150);
 const ctr=async(n,e)=>AA(([n,e])=>{const el=document.querySelector('#tlBody .ldot[data-u="'+window.GanttApp.P.items.find(i=>i.name===n).uid+'"][data-e="'+e+'"]');const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]},[n,e]);

@@ -289,8 +289,8 @@ html[data-gr="1"] .row.grp .c{background-image:linear-gradient(color-mix(in srgb
 #tlBody.linking{cursor:crosshair}
 .tlink{position:absolute;left:0;top:0;z-index:8;pointer-events:none;overflow:visible}
 .tlink path{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:5 3}
-.tlink.rig path{stroke-width:3.6;stroke-dasharray:none}
-.tdeps .dep.rigid{stroke-width:3;stroke:var(--text);opacity:.85}.tdeps .dep.rigid.on,.tdeps .dep.rigid.rel{stroke:var(--accent);opacity:1}.tdeps .dep.rigid.bad{stroke:var(--danger)}
+.tlink.rig path{stroke-width:2;stroke-dasharray:8 3}
+.tdeps .dep.rigid{stroke-width:1.5;stroke:var(--text);opacity:.9;stroke-dasharray:7 3}.tdeps .dep.rigid.on,.tdeps .dep.rigid.rel{stroke:var(--accent);opacity:1}.tdeps .dep.rigid.bad{stroke:var(--danger)}
 .bx.rigm{outline:2px dashed var(--accent);outline-offset:2px}
 .cpick{padding:2px 0}
 .cmask .cgrid{display:grid;grid-template-columns:repeat(7,26px) 34px repeat(2,26px);gap:6px;margin:8px 0}
@@ -411,6 +411,10 @@ html:not(.showsc) .shortcuts,.panel.closed .shortcuts,#pItems.closed .shortcuts{
 .bar.ghost.gt-milestone{height:16px;width:16px!important;margin-left:-8px;top:50%;margin-top:-8px;transform:rotate(45deg);border-radius:3px}
 .bar.ghost.gt-indication{height:4px;top:50%;margin-top:-2px;border-radius:2px}
 .bar.ghost.gt-wait{background:transparent!important}
+.drawcur{position:fixed;z-index:60;pointer-events:none;display:none;align-items:center;gap:2px;padding:2px 5px 2px 3px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.18);opacity:.85}
+.drawcur svg{width:16px;height:16px;display:block}
+.drawcur i{font:700 10px/1 system-ui,sans-serif;font-style:normal;color:var(--muted)}
+.drawcur.armed{opacity:1;border-color:var(--accent)}
 .gtag{position:absolute;top:50%;transform:translateY(-50%);font-size:11px;font-weight:650;color:var(--accent);background:var(--panel);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;white-space:nowrap;pointer-events:none;z-index:6}
 .row .c.dflt .t{opacity:.5}
 .bar.brk{background:none!important;box-shadow:none!important;overflow:visible;outline:0!important}
@@ -517,7 +521,7 @@ html:not(.showsc) .shortcuts,.panel.closed .shortcuts,#pItems.closed .shortcuts{
 #dlgAi[open]{width:min(860px,96vw)}.aitxt{width:100%;min-height:120px;resize:vertical;font:inherit;box-sizing:border-box}.aidet{margin-top:10px}.aidet summary{cursor:pointer;font-weight:600;padding:4px 0}.aiprev td,.aiprev th{white-space:nowrap}.aiprev td:nth-child(2){white-space:normal}
 #panels .cols .c.hdrag{opacity:.45}.hdmark{position:absolute;top:0;bottom:0;width:3px;background:var(--accent);z-index:30;pointer-events:none}body.hdragging{cursor:grabbing;user-select:none}
 #panels .cols .c[data-hcol]:not([data-hcol=name]){cursor:grab}
-.rngcal .d{user-select:none}.rngcal[data-v] .grid{grid-template-columns:repeat(7,1fr)}.rngcal .d{white-space:nowrap}.rngcal .d.rg{background:var(--accent-soft,rgba(37,99,235,.18));border-radius:0}.rngcal .d.rge{background:var(--accent);color:#fff}
+.rngcal .d{user-select:none}.rngcal[data-v] .grid{grid-template-columns:repeat(7,1fr)}.rngcal .d{white-space:nowrap}.rngcal .d.rg,.rngcal .d.nw.rg{background:var(--accent-soft,rgba(37,99,235,.18));border-radius:0}.rngcal .d.rge{background:var(--accent);color:#fff}.rngcal .d.nw.rge{background:var(--accent);color:#fff}
 .calb.big svg{width:15px;height:15px}
 .calb:disabled{opacity:.2;cursor:default}
 .calp{width:calc(7*34px*var(--k))}
@@ -550,7 +554,13 @@ html:not(.showsc) .shortcuts,.panel.closed .shortcuts,#pItems.closed .shortcuts{
 .mostrafly.open{display:inline-flex}
 .mostrafly::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
 .gtbox{display:inline-flex;align-items:center;gap:2px;height:100%}
-.gtin{width:calc(86px*var(--k));height:calc(24px*var(--k));border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);padding:0 6px;font:inherit;font-size:.92em}
+.gtwrap{position:relative;display:inline-flex;align-items:center}
+.gtwrap .gtin{padding-right:calc(26px*var(--k))}
+.gtcal{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:calc(22px*var(--k));height:calc(22px*var(--k));border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.gtcal:hover{background:var(--accent2);color:var(--accent)}
+.gtcal svg{width:calc(15px*var(--k));height:calc(15px*var(--k));stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gtsum{margin-top:8px;font-weight:600}
+.gtin{width:calc(104px*var(--k));height:calc(24px*var(--k));border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);padding:0 6px;font:inherit;font-size:.92em}
 .gtin:focus{outline:2px solid var(--accent);outline-offset:0}
 .gtgo{height:calc(24px*var(--k));border:0;border-radius:7px;background:var(--accent2);color:var(--accent);font:inherit;font-size:.92em;padding:0 9px;cursor:pointer}
 .gtgo:hover{background:var(--accent);color:var(--onacc)}
@@ -1045,8 +1055,9 @@ html[data-mob] #mnav .mmode{flex-basis:96px}
 'use strict';
 
 /* ===================== Configurazione ===================== */
-var APP = { name:'Valico', version:'0.16.1', date:'2026-11-28', contact:'', schema:2, author:'Claudio Passari',
+var APP = { name:'Valico', version:'0.17.0', date:'2026-11-28', contact:'', schema:2, author:'Claudio Passari',
   notes:[
+    "0.17.0: copia, taglia e incolla di righe (Ctrl+C, Ctrl+X, Ctrl+V dal numero di riga o dalla barra), gruppi compresi: la copia mantiene i collegamenti interni, il taglia sposta le righe con identificativi e collegamenti; negli appunti restano le righe come testo tabulato. Assistente AI ridisegnato: icona nella barra del pannello Item, una sola casella di testo e un solo pulsante, Copilot assistito come modalità predefinita, impostazioni e riservatezza in una sezione chiusa, nessuna attivazione preliminare. Il modello Excel è ora vergine (nessuna riga, assegnatario o calendario del progetto aperto), con la sola tabella degli item e le colonne riordinate (identificazione, pianificazione, logica, risorse, stato, testi); l\'importazione legge le intestazioni per nome e i file precedenti restano importabili. Collegamenti rigidi: tratto sottile e tratteggiato, senza sigla, e un pulsante dedicato accanto al collegamento flessibile. Barra della timeline: l\'icona accanto a «Vai» adatta lo zoom a tutto il progetto (come il doppio clic sulla barra di scorrimento) e il calendario è nella casella della data, con il riepilogo dei giorni solari, lavorativi e non lavorativi della selezione; la selezione sul calendario non porta più subito alla data: si conferma con Vai. Disegno rapido: premendo 1, 2, 3 o 4 con il puntatore sull\'area vuota della timeline, accanto al puntatore compare il simbolo del tipo che verrà disegnato (attività, milestone, indicazione, attesa); poi si disegna. Esc annulla la scelta.",
     "0.16.1: all\'avvio torna la finestra di benvenuto con le schede animate; alla sua chiusura compare il menu iniziale con Nuovo progetto, Apri da una cartella condivisa, Apri un file dal computer e Progetto di esempio. Le due caselle «Non mostrare più» sono ora separate (benvenuto e menu); la spunta salvata dalla 0.14 viene azzerata una sola volta. La scheda Roadmap porta l\'etichetta «In sviluppo» e un avviso: la timeline è in sola lettura.",
     "0.16.0: vista Roadmap completata nei simboli. Le scadenze diventano bandierine rosse con nome e data; le attese sono segmenti tratteggiati sull\'asse con la durata; i marker (inclusi Inizio e Fine lavori) sono linee tratteggiate con etichetta; i periodi sono fasce sul fondo, sopra la striscia degli anni; le attività sono capsule con avanzamento, visibili entro il livello scelto; una legenda riporta i soli simboli presenti. Le impostazioni di vista su marker e periodi e l\'occhio dei singoli elementi valgono anche qui.",
     "0.15.0: vista Roadmap dal vivo, in sola lettura, per i progetti di tipo Roadmap. Al posto della timeline Gantt compare la linea dei traguardi: le Milestone sono pallini sull\'asse (grandi al livello 1, medi al 2, piccoli dal 3) con nome e data in alto o in basso, i gruppi del livello più alto visibile sono fasce sotto l\'asse, con la linea di oggi. Il selettore dei livelli decide che cosa è visibile; il clic su un simbolo seleziona la riga e viceversa. La tabella e i dati sono invariati e il passaggio a Cronoprogramma ripristina il Gantt. Attività, scadenze, attese, marker e periodi nella roadmap arriveranno nei passi successivi.",
@@ -1162,6 +1173,9 @@ var ICONS = {
   ind:'<path d="M4 13h16M4 9v8M20 9v8"/><path d="M8 6h8" stroke-width="1.6"/>',
   indent:'<path d="M4 6h16M11 12h9M11 18h9M4 9l4 3-4 3z"/>',
   outdent:'<path d="M4 6h16M11 12h9M11 18h9M8 9l-4 3 4 3z"/>',
+  fitall:'<path d="M4 6v12M20 6v12M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/>',
+  linkrigid:'<rect x="2.5" y="9" width="11" height="6" rx="3"/><rect x="10.5" y="9" width="11" height="6" rx="3"/>',
+  sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
   palette:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/>',
@@ -2940,6 +2954,94 @@ function actDuplicate(){
   commit('Duplica', function(p){ added = opDuplicate(p, ui.sel.slice()); });
   if(added.length){ ui.sel = added.slice(); ui.anchor = added[0]; ui.cell = { uid:added[0], col:(ui.cell && ui.cell.col) || 'name' }; render(); scrollToRow(added[0]); }
 }
+/* ===================== Copia, taglia e incolla di righe (0.17.0) =====================
+   Ctrl+C, Ctrl+X e Ctrl+V con una o più righe selezionate dal numero di riga (o dalla barra), gruppi compresi con tutti i loro elementi.
+   Copia: nuove righe con nuovi identificativi; i collegamenti tra le righe copiate sono mantenuti, quelli verso righe non copiate no.
+   Taglia: le righe si spostano alla posizione di incolla, con identificativi e collegamenti invariati. Le righe sono incollate dopo la riga
+   selezionata (dopo il suo gruppo, se è un gruppo) allo stesso livello, oppure in fondo. Negli appunti di sistema restano le righe come testo tabulato (apribile in Excel). */
+function rowClipMode(){ return !!(ui.sel.length && (ui.rowSel || !ui.cell)); }
+function rowClipBlocked(){
+  if(ui.edit) return true;
+  try{ if(String(window.getSelection()).length) return true; }catch(x){}
+  var ae = document.activeElement, tg = ae && ae.tagName;
+  if(tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (ae && ae.isContentEditable)) return true;
+  return !!document.querySelector('dialog[open]');
+}
+function rowClipSnapshot(uids){
+  var tops = topsOf(P, uids), rows = [];
+  tops.forEach(function(i){ var e = blockEnd(P, i), j; for(j = i; j < e; j++) rows.push(JSON.parse(JSON.stringify(P.items[j]))); });
+  return rows;
+}
+function rowClipText(rows){
+  var tp = { milestone:'Milestone', indication:'Indicazione', wait:'Attesa', group:'Gruppo' };
+  return rows.map(function(it, i){
+    var grp = i + 1 < rows.length && rows[i + 1].level > it.level;
+    return [i + 1, it.level, grp ? 'Gruppo' : (tp[it.type] || 'Attività'), it.name || '', it.start ? fmtISO(it.start) : '', it.duration || '', it.end ? fmtISO(it.end) : '', it.deadline ? fmtISO(it.deadline) : '', '', it.assignee || '', it.crew != null ? it.crew : '', it.hoursPerDay != null ? it.hoursPerDay : '', it.progress ? Math.round(it.progress) : '', it.barLabel || '', (it.notes || '').replace(/[\t\r\n]+/g, ' ')].join('\t');
+  }).join('\n');
+}
+function rowClipDo(cut, e){
+  var rows = rowClipSnapshot(ui.sel);
+  if(!rows.length) return false;
+  if(cut && ui.consult){ toast(CONSULT_MSG, 3600); if(e) e.preventDefault(); return true; }
+  var txt = rowClipText(rows);
+  ui.clip = { rows:rows, cut:!!cut, uids:rows.map(function(r){ return r.uid; }), text:txt };
+  try{ if(e && e.clipboardData){ e.clipboardData.setData('text/plain', txt); e.preventDefault(); } }catch(x){}
+  toast(rows.length + (rows.length === 1 ? ' riga ' : ' righe ') + (cut ? 'tagliata: scegli dove incollarla (Ctrl+V) per spostarla.' : 'copiata.'), 2600);
+  return true;
+}
+function opPasteRows(p, clip, targetUid){
+  var rows = clip.rows, here = clip.cut && clip.uids.every(function(u){ return findIdx(p, u) >= 0; }), cutSet = {}, minL = 99, moved = [], made = [], dropped = 0, k;
+  rows.forEach(function(r){ if(r.level < minL) minL = r.level; });
+  if(here){
+    clip.uids.forEach(function(u){ cutSet[u] = 1; });
+    if(targetUid && cutSet[targetUid]) throw new Error('Scegli come destinazione una riga che non faccia parte di quelle tagliate.');
+    moved = p.items.filter(function(x){ return cutSet[x.uid]; });
+    var rest = p.items.filter(function(x){ return !cutSet[x.uid]; }); p.items.length = 0; Array.prototype.push.apply(p.items, rest);
+  } else {
+    var map = {};
+    moved = rows.map(function(r){ var c = JSON.parse(JSON.stringify(r)); map[r.uid] = uid(); c.uid = map[r.uid]; c.baseline = {}; return c; });
+    moved.forEach(function(c){
+      var keep = [], n0 = (c.predecessors || []).length;
+      (c.predecessors || []).forEach(function(pr){ if(pr && map[pr.uid]){ pr.uid = map[pr.uid]; keep.push(pr); } });
+      dropped += n0 - keep.length; c.predecessors = keep;
+    });
+  }
+  var ins, base, ti = targetUid ? findIdx(p, targetUid) : -1;
+  if(ti >= 0){ ins = blockEnd(p, ti); base = p.items[ti].level; } else { ins = p.items.length; base = ins ? p.items[ins - 1].level : 1; }
+  var delta = base - minL;
+  moved.forEach(function(c){ var l = c.level + delta; if(l > 5) throw new Error('Massimo cinque livelli di annidamento: incolla a un livello più alto.'); c.level = Math.max(1, l); });
+  p.items.splice.apply(p.items, [ins, 0].concat(moved));
+  made = moved.map(function(c){ return c.uid; });
+  return { uids:made, dropped:dropped, moved:here };
+}
+function rowPaste(e){
+  var clip = ui.clip; if(!clip) return false;
+  if(ui.consult){ toast(CONSULT_MSG, 3600); return true; }
+  var target = null, mx = -1;
+  ui.sel.forEach(function(u){ var i = findIdx(P, u); if(i > mx){ mx = i; target = u; } });
+  var res = null;
+  commit(clip.cut ? 'Sposta righe (taglia e incolla)' : 'Incolla righe', function(p){
+    res = opPasteRows(p, clip, target);
+    return res.uids.length + (res.uids.length === 1 ? ' riga ' : ' righe ') + (res.moved ? 'spostata' : 'incollata') + (res.dropped ? '; ' + res.dropped + (res.dropped === 1 ? ' collegamento verso righe non copiate non è stato mantenuto.' : ' collegamenti verso righe non copiate non sono stati mantenuti.') : '.');
+  });
+  if(res){
+    if(res.moved) ui.clip = null;
+    ui.sel = res.uids.slice(); ui.anchor = res.uids[0]; ui.rowSel = true; ui.cell = null; render(); scrollToRow(res.uids[0]);
+  }
+  return true;
+}
+document.addEventListener('copy', function(e){ if(!rowClipMode() || rowClipBlocked()) return; rowClipDo(false, e); });
+document.addEventListener('cut', function(e){ if(!rowClipMode() || rowClipBlocked()) return; rowClipDo(true, e); });
+document.addEventListener('paste', function(e){
+  if(rowClipBlocked() || (ui.cell && !ui.rowSel && ui.sel.length)) return;
+  var txt = ''; try{ txt = e.clipboardData.getData('text/plain'); }catch(x){ return; }
+  if(!ui.clip){ if(ui.sel.length && txt){ e.preventDefault(); toast('Negli appunti non ci sono righe copiate da Valico.', 3200); } return; }
+  if(txt && txt !== ui.clip.text){ e.preventDefault(); toast('Negli appunti non ci sono righe copiate da Valico (l\'ultima copia è stata sostituita da altro contenuto).', 4200); return; }
+  e.preventDefault(); rowPaste(e);
+});
+function actCopyRows(){ if(ui.sel.length) rowClipDo(false); }
+function actCutRows(){ if(ui.sel.length) rowClipDo(true); }
+function actPasteRows(){ if(!ui.clip){ toast('Nessuna riga copiata o tagliata.', 2600); return; } rowPaste(); }
 function actLock(){
   if(!ui.sel.length) return;
   var any = false;
@@ -3002,10 +3104,14 @@ function rowMenuEntries(){
   var cutDN = ui.ctxDN, cit = one ? it : null, canCut = !!(cit && cit.type === 'task' && cit.start && cit.end && !grp);
   e.push({ label:cutDN != null && canCut ? 'Taglia la barra al '+fmtISO(fromDN(cutDN)) : 'Taglia la barra a metà', keys:scKeys('cut'), fn:function(){ actSplit(cutDN); }, disabled:!canCut });
   e.push({ label:'Nuova barra da disegnare', keys:scKeys('newBar'), fn:actNewBar });
-  e.push({ label:ui.linkMode ? 'Esci dalla modalità collegamento' : 'Aggiungi collegamento', fn:function(){ setLinkMode(!ui.linkMode); } });
+  e.push({ label:ui.linkMode ? 'Esci dalla modalità collegamento' : 'Aggiungi collegamento', fn:function(){ setLinkMode(!ui.linkMode, false); } });
+  if(!ui.linkMode) e.push({ label:'Aggiungi collegamento rigido', fn:function(){ setLinkMode(true, true); } });
   e.push({ label:'Blocca o sblocca le date', fn:actLock });
   e.push({ label:(one && it.hidden) ? 'Mostra la riga' : 'Nascondi la riga (solo vista)', fn:function(){ if(ui.sel.length) toggleHidden(ui.sel[ui.sel.length - 1]); }, disabled:!ui.sel.length });
   e.push({ label:'Duplica', keys:scKeys('dup'), fn:actDuplicate });
+  e.push({ label:'Copia righe', keys:'Ctrl+C', fn:actCopyRows });
+  e.push({ label:'Taglia righe', keys:'Ctrl+X', fn:actCutRows });
+  e.push({ label:'Incolla righe', keys:'Ctrl+V', fn:actPasteRows, disabled:!ui.clip });
   e.push({ label:'Elimina', keys:scKeys('delRows'), fn:actDelete });
   e.push({ label:'Rimuovi i collegamenti' + (ui.sel.length > 1 ? ' degli item selezionati' : ''), fn:function(){ var n = 0; commit('Rimuovi collegamenti', function(p){ n = opUnlink(p, ui.sel.slice()); }); toast(n ? n + (n === 1 ? ' collegamento rimosso' : ' collegamenti rimossi') : 'Nessun collegamento da rimuovere.'); } });
   e.push({ sep:true });
@@ -3490,7 +3596,6 @@ function openMore(anchor){
     { sep:true },
     { label:'Unisci assegnatari…', fn:function(){ openMerge(anchor); } },
     { label:'Report ore e maestranze…', fn:openHoursReport },
-    { label:'Assistente AI…', fn:openAssistant },
     { sep:true },
     { label:'Espandi tutti i gruppi', fn:function(){ setAllCollapsed(false); } },
     { label:'Comprimi tutti i gruppi', fn:function(){ setAllCollapsed(true); } }
@@ -3501,6 +3606,7 @@ function openMore(anchor){
 var ICMDS = [
   { id:'add', ic:'plus', tip:'Nuovo item sotto la riga selezionata (in fondo se non c\'è selezione)', kid:'insBelow', label:'Nuovo item', fn:function(){ actInsert('below'); } },
   { id:'del', ic:'trash', tip:'Elimina gli item selezionati. Con il numero di riga selezionato si elimina anche con Canc', label:'Elimina', fn:function(){ actDelete(); }, sel:true },
+  { id:'ai', ic:'sparkle', tip:'Assistente AI: trasforma un testo (appunti, email, verbale) in righe del progetto', label:'Assistente AI…', fn:function(){ openAssistant(); } },
   { id:'outdent', ic:'outdent', tip:'Riduci livello', kid:'outdent', label:'Riduci livello', fn:function(){ actLevel(-1); }, sel:true },
   { id:'indent', ic:'indent', tip:'Aumenta livello', kid:'indent', label:'Aumenta livello', fn:function(){ actLevel(1); }, sel:true },
   { id:'lock', ic:'lock', tip:'Blocca o sblocca le date degli item selezionati', label:'Blocca o sblocca le date', fn:function(){ actLock(); }, sel:true },
@@ -3522,7 +3628,7 @@ function applyGroupRows(){
   var b = $('#itemCmds [data-act="grow"]'); if(b){ b.setAttribute('aria-pressed', String(!!prefs.gRow)); b.classList.toggle('on', !!prefs.gRow); }
 }
 function toggleGroupRows(){ prefs.gRow = !prefs.gRow; savePrefs(); applyGroupRows(); }
-var ICGRP = { add:0, ind:0, del:0, outdent:1, indent:1, lock:1, cut:1, guides:2, grow:2, hours:2, cols:2, more:2 };
+var ICGRP = { add:0, ind:0, del:0, ai:0, outdent:1, indent:1, lock:1, cut:1, guides:2, grow:2, hours:2, cols:2, more:2 };
 function buildItemCmds(){
   var box = $('#itemCmds'), caps = {}; ui.ibtns = [];
   ICMDS.forEach(function(c){
@@ -4471,9 +4577,9 @@ function tlDeps(g){
       var cl = !bad && !on && ui.crit && ui.crit.links[pr.uid+'>'+it.uid], rel = !bad && !on && !cl && ui.sel && ui.sel.length && (ui.sel.indexOf(pr.uid) >= 0 || ui.sel.indexOf(it.uid) >= 0), mk = (on || rel) ? 'ahs' : (bad || cl) ? 'ahc' : 'ah';
       body += '<path class="dep'+(pr.rigid ? ' rigid' : '')+(bad ? ' bad' : '')+(on ? ' on' : '')+(cl ? ' crit' : '')+(rel ? ' rel' : '')+'" d="'+d+'" marker-end="url(#'+mk+')"/>';
       body += '<path class="dephit" d="'+d+'" data-from="'+pr.uid+'" data-to="'+it.uid+'"><title>'+tip.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</title></path>';
-      if(pr.lag || pr.rigid){
-        var mid = pathMid(d), lt = (pr.rigid ? 'R' + (pr.lag ? ' ' : '') : '') + (pr.lag ? (pr.lag > 0 ? '+' : '')+pr.lag : ''), lw = Math.max(20, lt.length * 6.4 + 12) * kf, lh = 14 * kf;
-        lags += '<g class="lagb '+(pr.lag > 0 ? 'pos' : pr.lag < 0 ? 'neg' : 'rg')+(on ? ' on' : '')+'" data-from="'+pr.uid+'" data-to="'+it.uid+'"><title>'+tip.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</title><rect x="'+(mid[0] - lw / 2)+'" y="'+(mid[1] - lh / 2)+'" width="'+lw+'" height="'+lh+'" rx="'+(lh / 2)+'"/><text x="'+mid[0]+'" y="'+(mid[1] + 3.2 * kf)+'" text-anchor="middle">'+lt+'</text></g>';
+      if(pr.lag){   /* il collegamento rigido si riconosce dal tratteggio, senza simboli; il badge compare solo se c'è un ritardo */
+        var mid = pathMid(d), lt = (pr.lag > 0 ? '+' : '') + pr.lag, lw = Math.max(20, lt.length * 6.4 + 12) * kf, lh = 14 * kf;
+        lags += '<g class="lagb '+(pr.lag > 0 ? 'pos' : 'neg')+(on ? ' on' : '')+'" data-from="'+pr.uid+'" data-to="'+it.uid+'"><title>'+tip.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</title><rect x="'+(mid[0] - lw / 2)+'" y="'+(mid[1] - lh / 2)+'" width="'+lw+'" height="'+lh+'" rx="'+(lh / 2)+'"/><text x="'+mid[0]+'" y="'+(mid[1] + 3.2 * kf)+'" text-anchor="middle">'+lt+'</text></g>';
       }
     });
   });
@@ -4568,7 +4674,7 @@ function gotoQuick(inp){
   if(tlGoRange(pa, null)) inp.select();
 }
 /* calendario con selezione di un giorno (clic) o di un intervallo (trascinamento); chiama onSet(da, a) al rilascio, a = null per un solo giorno */
-function rangeCalendar(startISO, onSet, virt){
+function rangeCalendar(startISO, onSet, virt, onLive){
   var vpg = 0, VP = 35;
   if(virt && startISO){ vpg = Math.max(0, Math.floor((toDN(startISO) - VBASE) / VP)); }
   var today = toDN(todayISO()), base = new Date((startISO ? toDN(startISO) : today) * DAYMS), y = base.getUTCFullYear(), m = base.getUTCMonth(), box = h('div',{ class:'calp rngcal' }), a0 = null, a1 = null, drag = false;
@@ -4601,11 +4707,12 @@ function rangeCalendar(startISO, onSet, virt){
         g.appendChild(h('button',{ class:cls, type:'button', 'data-dn':String(dn), text:String(dd.getUTCDate()) }));
       }
     }
-    g.addEventListener('mousedown',function(e){ var b = e.target.closest && e.target.closest('button.d'); if(!b || e.button !== 0) return; e.preventDefault(); drag = true; a0 = a1 = +b.getAttribute('data-dn'); paint(); });
-    g.addEventListener('mouseover',function(e){ if(!drag) return; var b = e.target.closest && e.target.closest('button.d'); if(!b) return; a1 = +b.getAttribute('data-dn'); paint(); });
-    g.addEventListener('keydown',function(e){ if((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('button.d')){ e.preventDefault(); var d1 = +e.target.getAttribute('data-dn'); onSet(fromDN(d1), null); } });
+    g.addEventListener('mousedown',function(e){ var b = e.target.closest && e.target.closest('button.d'); if(!b || e.button !== 0) return; e.preventDefault(); drag = true; a0 = a1 = +b.getAttribute('data-dn'); paint(); if(onLive) onLive(fromDN(a0), null); });
+    g.addEventListener('mouseover',function(e){ if(!drag) return; var b = e.target.closest && e.target.closest('button.d'); if(!b) return; a1 = +b.getAttribute('data-dn'); paint(); if(onLive){ var l2 = Math.min(a0, a1), h2 = Math.max(a0, a1); onLive(fromDN(l2), h2 > l2 ? fromDN(h2) : null); } });
+    g.addEventListener('keydown',function(e){ if((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('button.d')){ e.preventDefault(); var d1 = +e.target.getAttribute('data-dn'); a0 = a1 = d1; paint(); onSet(fromDN(d1), null); } });
     box.appendChild(g);
     box.appendChild(h('div',{ class:'cf' }, h('span',{ text:'Clic su un giorno, o trascina per un intervallo' })));
+    paint();
   }
   function up(){
     if(!box.isConnected){ document.removeEventListener('mouseup', up); return; }
@@ -4658,10 +4765,18 @@ function openGotoDay(anchor){
   }
   var f1 = field('Dal giorno', 'gtFrom'), f2 = field('Al giorno (facoltativo)', 'gtTo');
   c.appendChild(f1); c.appendChild(f2);
-  var rcal = null;
-  c.appendChild(h('div',{ class:'note', text:'Un solo giorno: la timeline lo porta al centro. Con un intervallo adatta lo zoom per mostrarlo per intero. ' + (virt ? dateHint() : '') }));
+  var rcal = null, sum = h('div',{ class:'note gtsum', id:'gtSum', 'aria-live':'polite' });
+  c.appendChild(h('div',{ class:'note', text:'Un solo giorno: la timeline lo porta al centro. Con un intervallo adatta lo zoom per mostrarlo per intero. Scegli le date sul calendario, poi premi Vai. ' + (virt ? dateHint() : '') }));
   var i1 = f1.querySelector('input'), i2 = f2.querySelector('input');
   if(!virt && t !== null) i1.value = fromDN(t);
+  function toDNv(v){ if(!v) return null; if(virt){ var m = /^G(\d+)$/i.exec(v.trim()); return m ? VBASE + (+m[1]) - 1 : null; } var pd = parseDateText(v, new Date().getFullYear()); return pd && pd !== '' ? toDN(pd) : null; }
+  function showSum(){   /* giorni solari, lavorativi e non lavorativi (fine settimana, festività, chiusure del calendario di progetto) della selezione */
+    var d1 = toDNv(i1.value), d2 = toDNv(i2.value), lo, hi, sol, lav, k;
+    if(d1 === null){ sum.textContent = ''; return; }
+    if(d2 === null) d2 = d1; lo = Math.min(d1, d2); hi = Math.max(d1, d2); sol = hi - lo + 1; lav = 0;
+    for(k = lo; k <= hi && k - lo < 40000; k++) if(isWork(P.calendar, k)) lav++;
+    sum.textContent = 'Selezione: ' + sol + (sol === 1 ? ' giorno solare' : ' giorni solari') + ' · ' + lav + (lav === 1 ? ' lavorativo' : ' lavorativi') + ' · ' + (sol - lav) + ' non lavorativi';
+  }
   function go(){
     var a = i1.value.trim(), b = i2.value.trim(), pa = parseDateText(a, new Date().getFullYear()), pb = b ? parseDateText(b, new Date().getFullYear()) : '';
     if(!a || pa === false || pa === ''){ toast('Indica un giorno valido nel campo «Dal giorno». ' + dateHint(), 3600); i1.focus(); return; }
@@ -4675,11 +4790,10 @@ function openGotoDay(anchor){
   tb.addEventListener('click', function(){ if(t === null){ toast('Nel calendario virtuale «Oggi» richiede l\'ancoraggio a una data reale.', 3800); return; } if(tlGoRange(fromDN(t), null)) closePop(); });
   c.appendChild(h('div',{ style:'display:flex;gap:8px;margin-top:10px' }, gb, tb));
   var first0 = null; P.items.forEach(function(x){ if(x.start && (first0 === null || x.start < first0)) first0 = x.start; });
-  rcal = rangeCalendar(virt ? first0 : (i1.value || null), function(a, b){
-    if(virt){ i1.value = 'G' + (toDN(a) - VBASE + 1); i2.value = b ? 'G' + (toDN(b) - VBASE + 1) : ''; } else { i1.value = a; i2.value = b || ''; }
-    go();
-  }, virt);
-  rcal.style.marginTop = '10px'; c.appendChild(rcal);
+  function fill(a, b){ if(virt){ i1.value = 'G' + (toDN(a) - VBASE + 1); i2.value = b ? 'G' + (toDN(b) - VBASE + 1) : ''; } else { i1.value = a; i2.value = b || ''; } showSum(); }
+  [i1, i2].forEach(function(i){ i.addEventListener('input', showSum); i.addEventListener('change', showSum); });
+  rcal = rangeCalendar(virt ? first0 : (i1.value || null), fill, virt, fill);   /* la selezione compila i campi e il riepilogo; «Vai» (o Invio) raggiunge il periodo */
+  rcal.style.marginTop = '10px'; c.appendChild(rcal); c.appendChild(sum); showSum();
   openPopover(anchor, c);
   setTimeout(function(){ if(!virt) i1.focus(); else i1.focus(); }, 30);
 }
@@ -4803,10 +4917,12 @@ function startTlReorder(e0, u0, prevSel){
   function onKey(ev){ if(ev.key === 'Escape'){ ev.stopPropagation(); st.active = false; cleanup(); } }
   document.addEventListener('mousemove', onMove); document.addEventListener('mouseup', onUp); document.addEventListener('keydown', onKey, true);
 }
-function setLinkMode(on){
-  ui.linkMode = !!on; syncLinking();
-  var b = $('#tlCmds [data-act="link"]'); if(b){ b.classList.toggle('on', ui.linkMode); b.setAttribute('aria-pressed', String(ui.linkMode)); }
-  if(ui.linkMode) toast('Modalità collegamento: trascina da un punto di una barra a un punto di un\'altra. Esc per uscire.', 3500);
+function setLinkMode(on, rigid){   /* rigid: i collegamenti creati sono rigidi (barre a distanza fissa, spostate insieme) */
+  ui.linkMode = !!on; ui.linkRigid = !!(on && rigid); syncLinking();
+  var b = $('#tlCmds [data-act="link"]'), r = $('#tlCmds [data-act="linkRigid"]');
+  if(b){ b.classList.toggle('on', ui.linkMode && !ui.linkRigid); b.setAttribute('aria-pressed', String(ui.linkMode && !ui.linkRigid)); }
+  if(r){ r.classList.toggle('on', ui.linkMode && ui.linkRigid); r.setAttribute('aria-pressed', String(ui.linkMode && ui.linkRigid)); }
+  if(ui.linkMode) toast(ui.linkRigid ? 'Modalità collegamento rigido: trascina da un punto di una barra a un punto di un\'altra; le due barre resteranno a distanza fissa e si sposteranno insieme. Esc per uscire.' : 'Modalità collegamento: trascina da un punto di una barra a un punto di un\'altra. Esc per uscire.', 4200);
 }
 function syncLinking(){ var tb = $('#tlBody'); if(tb) tb.classList.toggle('linking', !!(ui.linkMode || ui.shiftDown)); }
 var DEP_TYPES = [['FS','Fine-inizio'],['SS','Inizio-inizio'],['FF','Fine-fine'],['SF','Inizio-fine']];
@@ -4872,7 +4988,7 @@ function initLinks(){
     ld = { uid:dot.getAttribute('data-u'), end:dot.getAttribute('data-e'), hot:null };
     function mv(ev){
       var r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
-      path.setAttribute('d','M'+c0[0]+' '+c0[1]+' L'+x+' '+y); svg.setAttribute('class', 'tlink' + ((ev.ctrlKey || ev.metaKey) ? ' rig' : ''));
+      path.setAttribute('d','M'+c0[0]+' '+c0[1]+' L'+x+' '+y); svg.setAttribute('class', 'tlink' + ((ev.ctrlKey || ev.metaKey || ui.linkRigid) ? ' rig' : ''));
       var under = document.elementFromPoint(ev.clientX, ev.clientY), d2 = under && under.closest && under.closest('.ldot');
       if(ld.hot && ld.hot !== d2) ld.hot.classList.remove('hot');
       ld.hot = d2 && d2 !== dot ? d2 : null; if(ld.hot) ld.hot.classList.add('hot');
@@ -4888,7 +5004,7 @@ function initLinks(){
       }
       cleanup();
       if(!tgt || tgt === ld.uid) { ld = null; return; }
-      var src = ld, rigid = !!(ev.ctrlKey || ev.metaKey); ld = null;
+      var src = ld, rigid = !!(ev.ctrlKey || ev.metaKey || ui.linkRigid); ld = null;
       var si = itemByUid(src.uid), ti = itemByUid(tgt);
       if(si && ti && (si.type === 'indication' || ti.type === 'indication')){
         var ind = si.type === 'indication' ? si : ti, oth = ind === si ? ti : si;
@@ -5180,6 +5296,41 @@ function initTimelineEvents(){
     if(drag || e.altKey || ui.altBusy) return;
     var pos = tlPos(e), hit = pos && !pos.none ? tlHit(pos) : (pos && pos.none ? 'draw' : '');
     tb.style.cursor = cursorFor(hit);
+    drawCurMove(e, hit === 'draw');
+  });
+  /* simbolo del tipo che si sta per disegnare: segue il puntatore (in basso a destra) sull'area vuota; i tasti 1-4 lo cambiano prima di disegnare */
+  var dcEl = null, dcOn = false, dcX = 0, dcY = 0;
+  var DC_SVG = {
+    task:'<svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="3" fill="currentColor"/></svg>',
+    milestone:'<svg viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12Z" fill="currentColor"/></svg>',
+    indication:'<svg viewBox="0 0 24 24"><path d="M3 7v10M21 7v10M3 12h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    wait:'<svg viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/></svg>'
+  };
+  function drawCurEl(){
+    if(!dcEl){ dcEl = h('div',{ class:'drawcur', 'aria-hidden':'true' }); document.body.appendChild(dcEl); }
+    return dcEl;
+  }
+  function drawCurPaint(){
+    var el = drawCurEl(), ty = ui.drawType || 'task', pos = DRAW_TYPES.indexOf(ty) + 1;
+    el.innerHTML = DC_SVG[ty] + '<i>' + pos + '</i>';
+    el.setAttribute('data-type', ty); el.classList.toggle('armed', !!ui.drawType);
+    var x = dcX + 16, y = dcY + 18;
+    if(x + 34 > window.innerWidth) x = dcX - 34;
+    if(y + 28 > window.innerHeight) y = dcY - 28;
+    el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.display = dcOn ? 'flex' : 'none';
+  }
+  function drawCurMove(e, on){
+    dcOn = !!on && !drag && !e.altKey; dcX = e.clientX; dcY = e.clientY;
+    if(dcOn || dcEl) drawCurPaint();
+  }
+  tb.addEventListener('mouseleave',function(){ dcOn = false; if(dcEl) dcEl.style.display = 'none'; });
+  document.addEventListener('keydown',function(e){
+    if(!dcOn || drag || e.ctrlKey || e.altKey || e.metaKey) return;
+    var t = e.target, tg = t && t.tagName;
+    if(tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return;
+    var mk = /^(?:Digit|Numpad)([1-4])$/.exec(e.code || '');
+    if(mk){ e.preventDefault(); ui.drawType = DRAW_TYPES[+mk[1] - 1]; drawCurPaint(); return; }
+    if(e.key === 'Escape' && ui.drawType){ ui.drawType = null; drawCurPaint(); }
   });
   function curDN(){
     var cv = $('#tlCv'), g = ui.geo, r = cv.getBoundingClientRect();
@@ -5248,7 +5399,7 @@ function initTimelineEvents(){
   }
   function stop(){
     document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp); document.removeEventListener('keydown', onKey, true);
-    clearInterval(tmr); tmr = null; tb.classList.remove('tldrag'); tb.style.cursor = ''; ui.dragExt = null;
+    clearInterval(tmr); tmr = null; tb.classList.remove('tldrag'); tb.style.cursor = ''; ui.dragExt = null; if(drag && drag.kind === 'new'){ ui.drawType = null; if(dcEl) drawCurPaint(); }
   }
   function onMove(e){ last = e; hoverAt(e); if(!drag.moved && Math.abs(e.clientX - drag.x0) < 4) return; drag.moved = true; tb.classList.add('tldrag'); paint(); }
   function onKey(e){
@@ -5285,7 +5436,7 @@ function initTimelineEvents(){
     var pos = tlPos(e); if(!pos) return;
     if(pos.none){
       deselectAll();
-      if(pos.row){ drag = { kind:'new', row:pos.row, k:pos.k, dn0:pos.dn, x0:e.clientX, moved:false }; last = e; e.preventDefault(); document.addEventListener('mousemove', onMove); document.addEventListener('mouseup', onUp); document.addEventListener('keydown', onKey, true); tmr = setInterval(edge, 30); }
+      if(pos.row){ drag = { kind:'new', row:pos.row, k:pos.k, dn0:pos.dn, x0:e.clientX, moved:false }; if(ui.drawType) drag.type = ui.drawType; last = e; e.preventDefault(); dcOn = false; if(dcEl) dcEl.style.display = 'none'; if(drag.type) paint(); document.addEventListener('mousemove', onMove); document.addEventListener('mouseup', onUp); document.addEventListener('keydown', onKey, true); tmr = setInterval(edge, 30); }
       return;
     }
     var it = P.items[pos.i], hit = tlHit(pos);
@@ -7445,21 +7596,32 @@ function xlCol(n){ var s = ''; n++; while(n > 0){ var m = (n - 1) % 26; s = Stri
 var XL_TYPES = ['Attività', 'Milestone', 'Indicazione', 'Attesa', 'Gruppo'];
 var XL_HEAD = ['N.', 'Livello', 'Tipo', 'Nome', 'Inizio', 'Fine', 'Scadenza', 'Durata (gg lav.)', 'Ore al giorno', 'Persone', '%', 'Assegnatario', 'Predecessori', 'Etichetta', 'Note'];
 var XL_W = [6, 8, 13, 44, 12, 12, 12, 11, 10, 9, 6, 20, 15, 20, 32];
+/* ordine delle colonne nel foglio: identificazione, pianificazione, logica, risorse, stato, testi. Le costanti e il codice di costruzione usano gli indici storici (XL_HEAD);
+   XL_ORD dice quale indice storico occupa ciascuna posizione, XL_POS l'inverso. L'importazione legge le intestazioni per nome, quindi i file precedenti restano leggibili. */
+var XL_ORD = [0, 1, 2, 3, 4, 7, 5, 6, 12, 11, 9, 8, 10, 13, 14];
+var XL_POS = (function(){ var q = [], k; for(k = 0; k < XL_ORD.length; k++) q[XL_ORD[k]] = k; return q; })();
+function xlSortRow(str){   /* Excel richiede le celle in ordine di colonna */
+  var cells = str.match(/<c r="[A-Z]+\d+"[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g) || [];
+  function ci(c){ var m = /<c r="([A-Z]+)/.exec(c)[1], n = 0, k; for(k = 0; k < m.length; k++) n = n * 26 + (m.charCodeAt(k) - 64); return n; }
+  return cells.sort(function(a, b){ return ci(a) - ci(b); }).join('');
+}
+function xlL(old){ return xlCol(XL_POS[old]); }
 var XL_CAL0 = 16;   /* indice (da 0) della prima colonna del calendario: P è un distanziatore */
 /* cartella di lavoro Excel: foglio «Cronoprogramma» (tabella dei campi non calcolati + calendario con barre semplificate),
    «Guida» ed «Elenchi». tpl = modello vuoto. Le barre del calendario sono formattazione condizionale: Valico non le rilegge. */
 function buildXlsx(p, tpl){
   var virt = p.calendar && p.calendar.type === 'virtual', n = p.items.length, i, j, it, grp, lv;
   var XF_NAME = 4, XF_GRP = 14, XF_D = 2, XF_DG = 3, XF_DAY = 15, XF_TTL = 16, XF_MON = 17, XF_WRAP = 18, XF_GH = 19;
-  function cs(r, col, v, s){ return '<c r="' + xlCol(col) + r + '" t="inlineStr"' + (s ? ' s="' + s + '"' : '') + '><is><t xml:space="preserve">' + xe(v) + '</t></is></c>'; }
-  function cn(r, col, v, s){ return '<c r="' + xlCol(col) + r + '"' + (s ? ' s="' + s + '"' : '') + '><v>' + v + '</v></c>'; }
-  function ce(r, col, s){ return '<c r="' + xlCol(col) + r + '"' + (s ? ' s="' + s + '"' : '') + '/>'; }
+  function pc(col){ return col < XL_POS.length ? XL_POS[col] : col; }
+  function cs(r, col, v, s){ return '<c r="' + xlCol(pc(col)) + r + '" t="inlineStr"' + (s ? ' s="' + s + '"' : '') + '><is><t xml:space="preserve">' + xe(v) + '</t></is></c>'; }
+  function cn(r, col, v, s){ return '<c r="' + xlCol(pc(col)) + r + '"' + (s ? ' s="' + s + '"' : '') + '><v>' + v + '</v></c>'; }
+  function ce(r, col, s){ return '<c r="' + xlCol(pc(col)) + r + '"' + (s ? ' s="' + s + '"' : '') + '/>'; }
   var nrows = tpl ? 100 : n, last = Math.max(nrows, 1) + 2, lastV = tpl ? 300 : n + 200;   /* le tendine e le barre valgono anche per le righe aggiunte in coda */
   /* intervallo del calendario */
   var c0 = null, c1 = null, ncal = 0;
-  if(!virt){
+  if(!virt && !tpl){
     p.items.forEach(function(x){ var a = x.start ? toDN(x.start) : null, b = x.end ? toDN(x.end) : a; if(a === null) return; if(c0 === null || a < c0) c0 = a; if(c1 === null || b > c1) c1 = b; });
-    if(c0 === null || tpl){ var t0 = todayDN(p); if(t0 === null) t0 = toDN('2026-01-05'); c0 = mondayOf(t0); c1 = c0 + 7 * 26 - 1; }
+    if(c0 === null){ var t0 = todayDN(p); if(t0 === null) t0 = toDN('2026-01-05'); c0 = mondayOf(t0); c1 = c0 + 7 * 26 - 1; }
     else { c0 = mondayOf(c0); c1 = mondayOf(c1) + 6; }
     if(c1 - c0 + 1 > 730) c1 = c0 + 729;
     ncal = c1 - c0 + 1;
@@ -7467,11 +7629,11 @@ function buildXlsx(p, tpl){
   var cL = XL_CAL0 + ncal - 1, lastCol = xlCol(Math.max(14, ncal ? cL : 14));
   var rows = '';
   /* riga 1: titolo e mesi */
-  var r1 = cs(1, 0, tpl ? 'Modello di cronoprogramma Valico' : (p.project && p.project.title ? p.project.title : 'Cronoprogramma'), XF_TTL), k, mn = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+  var r1 = cs(1, 0, tpl ? 'Modello di importazione Valico' : (p.project && p.project.title ? p.project.title : 'Cronoprogramma'), XF_TTL), k, mn = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
   for(k = 0; k < ncal; k++){ var dd = new Date((c0 + k) * 864e5); if(k === 0 || dd.getUTCDate() === 1) r1 += cs(1, XL_CAL0 + k, mn[dd.getUTCMonth()] + ' ' + dd.getUTCFullYear(), XF_MON); }
   rows += '<row r="1" ht="24" customHeight="1">' + r1 + '</row>';
   /* riga 2: intestazioni e giorni */
-  var r2 = XL_HEAD.map(function(t, q){ return cs(2, q, t, 1); }).join('');
+  var r2 = xlSortRow(XL_HEAD.map(function(t, q){ return cs(2, q, t, 1); }).join(''));
   for(k = 0; k < ncal; k++) r2 += cn(2, XL_CAL0 + k, c0 + k + 25569, XF_DAY);
   rows += '<row r="2" ht="22" customHeight="1">' + r2 + '</row>';
   for(i = 0; i < nrows; i++){
@@ -7491,19 +7653,19 @@ function buildXlsx(p, tpl){
     c += it.type === 'task' && !grp && it.crew != null ? cn(j, 9, it.crew, base) : ce(j, 9, grp ? XF_GRP : 0);
     c += cn(j, 10, Math.round(it.progress || 0), base);
     c += cs(j, 11, it.assignee || '', base) + cs(j, 12, it.type === 'indication' ? '' : predText(p, it), base) + cs(j, 13, it.barLabel || '', base) + cs(j, 14, it.notes || '', base);
-    rows += '<row r="' + j + '">' + c + '</row>';
+    rows += '<row r="' + j + '">' + xlSortRow(c) + '</row>';
   }
-  var cols = '<cols>' + XL_W.map(function(w, q){ return '<col min="' + (q + 1) + '" max="' + (q + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '<col min="16" max="16" width="2" customWidth="1"/>' + (ncal ? '<col min="' + (XL_CAL0 + 1) + '" max="' + (XL_CAL0 + ncal) + '" width="2.7" customWidth="1"/>' : '') + '</cols>';
+  var cols = '<cols>' + XL_ORD.map(function(o){ return XL_W[o]; }).map(function(w, q){ return '<col min="' + (q + 1) + '" max="' + (q + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '<col min="16" max="16" width="2" customWidth="1"/>' + (ncal ? '<col min="' + (XL_CAL0 + 1) + '" max="' + (XL_CAL0 + ncal) + '" width="2.7" customWidth="1"/>' : '') + '</cols>';
   /* barre semplificate: formattazione condizionale sul calendario */
   var cf = '';
   if(ncal){
     var rng = xlCol(XL_CAL0) + '3:' + xlCol(cL) + lastV, F = xlCol(XL_CAL0) + '$2';
     cf = '<conditionalFormatting sqref="' + rng + '">'
-      + '<cfRule type="expression" dxfId="0" priority="1" stopIfTrue="1"><formula>' + xe('AND($C3="Milestone",' + F + '=$E3)') + '</formula></cfRule>'
-      + '<cfRule type="expression" dxfId="1" priority="2" stopIfTrue="1"><formula>' + xe('AND($C3="Gruppo",' + F + '>=$E3,' + F + '<=$F3,$E3<>"")') + '</formula></cfRule>'
-      + '<cfRule type="expression" dxfId="2" priority="3" stopIfTrue="1"><formula>' + xe('AND($C3="Attesa",' + F + '>=$E3,' + F + '<=$F3,$E3<>"")') + '</formula></cfRule>'
-      + '<cfRule type="expression" dxfId="3" priority="4" stopIfTrue="1"><formula>' + xe('AND($C3="Indicazione",' + F + '>=$E3,' + F + '<=$F3,$E3<>"")') + '</formula></cfRule>'
-      + '<cfRule type="expression" dxfId="4" priority="5" stopIfTrue="1"><formula>' + xe('AND(' + F + '>=$E3,' + F + '<=$F3,$E3<>"",$F3<>"")') + '</formula></cfRule>'
+      + '<cfRule type="expression" dxfId="0" priority="1" stopIfTrue="1"><formula>' + xe('AND($' + xlL(2) + '3="Milestone",' + F + '=$' + xlL(4) + '3)') + '</formula></cfRule>'
+      + '<cfRule type="expression" dxfId="1" priority="2" stopIfTrue="1"><formula>' + xe('AND($' + xlL(2) + '3="Gruppo",' + F + '>=$' + xlL(4) + '3,' + F + '<=$' + xlL(5) + '3,$' + xlL(4) + '3<>"")') + '</formula></cfRule>'
+      + '<cfRule type="expression" dxfId="2" priority="3" stopIfTrue="1"><formula>' + xe('AND($' + xlL(2) + '3="Attesa",' + F + '>=$' + xlL(4) + '3,' + F + '<=$' + xlL(5) + '3,$' + xlL(4) + '3<>"")') + '</formula></cfRule>'
+      + '<cfRule type="expression" dxfId="3" priority="4" stopIfTrue="1"><formula>' + xe('AND($' + xlL(2) + '3="Indicazione",' + F + '>=$' + xlL(4) + '3,' + F + '<=$' + xlL(5) + '3,$' + xlL(4) + '3<>"")') + '</formula></cfRule>'
+      + '<cfRule type="expression" dxfId="4" priority="5" stopIfTrue="1"><formula>' + xe('AND(' + F + '>=$' + xlL(4) + '3,' + F + '<=$' + xlL(5) + '3,$' + xlL(4) + '3<>"",$' + xlL(5) + '3<>"")') + '</formula></cfRule>'
       + '<cfRule type="expression" dxfId="5" priority="6"><formula>' + xe('WEEKDAY(' + F + ',2)>5') + '</formula></cfRule>'
       + '</conditionalFormatting>';
   }
@@ -7512,20 +7674,20 @@ function buildXlsx(p, tpl){
   p.items.forEach(function(x){ var a = (x.assignee || '').trim(); if(a && !seenA[a]){ seenA[a] = 1; asg.push(a); } });
   function dv(attrs, sq, f1, f2){ return '<dataValidation ' + attrs + ' allowBlank="1" showErrorMessage="1" sqref="' + sq + '"><formula1>' + xe(f1) + '</formula1>' + (f2 !== undefined ? '<formula2>' + xe(f2) + '</formula2>' : '') + '</dataValidation>'; }
   var dvs = [
-    dv('type="list" errorTitle="Tipo non valido" error="Scegli un valore dell\'elenco: Attività, Milestone, Indicazione, Attesa o Gruppo."', 'C3:C' + lastV, 'Elenchi!$A$2:$A$6'),
-    dv('type="whole" operator="between" errorTitle="Livello non valido" error="Il livello è un numero intero da 1 a 5."', 'B3:B' + lastV, '1', '5'),
-    dv('type="decimal" operator="between" errorStyle="warning" errorTitle="Ore al giorno" error="Le ore al giorno sono un numero da 0 a 24."', 'I3:I' + lastV, '0', '24'),
-    dv('type="whole" operator="between" errorStyle="warning" errorTitle="Persone" error="Le persone sono un numero intero da 0 a 999."', 'J3:J' + lastV, '0', '999'),
-    dv('type="decimal" operator="between" errorStyle="warning" errorTitle="Avanzamento" error="L\'avanzamento è un numero da 0 a 100."', 'K3:K' + lastV, '0', '100')
+    dv('type="list" errorTitle="Tipo non valido" error="Scegli un valore dell\'elenco: Attività, Milestone, Indicazione, Attesa o Gruppo."', xlL(2) + '3:' + xlL(2) + lastV, 'Elenchi!$A$2:$A$6'),
+    dv('type="whole" operator="between" errorTitle="Livello non valido" error="Il livello è un numero intero da 1 a 5."', xlL(1) + '3:' + xlL(1) + lastV, '1', '5'),
+    dv('type="decimal" operator="between" errorStyle="warning" errorTitle="Ore al giorno" error="Le ore al giorno sono un numero da 0 a 24."', xlL(8) + '3:' + xlL(8) + lastV, '0', '24'),
+    dv('type="whole" operator="between" errorStyle="warning" errorTitle="Persone" error="Le persone sono un numero intero da 0 a 999."', xlL(9) + '3:' + xlL(9) + lastV, '0', '999'),
+    dv('type="decimal" operator="between" errorStyle="warning" errorTitle="Avanzamento" error="L\'avanzamento è un numero da 0 a 100."', xlL(10) + '3:' + xlL(10) + lastV, '0', '100')
   ];
-  if(!virt) dvs.push(dv('type="date" operator="greaterThan" errorStyle="warning" errorTitle="Data non valida" error="Indica una data nel formato gg/mm/aaaa."', 'E3:G' + lastV, '36526'));
-  if(asg.length) dvs.push(dv('type="list" errorStyle="warning" errorTitle="Assegnatario" error="Il nome non è nell\'elenco: puoi comunque usarlo."', 'L3:L' + lastV, 'Elenchi!$B$2:$B$' + (asg.length + 1)));
+  if(!virt) dvs.push(dv('type="date" operator="greaterThan" errorStyle="warning" errorTitle="Data non valida" error="Indica una data nel formato gg/mm/aaaa."', xlL(4) + '3:' + xlL(4) + lastV + ' ' + xlL(5) + '3:' + xlL(6) + lastV, '36526'));
+  if(asg.length) dvs.push(dv('type="list" errorStyle="warning" errorTitle="Assegnatario" error="Il nome non è nell\'elenco: puoi comunque usarlo."', xlL(11) + '3:' + xlL(11) + lastV, 'Elenchi!$B$2:$B$' + (asg.length + 1)));
   var sheet1 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="1" tabSelected="1"><pane xSplit="4" ySplit="2" topLeftCell="E3" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="E3" sqref="E3"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>'
     + cols + '<sheetData>' + rows + '</sheetData><autoFilter ref="A2:O' + last + '"/>' + cf + '<dataValidations count="' + dvs.length + '">' + dvs.join('') + '</dataValidations><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>';
   /* Guida */
   var G = [
-    ['Modello di cronoprogramma Valico', XF_TTL],
-    ['Questo file contiene la tabella dei campi di Valico e, a destra, un calendario con barre semplificate. Si può compilare in Excel e importare in Valico (Importa da Excel): l\'importazione crea sempre un nuovo progetto.', XF_WRAP],
+    [tpl ? 'Modello di importazione Valico' : 'Modello di cronoprogramma Valico', XF_TTL],
+    [tpl ? 'Questo file contiene la sola tabella degli item di Valico, vuota. Si compila in Excel e si importa in Valico (Importa da Excel): l\'importazione crea sempre un nuovo progetto.' : 'Questo file contiene la tabella dei campi di Valico e, a destra, un calendario con barre semplificate. Si può compilare in Excel e importare in Valico (Importa da Excel): l\'importazione crea sempre un nuovo progetto.', XF_WRAP],
     ['Come compilare', XF_GH],
     ['1. Una riga per ogni item. La colonna Nome è obbligatoria: le righe senza nome vengono ignorate.', XF_WRAP],
     ['2. Livello (da 1 a 5) definisce la gerarchia: un item di livello maggiore appartiene al gruppo di livello inferiore che lo precede. Un gruppo non ha date proprie: si calcolano dagli item che contiene, quindi Inizio, Fine, Durata, Ore e Persone dei gruppi vanno lasciati vuoti.', XF_WRAP],
@@ -7542,6 +7704,7 @@ function buildXlsx(p, tpl){
     ['Non rinominare né eliminare le intestazioni della riga 2 e non cambiare l\'ordine delle righe dopo aver indicato i predecessori (i numeri fanno riferimento alla colonna N.). Si possono aggiungere righe in fondo.', XF_WRAP],
     ['In Valico, prima di confermare l\'importazione compare un riepilogo con gli eventuali errori riga per riga: i valori non validi vengono lasciati vuoti.', XF_WRAP]
   ];
+  if(tpl){ var gi = -1; G.forEach(function(g, q){ if(g[0] === 'Il calendario a destra') gi = q; }); if(gi >= 0) G.splice(gi, 2); }
   if(virt) G.push(['In questo progetto il calendario è virtuale (giorni numerati): le date sono scritte come testo e il calendario a barre non è presente.', XF_WRAP]);
   var sheet2 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="120" customWidth="1"/></cols><sheetData>'
     + G.map(function(g, q){ return '<row r="' + (q + 1) + '">' + cs(q + 1, 0, g[0], g[1]) + '</row>'; }).join('') + '</sheetData></worksheet>';
@@ -7751,8 +7914,9 @@ async function importXlsxFile(file){
   });
 }
 function downloadXlsxTemplate(){
-  var b = buildXlsx(P, true); downloadBlob(b, 'Valico_modello_cronoprogramma.xlsx');
-  toast('Modello scaricato: contiene la tabella da compilare, il calendario e il foglio Guida.', 5200);
+  /* il modello è sempre vergine: parte da un progetto vuoto, mai da quello aperto (righe, assegnatari e calendario restano fuori) */
+  var b = buildXlsx(newProjectBase(new Date().toISOString()), true); downloadBlob(b, 'Valico_modello_importazione.xlsx');
+  toast('Modello scaricato: tabella degli item vuota e foglio Guida.', 5200);
 }
 
 /* ===================== Assistente AI (0.13.0) =====================
@@ -7942,22 +8106,9 @@ function openAssistant(){
 }
 function aiClose(){ var d = $('#dlgAi'); aiStopVoice(); if(d) d.close ? d.close() : d.removeAttribute('open'); }
 function aiStopVoice(){ if(aiState.rec){ try{ aiState.rec.stop(); }catch(e){} aiState.rec = null; } }
-function aiRender(){
-  var b = $('#aiBody'), f = $('#aiFoot'), a = aiCfg(); if(!b || !f) return;
-  b.textContent = ''; f.textContent = '';
-  if(!a.enabled){
-    b.appendChild(h('p',{ class:'abp' }, h('b',{ text:'Assistente AI: disattivato.' }), ' Trasforma testo libero (appunti, email, verbali, dettatura) in righe del cronoprogramma, che saranno mostrate in anteprima e aggiunte solo dopo la conferma, con un solo passo di annullamento.'));
-    b.appendChild(h('div',{ class:'xlp-warn', text:'Riservatezza: il testo inserito viene inviato al fornitore scelto (Anthropic, OpenAI, Google, Perplexity) con la tua chiave personale. Valico non ha server e non vede né conserva i dati. Con Copilot in modalità assistita non parte alcuna connessione da Valico: copi e incolli tu. Non inserire informazioni che le regole aziendali non consentono di condividere con servizi esterni.' }));
-    var ck = h('input',{ type:'checkbox', id:'aiAck' });
-    b.appendChild(h('label',{ class:'saopt' }, ck, h('span',{ text:'Ho compreso e voglio attivare l\'assistente.' })));
-    f.appendChild(h('button',{ class:'btn', type:'button', onclick:aiClose, text:'Chiudi' }));
-    var on = h('button',{ class:'btn primary', type:'button', disabled:true, text:'Attiva', onclick:function(){ a.enabled = true; savePrefs(); aiRender(); } });
-    ck.addEventListener('change', function(){ on.disabled = !ck.checked; }); f.appendChild(on); return;
-  }
-  if(aiState.rows){ aiRenderPreview(b, f); return; }
-  var pv = a.provider && AI_PROV[a.provider] ? a.provider : 'claude', def = AI_PROV[pv];
+function aiSettings(b, a, pv, def){
   var sel = h('select',{ class:'inp', id:'aiProv', 'aria-label':'Fornitore' }); Object.keys(AI_PROV).forEach(function(k){ sel.appendChild(h('option',{ value:k, selected:k === pv, text:AI_PROV[k].name })); });
-  sel.addEventListener('change', function(){ aiKeepText(); a.provider = sel.value; savePrefs(); aiRender(); });
+  sel.addEventListener('change', function(){ aiKeepText(); a.provider = sel.value; savePrefs(); aiState.asked = false; aiState.settingsOpen = true; aiRender(); });
   b.appendChild(h('label',{ class:'gtf' }, h('span',{ text:'Fornitore' }), sel));
   if(def.key){
     var mod = h('input',{ class:'inp', type:'text', id:'aiModel', value:a.models[pv] || '', placeholder:def.model, 'aria-label':'Modello' });
@@ -7978,10 +8129,16 @@ function aiRender(){
     b.appendChild(h('label',{ class:'gtf' }, h('span',{ text:'ID applicazione' }), cid)); b.appendChild(h('label',{ class:'gtf' }, h('span',{ text:'Tenant' }), tn));
     b.appendChild(h('div',{ class:'xlp-warn', text:'Modalità sperimentale, non verificata su un tenant reale. Richiede: registrazione applicazione in Entra ID (tipo «applicazione a pagina singola»), URI di reindirizzamento uguale all\'indirizzo da cui è aperto Valico (non funziona da file locale), consenso dell\'amministratore ai permessi Graph delegati richiesti dalla Chat API (' + AI_SCOPES.replace(/ /g, ', ') + ') e licenza Microsoft 365 Copilot. In caso contrario usa la modalità assistita.' }));
   } else {
-    b.appendChild(h('div',{ class:'note' }, 'Modalità assistita, senza chiavi né configurazioni: usa Copilot come di consueto con l\'accesso aziendale, in ', h('a',{ href:def.link, target:'_blank', rel:'noopener', text:def.linkText }), ' o nel riquadro Copilot di Outlook, Word e Teams. Nessuna connessione parte da Valico.'));
-    b.appendChild(h('ol',{ class:'note aisteps' }, h('li',{ text:'Incolla qui sotto il testo (appunti, email), oppure lascialo vuoto se in Copilot è già aperta l\'email o il documento da usare.' }), h('li',{ text:'Premi «Copia il prompt» e incollalo nella conversazione con Copilot.' }), h('li',{ text:'Copia l\'intera risposta di Copilot, incollala nel campo «risposta» e premi «Analizza la risposta incollata».' }), h('li',{ text:'Controlla l\'anteprima e conferma: le righe vengono aggiunte con un solo passo di annullamento.' })));
+    b.appendChild(h('div',{ class:'note' }, 'Modalità assistita: nessuna chiave e nessuna connessione da Valico. Il prompt viene copiato e lo incolli in Copilot.'));
   }
-  var ta = h('textarea',{ class:'inp aitxt', id:'aiTxt', rows:'8', maxlength:'30000', placeholder:'Incolla qui il testo (appunti, email, verbale) oppure dettalo con il microfono.', 'aria-label':'Testo da trasformare' }); ta.value = aiState.text;
+}
+function aiRender(){
+  var b = $('#aiBody'), f = $('#aiFoot'), a = aiCfg(); if(!b || !f) return;
+  b.textContent = ''; f.textContent = '';
+  if(aiState.rows){ aiRenderPreview(b, f); return; }
+  var pv = a.provider && AI_PROV[a.provider] ? a.provider : 'copilot', def = AI_PROV[pv];
+  b.appendChild(h('p',{ class:'abp', text:'Scrivi o incolla un testo (appunti, email, verbale): diventa un elenco di righe, che vedi in anteprima prima di aggiungerle al progetto.' }));
+  var ta = h('textarea',{ class:'inp aitxt', id:'aiTxt', rows:'7', maxlength:'30000', placeholder:'Esempio: «Lunedì 11 gennaio inizia la posa dei cavi, dura 5 giorni; poi il collaudo con Rossi, 2 giorni. Consegna finale entro il 29 gennaio.»', 'aria-label':'Testo da trasformare' }); ta.value = aiState.text;
   ta.addEventListener('input', function(){ aiState.text = ta.value; });
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var mic = h('button',{ class:'btn', type:'button', id:'aiMic', disabled:!SR, 'data-tip':SR ? 'Dettatura vocale in italiano. Nel browser Chrome e in quelli basati su Chromium l\'audio è elaborato dal servizio di riconoscimento vocale del fornitore del browser.' : 'Dettatura non disponibile in questo browser', text:'Dettatura' });
@@ -7992,33 +8149,40 @@ function aiRender(){
     rc.onend = function(){ aiState.rec = null; mic.textContent = 'Dettatura'; }; rc.onerror = function(e){ toast('Dettatura interrotta: ' + (e && e.error || 'errore'), 3800); };
     try{ rc.start(); aiState.rec = rc; mic.textContent = 'Ferma la dettatura'; }catch(e){ toast('Dettatura non avviabile.', 3000); }
   });
-  b.appendChild(h('div',{ class:'sub2', text:'Testo' })); b.appendChild(ta);
-  var hasSel = ui.sel && ui.sel.length && findIdx(P, ui.sel[ui.sel.length - 1]) >= 0, wh = h('select',{ class:'inp', id:'aiWhere', 'aria-label':'Posizione' }, h('option',{ value:'end', text:'in fondo al progetto' }), h('option',{ value:'after', disabled:!hasSel, text:'dopo l\'item selezionato' }));
+  b.appendChild(ta);
+  var hasSel = ui.sel && ui.sel.length && findIdx(P, ui.sel[ui.sel.length - 1]) >= 0, wh = h('select',{ class:'inp', id:'aiWhere', 'aria-label':'Posizione' }, h('option',{ value:'end', text:'Aggiungi in fondo al progetto' }), h('option',{ value:'after', disabled:!hasSel, text:'Aggiungi dopo l\'item selezionato' }));
   wh.value = aiState.where === 'after' && hasSel ? 'after' : 'end'; wh.addEventListener('change', function(){ aiState.where = wh.value; });
-  b.appendChild(h('div',{ style:'display:flex;gap:10px;align-items:flex-end;margin-top:8px;flex-wrap:wrap' }, h('label',{ class:'gtf', style:'flex:1;min-width:200px' }, h('span',{ text:'Aggiungi' }), wh), mic));
-  if(!def.graph){
-    var det = h('details',{ class:'aidet', open:!!def.assisted }, h('summary',{ text:def.assisted ? 'Copilot: copia il prompt e incolla la risposta' : 'Senza chiave: copia il prompt e incolla la risposta' }));
-    var cp = h('button',{ class:'btn', type:'button', id:'aiCopy', text:'Copia il prompt', onclick:function(){
-      var t = ($('#aiTxt').value || '').trim(); if(!t && !def.assisted){ toast('Inserisci prima il testo da trasformare, oppure scegli Copilot per usare il contenuto già aperto nella conversazione.', 4200); return; }
-      var full = aiSystemText() + '\n\n' + aiUserText(t);
-      var done = function(){ toast('Prompt copiato. Incollalo nell\'assistente e poi incolla qui la risposta.', 5000); };
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(done, function(){ aiShowPrompt(full); }); else aiShowPrompt(full);
-    } });
-    var ra = h('textarea',{ class:'inp aitxt', id:'aiResp', rows:'5', placeholder:'Incolla qui la risposta (JSON).', 'aria-label':'Risposta dell\'assistente' }); ra.value = aiState.resp; ra.addEventListener('input', function(){ aiState.resp = ra.value; });
-    det.appendChild(h('div',{ style:'margin:8px 0' }, cp)); det.appendChild(ra);
-    det.appendChild(h('div',{ style:'margin-top:8px' }, h('button',{ class:'btn', type:'button', id:'aiParse', text:'Analizza la risposta incollata', onclick:function(){ aiFromResponse(ra.value); } })));
-    b.appendChild(det);
+  var go = h('button',{ class:'btn primary', type:'button', id:'aiGo', disabled:aiState.busy, text:aiState.busy ? 'Elaborazione…' : (def.assisted ? 'Copia il prompt e apri Copilot' : 'Trasforma in righe'), onclick:aiGoClick });
+  b.appendChild(h('div',{ style:'display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap' }, go, wh, mic));
+  if(def.assisted && aiState.asked){
+    b.appendChild(h('div',{ class:'note', style:'margin-top:12px' }, h('b',{ text:'Prompt copiato. ' }), 'Incollalo in Copilot (si è aperto in una nuova scheda), copia la risposta completa e incollala qui sotto.'));
+    var ra = h('textarea',{ class:'inp aitxt', id:'aiResp', rows:'5', placeholder:'Incolla qui la risposta di Copilot.', 'aria-label':'Risposta di Copilot' }); ra.value = aiState.resp; ra.addEventListener('input', function(){ aiState.resp = ra.value; });
+    b.appendChild(ra);
+    b.appendChild(h('div',{ style:'margin-top:8px' }, h('button',{ class:'btn primary', type:'button', id:'aiParse', text:'Mostra l\'anteprima', onclick:function(){ aiFromResponse(ra.value); } })));
+    setTimeout(function(){ ra.focus(); }, 30);
+  } else if(def.assisted){
+    b.appendChild(h('div',{ class:'sub2', style:'margin-top:10px' }, h('a',{ href:'#', text:'Ho già la risposta di Copilot', onclick:function(ev){ ev.preventDefault(); aiKeepText(); aiState.asked = true; aiRender(); } })));
   }
-  f.appendChild(h('button',{ class:'btn', type:'button', onclick:function(){ a.enabled = false; savePrefs(); aiRender(); }, text:'Disattiva l\'assistente' }));
+  var det = h('details',{ class:'aidet', style:'margin-top:14px', open:!!aiState.settingsOpen }, h('summary',{ text:'Impostazioni e riservatezza' }));
+  det.addEventListener('toggle', function(){ aiState.settingsOpen = det.open; });
+  aiSettings(det, a, pv, def);
+  det.appendChild(h('div',{ class:'xlp-warn', text:'Riservatezza: con una chiave API il testo parte dal browser verso il fornitore scelto (Anthropic, OpenAI, Google, Perplexity). Valico non ha server e non vede né conserva i dati. Con Copilot non parte alcuna connessione da Valico: copi e incolli tu.' }));
+  b.appendChild(det);
   f.appendChild(h('button',{ class:'btn', type:'button', onclick:aiClose, text:'Chiudi' }));
-  if(!def.assisted) f.appendChild(h('button',{ class:'btn primary', type:'button', id:'aiGo', disabled:aiState.busy, text:aiState.busy ? 'Elaborazione…' : 'Genera le righe', onclick:aiGenerate }));
+}
+function aiGoClick(){
+  aiKeepText(); var a = aiCfg(), pv = a.provider && AI_PROV[a.provider] ? a.provider : 'copilot', def = AI_PROV[pv], t = (aiState.text || '').trim();
+  if(!def.assisted){ aiGenerate(); return; }
+  try{ window.open(def.link, '_blank', 'noopener'); }catch(e){}
+  var full = aiSystemText() + '\n\n' + aiUserText(t), done = function(){ aiState.asked = true; aiRender(); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(done, function(){ done(); aiShowPrompt(full); }); else { done(); aiShowPrompt(full); }
 }
 function aiKeepText(){ var t = $('#aiTxt'), r = $('#aiResp'); if(t) aiState.text = t.value; if(r) aiState.resp = r.value; }
 function aiShowPrompt(full){
   var ta = h('textarea',{ class:'inp aitxt', rows:'8', readonly:true }); ta.value = full; var b = $('#aiBody'); if(b) b.appendChild(h('div',{ class:'note' }, 'Copia non riuscita: seleziona e copia il testo seguente.', ta)); ta.focus(); ta.select();
 }
 function aiGenerate(){
-  aiKeepText(); var a = aiCfg(), pv = a.provider || 'claude', def = AI_PROV[pv], txt = (aiState.text || '').trim();
+  aiKeepText(); var a = aiCfg(), pv = a.provider && AI_PROV[a.provider] ? a.provider : 'copilot', def = AI_PROV[pv], txt = (aiState.text || '').trim();
   if(!txt){ toast('Inserisci il testo da trasformare.', 3000); return; }
   var user = aiUserText(txt), system = aiSystemText(), pr;
   if(def.graph) pr = aiGraphChat(system + '\n\n' + user);
@@ -8232,7 +8396,7 @@ var WL_SVG = function(inner){ return '<svg class="wl-ani" viewBox="0 0 160 84" a
 var WL_ROWS = [
   { title:'Per iniziare', sub:'quattro gesti per lavorare subito', cards:[
   ['Disegna e annota', WL_SVG('<line class="w-ax" x1="0" y1="78" x2="160" y2="78"/><rect x="14" y="8" width="72" height="5" rx="2.5" fill="#f5b301" opacity=".75"/><rect class="w-bar a-b1" x="14" y="26" width="86" height="13" rx="4"/><polygon class="a-cur" points="98,36 98,52 103,48 108,56 111,54 106,46 112,45" fill="var(--text)"/><rect class="w-bar2 a-b2" x="44" y="56" width="60" height="12" rx="4"/><g class="a-flag"><line x1="128" y1="10" x2="128" y2="70" stroke="#f58220" stroke-width="1.5"/><polygon points="128,10 146,15 128,21" fill="#f58220"/></g>'),
-    'Trascina sulla riga vuota per disegnare una barra. Mentre disegni, i tasti 1, 2, 3 e 4 scelgono il tipo: attività, milestone, indicazione, attesa.'],
+    'Trascina sulla riga vuota per disegnare una barra. I tasti 1, 2, 3 e 4 scelgono il tipo (attività, milestone, indicazione, attesa) prima o durante il disegno; il simbolo accanto al puntatore mostra quale stai per disegnare.'],
   ['Seleziona', WL_SVG('<line class="w-ax" x1="0" y1="78" x2="160" y2="78"/><rect class="w-bar2" x="14" y="12" width="60" height="11" rx="4"/><rect class="w-bar" x="40" y="30" width="70" height="11" rx="4"/><rect class="w-bar" x="70" y="48" width="64" height="11" rx="4"/><rect class="m-q" x="30" y="24" width="112" height="42" rx="3" fill="var(--accent)" fill-opacity=".14" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"/>'),
     'Trascina su un\'area vuota della timeline per selezionare più barre. Nel pannello Item, Alt+trascina seleziona più righe.'],
   ['Collega', WL_SVG('<line class="w-ax" x1="0" y1="78" x2="160" y2="78"/><rect class="w-bar" x="12" y="14" width="58" height="12" rx="4"/><rect class="w-bar2" x="86" y="50" width="62" height="12" rx="4"/><path class="w-lnk l-d" d="M70 20 H78 V56 H86" marker-end="url(#wlar)"/><text class="w-tx" x="84" y="22">Maiusc + trascina</text>'),
@@ -8518,7 +8682,7 @@ function buildHeader(){
       h('div',{ class:'menuitem', onclick:function(){ closePop(); saveFlow({ mode:'overwrite' }); } }, 'Sovrascrivi', h('span',{ class:'k', text:scKeys('save') })),
       h('div',{ class:'menuitem', onclick:function(){ closePop(); openSaveAs(); } }, 'Salva con nome…'),
       h('div',{ class:'menuitem', onclick:function(){ closePop(); $('#xlsxInput').click(); } }, 'Importa da Excel (.xlsx)…'),
-      h('div',{ class:'menuitem', onclick:function(){ closePop(); downloadXlsxTemplate(); } }, 'Scarica il modello Excel (con guida)'),
+      h('div',{ class:'menuitem', onclick:function(){ closePop(); downloadXlsxTemplate(); } }, 'Scarica il modello Excel vuoto (con guida)'),
       h('div',{ style:'border-top:1px solid var(--line);margin:6px 0 2px;padding-top:6px' }, swRow('Salvataggio automatico', !!prefs.autosave, function(v){ setAutosave(v); }, 'Sovrascrive il file collegato a intervalli regolari. Richiede un file già salvato e Chrome o Edge.'),
         h('div',{ class:'vrow' }, h('span',{ text:'Intervallo' }), segControl([[1,'1 min'],[2,'2 min'],[5,'5 min'],[10,'10 min']], +prefs.autosaveMin || 1, function(v){ prefs.autosaveMin = v; ui.lastAuto = Date.now(); savePrefs(); renderHeader(); })),
         h('div',{ class:'xinfo', text:autoReason() || 'Il salvataggio non cambia la revisione.' })));
@@ -8617,7 +8781,8 @@ var TLC = [
  { ic:'mklist', tip:'Elenco dei marker (nuovo marker: Alt+clic nell\'intestazione)', label:'Elenco dei marker…', act:'mkList' },
  { ic:'bandlist', tip:'Fascia dei periodi (nuovo periodo: Alt+trascina nella fascia)', label:'Fascia dei periodi…', act:'band' },
  { sep:true },
- { ic:'link', tip:'Modalità collegamento (dipendenze). Tenendo premuto Maiusc compaiono i punti di collegamento', label:'Collegamento (dipendenze)', act:'link' },
+ { ic:'link', tip:'Modalità collegamento (dipendenze), flessibile: il successore può avere margine. Tenendo premuto Maiusc compaiono i punti di collegamento', label:'Collegamento (dipendenze)', act:'link' },
+ { ic:'linkrigid', tip:'Modalità collegamento rigido: le due barre restano a distanza fissa e si spostano insieme (tratteggio sottile). Si crea anche con Ctrl al rilascio', label:'Collegamento rigido', act:'linkRigid' },
  { sep:true, far:true },
  { ic:'bars', tip:'Baseline: confronto tra il piano salvato e il piano corrente', label:'Baseline…', act:'baseline' }
 ];
@@ -8718,7 +8883,8 @@ function tlcAct(it, el){
   else if(it.act === 'mkNew') newMarker(el); else if(it.act === 'mkList') openMarkers(el);
   else if(it.act === 'color') pickColorFor(el, ui.sel.slice());
   else if(it.act === 'mostra'){ /* gestito dal pulsante */ }
-  else if(it.act === 'link') setLinkMode(!ui.linkMode);
+  else if(it.act === 'link') setLinkMode(!(ui.linkMode && !ui.linkRigid), false);
+  else if(it.act === 'linkRigid') setLinkMode(!(ui.linkMode && ui.linkRigid), true);
   else if(it.act === 'locks') setView('showLocks', P.view.showLocks === false);
   else if(it.act === 'critical'){ setView('showCritical', !P.view.showCritical); if(P.view.showCritical && !P.items.some(function(x){ return x.predecessors && x.predecessors.length; })) toast('Il percorso critico richiede collegamenti tra le attività: senza dipendenze è critico solo l\'item che termina per ultimo.', 5200); }
   else if(it.act === 'band') openPeriods(el, null);
@@ -8738,9 +8904,11 @@ function buildTlCmds(){
       var gdo = function(){ gotoQuick(gi); };
       gg.addEventListener('click', gdo); gi.addEventListener('keydown',function(e){ if(e.key === 'Enter'){ e.preventDefault(); gdo(); } e.stopPropagation(); });
       gi.addEventListener('focus', function(){ gi.classList.remove('pulse'); }); gi.addEventListener('input', function(){ gi.classList.remove('pulse'); });
-      var gib = h('button',{ class:'tbtn', type:'button', 'data-act':'gotoDay', 'aria-label':'Vai a un giorno o a un intervallo di date (calendario)', 'data-tip':'Vai a un giorno o a un intervallo di date: apre il calendario' }, icon('goto'));
+      var gfit = h('button',{ class:'tbtn', type:'button', 'data-act':'fitall', 'aria-label':'Mostra tutto il progetto', 'data-tip':'Mostra tutto il progetto: adatta lo zoom (come il doppio clic sulla barra di scorrimento). Di nuovo: torna alla vista precedente' }, icon('fitall'));
+      gfit.addEventListener('click',function(){ tlFitAll(); if(gfit.blur) gfit.blur(); });
+      var gib = h('button',{ class:'gtcal', type:'button', 'data-act':'gotoDay', 'aria-label':'Calendario: un giorno o un intervallo di date', 'data-tip':'Calendario: scegli un giorno o un intervallo e vedi i giorni solari e lavorativi' }, icon('calendar'));
       gib.addEventListener('click',function(){ gi.classList.remove('pulse'); openGotoDay(gib); if(gib.blur) gib.blur(); });
-      el = h('div',{ class:'gtbox' }, gib, gi, gg);
+      el = h('div',{ class:'gtbox' }, gfit, h('span',{ class:'gtwrap' }, gi, gib), gg);
       it.el = el; if(!cap) cap = h('div',{ class:'tcap' }); cap.appendChild(el); return;
     }
     if(it.seg){

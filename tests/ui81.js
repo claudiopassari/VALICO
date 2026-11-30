@@ -15,9 +15,9 @@ ok(await p.locator('#expBody .xblk').first().isVisible(),'blocchi del pannello p
 ok((await p.locator('#expBody .xinfo:visible').allTextContents()).join(' ').includes('Guida'),'nota Excel aggiornata');
 const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#expGo').click()]);const f1='/tmp/ui81_exp.xlsx';await d.saveAs(f1);
 await p.keyboard.press('Escape');await W(200);
-const py=cp.execSync('python3 - <<EOF\nimport openpyxl\nwb=openpyxl.load_workbook("'+f1+'")\nws=wb["Cronoprogramma"]\nh=[c.value for c in ws[2]][:15]\nprint("|".join(str(x) for x in h))\nprint(len(ws.data_validations.dataValidation), ws.conditional_formatting is not None)\nfor r in ws.iter_rows(min_row=3,max_row=20,max_col=15):\n  if r[8].value==6: print("RIGA", r[3].value, r[8].value, r[9].value, r[6].value, r[13].value)\nprint(wb.sheetnames)\nEOF').toString();
+const py=cp.execSync('python3 - <<EOF\nimport openpyxl\nwb=openpyxl.load_workbook("'+f1+'")\nws=wb["Cronoprogramma"]\nh=[c.value for c in ws[2]][:15]\nprint("|".join(str(x) for x in h))\nprint(len(ws.data_validations.dataValidation), ws.conditional_formatting is not None)\nfor r in ws.iter_rows(min_row=3,max_row=20,max_col=15):\n  if r[11].value==6: print("RIGA", r[3].value, r[11].value, r[10].value, r[7].value, r[13].value)\nprint(wb.sheetnames)\nEOF').toString();
 console.log(py.trim());
-ok(/Ore al giorno\|Persone/.test(py)&&/Scadenza/.test(py)&&/Etichetta/.test(py),'intestazioni complete');ok(/RIGA .* 6 3 .* Etichetta prova/.test(py),'valori ore, persone, scadenza, etichetta nel file');ok(/\['Cronoprogramma', 'Guida', 'Elenchi'\]/.test(py),'tre fogli');
+ok(/Persone\|Ore al giorno/.test(py)&&/Scadenza/.test(py)&&/Etichetta/.test(py),'intestazioni complete');ok(/RIGA .* 6 3 .* Etichetta prova/.test(py),'valori ore, persone, scadenza, etichetta nel file');ok(/\['Cronoprogramma', 'Guida', 'Elenchi'\]/.test(py),'tre fogli');
 // reimportazione: anteprima senza problemi, annullamento, conferma
 const before=await ev(()=>JSON.stringify(GanttApp.P.items.map(i=>[i.uid,i.name])));
 await p.setInputFiles('#xlsxInput',f1);await W(1200);
@@ -44,6 +44,10 @@ await p.locator('[aria-label="Altre opzioni di salvataggio"]').click();await W(2
 ok(await p.locator('.menuitem:has-text("Scarica il modello Excel")').count()===1,'voce di menu del modello');
 const [d3]=await Promise.all([p.waitForEvent('download'),p.locator('.menuitem:has-text("Scarica il modello Excel")').click()]);const f3='/tmp/ui81_tpl.xlsx';await d3.saveAs(f3);
 ok(/modello/i.test(d3.suggestedFilename()),'nome del file modello: '+d3.suggestedFilename());
-const pt=cp.execSync('python3 - <<EOF\nimport openpyxl\nwb=openpyxl.load_workbook("'+f3+'")\nws=wb["Cronoprogramma"]\nprint(ws["A1"].value,"|",ws["D2"].value,"|",ws["A3"].value,"|",ws.max_row)\ng=wb["Guida"]\nprint(g["A1"].value)\nEOF').toString();
-ok(/Modello di cronoprogramma/.test(pt)&&/Nome/.test(pt),'modello leggibile: '+pt.trim().replace(/\n/g,' / '));
+const pt=cp.execSync('python3 - <<EOF\nimport openpyxl\nwb=openpyxl.load_workbook("'+f3+'")\nws=wb["Cronoprogramma"]\nprint(ws["A1"].value,"|",ws["D2"].value,"|",ws["A3"].value,"|",ws.max_row)\ng=wb["Guida"]\nprint(g["A1"].value)\nfilled=[c.coordinate for r in ws.iter_rows(min_row=3) for c in r if c.column>1 and c.value not in (None,"")]\nprint("CELLE",len(filled),ws.max_column,len(list(wb["Elenchi"].iter_rows(min_row=2,min_col=2,max_col=2,values_only=True))) and [r[0] for r in wb["Elenchi"].iter_rows(min_row=2,min_col=2,max_col=2,values_only=True) if r[0]])\nprint("INT","|".join(str(c.value) for c in ws[2]))\nprint("CF",len(ws.conditional_formatting))\nEOF').toString();
+console.log(pt.trim());
+ok(/CELLE 0 15 \[\]/.test(pt),'modello vergine: nessuna cella compilata, nessun assegnatario, solo 15 colonne');
+ok(/CF 0/.test(pt),'modello senza barre (nessuna formattazione condizionale)');
+ok(/INT N\.\|Livello\|Tipo\|Nome\|Inizio\|Durata \(gg lav\.\)\|Fine\|Scadenza\|Predecessori\|Assegnatario\|Persone\|Ore al giorno\|%\|Etichetta\|Note/.test(pt),'ordine delle colonne coerente');
+ok(/Modello di importazione/.test(pt)&&/Nome/.test(pt),'modello leggibile: '+pt.trim().replace(/\n/g,' / '));
 console.log('ui81 pass',pass,'fail',fail,errs.length?errs.slice(0,3):'');await b.close()})();

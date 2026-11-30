@@ -6,7 +6,8 @@ const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.
 await p.addInitScript(()=>{try{if(!localStorage.getItem('gantt.prefs.v1'))localStorage.setItem('gantt.prefs.v1',JSON.stringify({detailsOpen:true,density:'normal',itemScale:100,gFrame:'round',gBar:'thin',gPar:'on',gRow:true,pv:2}))}catch(e){}});await p.goto('file://'+process.cwd()+'/app.html');await seed(p);
 const A=f=>p.evaluate(f);const AA=(f,a)=>p.evaluate(f,a);const W=ms=>p.waitForTimeout(ms);
 const calls=[];
-const openAi=async()=>{await p.locator('[data-act="more"]').dispatchEvent('click');await W(150);await p.getByText('Assistente AI…').dispatchEvent('click');};
+const openAi=async()=>{const bt=p.locator('#itemCmds [data-act="ai"]');if(await bt.isVisible()){await bt.click();return}await p.locator('[data-act="more"]').dispatchEvent('click');await W(150);await p.getByText('Assistente AI…').dispatchEvent('click');};
+const prov=async v=>{await A(()=>{const d=document.querySelector('#aiBody details');if(d)d.open=true});await p.selectOption('#aiProv',v);await W(100);};
 const CORS={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
 const answer={items:[{name:'Sopralluogo cabina',type:'task',level:1,start:'2026-12-14',duration:2,assignee:'Rossi',notes:'con il gestore'},{name:'Fornitura quadri',level:2,duration:5,predecessors:'1'},{name:'Collaudo',type:'milestone',level:1,start:'2026-12-23',predecessors:'2FS+1'},{name:'Riga con data sbagliata',level:1,start:'31/02/2026'}],warnings:['Manca il fornitore dei quadri']};
 function mock(host,reply){return p.route('https://'+host+'/**',async r=>{const rq=r.request();if(rq.method()==='OPTIONS'){await r.fulfill({status:204,headers:CORS});return}calls.push({url:rq.url(),h:rq.headers(),b:rq.postData()});await r.fulfill({status:200,headers:{...CORS,'content-type':'application/json'},body:JSON.stringify(reply(rq))})})}
@@ -15,16 +16,18 @@ await mock('api.openai.com',()=>({choices:[{message:{content:'Ecco: '+JSON.strin
 await mock('generativelanguage.googleapis.com',()=>({candidates:[{content:{parts:[{text:JSON.stringify(answer)}]}}]}));
 await mock('graph.microsoft.com',rq=>/\/chat$/.test(rq.url())?{messages:[{text:'prompt'},{text:JSON.stringify(answer)}]}:{id:'c1'});
 const n0=await A(()=>window.GanttApp.P.items.length);
-// 1) disattivato di default
+// 1) icona nella barra, nessuna attivazione, Copilot assistito come predefinito
+ok(await p.locator('#itemCmds [data-act="ai"]').count()===1,'icona dell\'assistente nella barra del pannello Item (o nel menu Altro se la barra è stretta)');
 await openAi();await W(200);
 ok(await p.locator('#dlgAi[open]').count()===1,'finestra assistente aperta');
-ok(/disattivato/i.test(await p.locator('#aiBody').innerText()),'disattivato in modo predefinito');
-ok(await p.locator('#aiBody .xlp-warn').count()===1&&/Riservatezza/.test(await p.locator('#aiBody .xlp-warn').innerText()),'avviso di riservatezza');
-ok(await p.locator('#aiFoot .btn.primary').isDisabled(),'Attiva disabilitato senza conferma');
-await p.locator('#aiAck').check();await p.locator('#aiFoot .btn.primary').click();await W(150);
-ok(await p.locator('#aiProv').count()===1,'attivato: selettore del fornitore');
+ok(await p.locator('#aiTxt').count()===1&&await p.locator('#aiGo').count()===1,'una casella di testo e un solo pulsante principale');
+ok(/Copia il prompt e apri Copilot/.test(await p.locator('#aiGo').innerText()),'senza chiave: modalità Copilot predefinita');
+ok(await p.locator('#aiBody details').evaluate(d=>!d.open),'impostazioni chiuse di default');
+await A(()=>{const d=document.querySelector('#aiBody details');d.open=true});
+ok(/Riservatezza/.test(await p.locator('#aiBody details .xlp-warn').innerText()),'avviso di riservatezza nelle impostazioni');
 const provs=await A(()=>[...document.querySelectorAll('#aiProv option')].map(o=>o.value));
 eq(provs,['claude','openai','gemini','perplexity','copilot','graph'],'fornitori elencati (Copilot incluso)');
+await prov('claude');
 // 2) Claude con chiave: richiesta, anteprima senza effetti, conferma, annullamento
 await p.locator('#aiKey').fill('sk-test-123');
 await p.locator('#aiTxt').fill('Il 14/12 sopralluogo in cabina con Rossi, poi fornitura quadri (5 giorni) e collaudo il 23/12.');
@@ -56,23 +59,23 @@ prefs=await A(()=>localStorage.getItem('gantt.prefs.v1'));ok(/sk-test-123/.test(
 await p.locator('#aiRem').uncheck();await W(100);
 prefs=await A(()=>localStorage.getItem('gantt.prefs.v1'));ok(!/sk-test-123/.test(prefs),'togliendo «Ricorda» la chiave è rimossa');
 // 4) OpenAI e Gemini
-await p.selectOption('#aiProv','openai');await W(100);await p.locator('#aiKey').fill('sk-oa');await p.locator('#aiTxt').fill('testo');await p.locator('#aiGo').click();await W(500);
+await prov('openai');await p.locator('#aiKey').fill('sk-oa');await p.locator('#aiTxt').fill('testo');await p.locator('#aiGo').click();await W(500);
 let c=calls[calls.length-1];
 eq([c.url,c.h.authorization],['https://api.openai.com/v1/chat/completions','Bearer sk-oa'],'richiesta OpenAI');
 ok(JSON.parse(c.b).messages.length===2&&await p.locator('.aiprev tbody tr').count()===4,'risposta OpenAI con testo attorno analizzata');
 await p.locator('#aiBody ~ #aiFoot .btn',{hasText:'Indietro'}).click();await W(100);
-await p.selectOption('#aiProv','gemini');await W(100);await p.locator('#aiKey').fill('g-key');await p.locator('#aiTxt').fill('testo');await p.locator('#aiGo').click();await W(500);
+await prov('gemini');await p.locator('#aiKey').fill('g-key');await p.locator('#aiTxt').fill('testo');await p.locator('#aiGo').click();await W(500);
 c=calls[calls.length-1];
 ok(/gemini-3\.6-flash:generateContent$/.test(c.url)&&c.h['x-goog-api-key']==='g-key'&&!/g-key/.test(c.url),'richiesta Gemini con chiave nell\'intestazione');
 ok(JSON.parse(c.b).generationConfig.responseMimeType==='application/json','Gemini in modalità JSON');
 await p.locator('#aiFoot .btn',{hasText:'Indietro'}).click();await W(100);
 // 5) Copilot assistito
-await p.selectOption('#aiProv','copilot');await W(100);
-ok(await p.locator('#aiGo').count()===0,'Copilot assistito: nessun pulsante di invio');
-ok(await p.locator('.aidet[open]').count()===1,'sezione assistita aperta');
+await prov('copilot');
+ok(/Copia il prompt/.test(await p.locator('#aiGo').innerText())&&await p.locator('#aiResp').count()===0,'Copilot: prima solo il pulsante, la risposta compare dopo');
 const before=calls.length;
 await p.locator('#aiTxt').fill('Email: sopralluogo il 14/12.');
-await p.locator('#aiCopy').click();await W(200);
+await p.locator('#aiGo').click();await W(300);
+ok(await p.locator('#aiResp').count()===1&&/Prompt copiato/.test(await p.locator('#aiBody').innerText()),'dopo il clic compare la casella della risposta');
 const clip=await A(()=>navigator.clipboard.readText().catch(()=>null));
 if(clip!==null)ok(/JSON/.test(clip)&&/sopralluogo il 14\/12/.test(clip)&&/Data odierna/.test(clip),'prompt copiato negli appunti');
 eq(calls.length,before,'nessuna connessione in modalità assistita');
@@ -83,12 +86,11 @@ await p.locator('#aiFoot .btn',{hasText:'Indietro'}).click();await W(100);
 await p.locator('#aiResp').fill('questo non è JSON');await p.locator('#aiParse').click();await W(200);
 ok(/JSON valido/.test(await A(()=>document.getElementById('toast').textContent)),'messaggio per risposta non valida');
 // 5b) Copilot: testo vuoto ammesso (usa il contenuto già aperto in Copilot)
-await p.locator('#aiTxt').fill('');await p.locator('#aiCopy').click();await W(200);
+await p.locator('#aiTxt').fill('');await p.locator('#aiGo').click();await W(300);
 const clip2=await A(()=>navigator.clipboard.readText().catch(()=>null));
 if(clip2!==null)ok(/contenuto dell'email/.test(clip2),'prompt senza testo per Copilot');
-ok(await p.locator('.aisteps li').count()===4,'istruzioni passo-passo per la modalità assistita');
 // 6) Graph diretto (token già presente)
-await p.selectOption('#aiProv','graph');await W(100);
+await prov('graph');
 ok(await p.locator('#aiCid').count()===1&&/sperimentale/i.test(await p.locator('#aiBody').innerText()),'campi Graph e avviso sperimentale');
 await A(()=>{window.GanttApp.ui.aiGraph={token:'tok-1',exp:Date.now()+3600e3}});
 await p.locator('#aiTxt').fill('testo da copilot');await p.locator('#aiGo').click();await W(600);
@@ -111,7 +113,8 @@ ok(/JSON valido/.test(await T('niente')),'testo senza JSON');
 await p.keyboard.press('Escape');await W(100);
 await A(()=>{const A=window.GanttApp;A.ui.sel=[A.P.items.find(i=>i.name==='Scavi').uid];});
 await openAi();await W(150);
-await p.selectOption('#aiProv','copilot');await W(80);
+await prov('copilot');
+await p.locator('a:has-text("Ho già la risposta")').click();await W(100);
 await p.locator('#aiWhere').selectOption('after');
 await p.locator('#aiResp').fill(JSON.stringify({items:[{name:'Nuova A',level:1,duration:2},{name:'Nuova B',level:2,duration:1}]}));
 await p.locator('#aiParse').click();await W(300);
