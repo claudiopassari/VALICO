@@ -17,7 +17,7 @@ await p.goto(url+'?start=1');await W(500);
 ok(await isOpen('dlgStart'),'?start=1 apre la schermata iniziale');
 eq(await p.locator('#dlgStart .stact').allInnerTexts().then(a=>a.map(t=>t.split('\n')[0])),['Nuovo progetto','Apri da una cartella condivisa','Apri un file dal computer','Progetto di esempio'],'quattro azioni');
 ok((await p.locator('#dlgStart').innerText()).includes('SharePoint'),'cita SharePoint e OneDrive');
-ok((await p.locator('#stPill').innerText())==='v0.17.0','versione nella schermata');
+ok((await p.locator('#stPill').innerText())==='v0.17.1','versione nella schermata');
 // 3 nuovo progetto roadmap
 await p.locator('#dlgStart .stact[data-st="Nuovo progetto"]').click();await W(250);
 ok(await isOpen('dlgNew')&&await isOpen('dlgStart'),'la scelta del tipo si apre sopra la schermata iniziale');
@@ -113,7 +113,7 @@ await A(()=>document.activeElement.blur());await p.keyboard.press('Alt+Enter');a
 let asked=0;p.removeAllListeners('dialog');p.on('dialog',d=>{asked++;d.dismiss()});
 await p.locator('#hbtns .btn',{hasText:'Nuovo'}).first().click();await W(200);await p.locator('#nwGo').click();await W(300);
 ok(asked===1,'progetto modificato: chiede conferma prima di sostituirlo ('+asked+')');
-eq(await A(()=>window.GanttApp.P.items.length),2,'rifiutando, il progetto resta (due righe: Invio ne crea una nuova)');
+eq(await A(()=>window.GanttApp.P.items.length),1,'rifiutando, il progetto resta (una riga: Invio non ne crea di nuove)');
 ok(await isOpen('dlgNew'),'rifiutando, la scelta resta aperta');
 ok(errs.length===0,'nessun errore: '+errs.join('|'));
 console.log('pass',pass,'fail',fail);await b.close()})();

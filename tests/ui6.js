@@ -20,11 +20,13 @@ await p.locator('#itemsBody .row[data-uid]').first().locator('.c-name .t').click
 await p.locator('#itemsBody .row[data-uid]').last().locator('.c-name .t').click();
 const n0=(await ST()).n;
 await p.keyboard.press('F2');await p.keyboard.press('End');await p.keyboard.type('Z');await p.keyboard.press('Enter');
-let st=await ST();eq([st.n,st.edit],[n0+1,true],'Invio su ultima riga: nuova riga in modifica');
-await p.keyboard.type('Y');await p.keyboard.press('Enter');
-st=await ST();eq([st.n,st.edit],[n0+2,true],'Invio su riga nuova con testo: serie');
-await p.keyboard.press('Enter');
-st=await ST();eq([st.n,st.edit],[n0+1,false],'Invio su riga nuova vuota: la rimuove');
+let st=await ST();eq([st.n,st.edit],[n0,false],'Invio su ultima riga: conferma, nessuna nuova riga');
+await p.keyboard.press('F2');await p.keyboard.press('End');await p.keyboard.type('Z');await p.keyboard.press('Control+Enter');
+st=await ST();eq([st.n,st.edit],[n0+1,true],'Ctrl+Invio su ultima riga: nuova riga in modifica');
+await p.keyboard.type('Y');await p.keyboard.press('Control+Enter');
+st=await ST();eq([st.n,st.edit],[n0+2,true],'Ctrl+Invio su riga nuova con testo: serie');
+await p.keyboard.press('Control+Enter');
+st=await ST();eq([st.n,st.edit],[n0+1,false],'Ctrl+Invio su riga nuova vuota: la rimuove');
 await p.keyboard.press('Control+Enter');await p.keyboard.press('Escape');
 st=await ST();eq([st.n,st.edit],[n0+1,false],'Esc su riga nuova vuota: la rimuove');
 // calendario: intervallo evidenziato

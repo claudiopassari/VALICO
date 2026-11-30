@@ -2,6 +2,10 @@
 
 Elenco delle novità per versione (stesso testo mostrato in Valico, finestra Informazioni › Novità delle versioni).
 
+## 0.17.1
+
+Scrittura del nome di una riga appena disegnata o inserita: Invio conferma il testo e passa alla riga sotto, se esiste; sull'ultima riga resta lì, pronto per disegnare ancora sulla timeline. Una nuova riga si crea solo con Ctrl+Invio o Alt+Invio (Ctrl+Invio su una riga vuota la elimina). Maiusc+Invio conferma e resta.
+
 ## 0.17.0
 
 Copia, taglia e incolla di righe (Ctrl+C, Ctrl+X, Ctrl+V dal numero di riga o dalla barra), gruppi compresi: la copia mantiene i collegamenti interni, il taglia sposta le righe con identificativi e collegamenti; negli appunti restano le righe come testo tabulato. Assistente AI ridisegnato: icona nella barra del pannello Item, una sola casella di testo e un solo pulsante, Copilot assistito come modalità predefinita, impostazioni e riservatezza in una sezione chiusa, nessuna attivazione preliminare. Il modello Excel è ora vergine (nessuna riga, assegnatario o calendario del progetto aperto), con la sola tabella degli item e le colonne riordinate (identificazione, pianificazione, logica, risorse, stato, testi); l'importazione legge le intestazioni per nome e i file precedenti restano importabili. Collegamenti rigidi: tratto sottile e tratteggiato, senza sigla, e un pulsante dedicato accanto al collegamento flessibile. Barra della timeline: l'icona accanto a «Vai» adatta lo zoom a tutto il progetto (come il doppio clic sulla barra di scorrimento) e il calendario è nella casella della data, con il riepilogo dei giorni solari, lavorativi e non lavorativi della selezione; la selezione sul calendario non porta più subito alla data: si conferma con Vai. Disegno rapido: premendo 1, 2, 3 o 4 con il puntatore sull'area vuota della timeline, accanto al puntatore compare il simbolo del tipo che verrà disegnato (attività, milestone, indicazione, attesa); poi si disegna. Esc annulla la scelta.

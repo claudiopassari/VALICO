@@ -29,9 +29,9 @@ await p.keyboard.press('F2');await p.keyboard.type('!');await p.keyboard.press('
 s=await ST();eq([s.sel,s.edit],[[3],false],'Maiusc+Invio conferma e resta');
 // 4. Nuova riga con Ctrl+Invio: Invio resta, Ctrl+Invio ripetuto concatena
 const n0=(await names()).length;
-await p.keyboard.press('Control+Enter');await p.keyboard.type('N1');await p.keyboard.press('Enter');
+await p.keyboard.press('Control+Enter');await p.keyboard.type('N1');await p.keyboard.press('Control+Enter');
 await p.keyboard.type('N2');await p.keyboard.press('Enter');await p.keyboard.press('Escape');
-nm=await names();eq(nm.indexOf('N2'),nm.indexOf('N1')+1,'Invio su riga nuova: serie, N2 subito sotto N1');eq(nm.length,n0+2,'due righe nuove');
+nm=await names();eq(nm.indexOf('N2'),nm.indexOf('N1')+1,'Ctrl+Invio su riga nuova: serie, N2 subito sotto N1');eq(nm.length,n0+2,'due righe nuove');
 // 5. clic lento
 await cell(7,'name').click();await p.waitForTimeout(700);await cell(7,'name').click();
 ok((await ST()).edit,'clic lento su cella già attiva apre la modifica');await p.keyboard.press('Escape');

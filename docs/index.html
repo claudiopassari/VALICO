@@ -1055,8 +1055,9 @@ html[data-mob] #mnav .mmode{flex-basis:96px}
 'use strict';
 
 /* ===================== Configurazione ===================== */
-var APP = { name:'Valico', version:'0.17.0', date:'2026-11-28', contact:'', schema:2, author:'Claudio Passari',
+var APP = { name:'Valico', version:'0.17.1', date:'2026-11-30', contact:'', schema:2, author:'Claudio Passari',
   notes:[
+    "0.17.1: scrittura del nome di una riga appena disegnata o inserita: Invio conferma il testo e passa alla riga sotto, se esiste; sull\'ultima riga resta lì, pronto per disegnare ancora sulla timeline. Una nuova riga si crea solo con Ctrl+Invio o Alt+Invio (Ctrl+Invio su una riga vuota la elimina). Maiusc+Invio conferma e resta.",
     "0.17.0: copia, taglia e incolla di righe (Ctrl+C, Ctrl+X, Ctrl+V dal numero di riga o dalla barra), gruppi compresi: la copia mantiene i collegamenti interni, il taglia sposta le righe con identificativi e collegamenti; negli appunti restano le righe come testo tabulato. Assistente AI ridisegnato: icona nella barra del pannello Item, una sola casella di testo e un solo pulsante, Copilot assistito come modalità predefinita, impostazioni e riservatezza in una sezione chiusa, nessuna attivazione preliminare. Il modello Excel è ora vergine (nessuna riga, assegnatario o calendario del progetto aperto), con la sola tabella degli item e le colonne riordinate (identificazione, pianificazione, logica, risorse, stato, testi); l\'importazione legge le intestazioni per nome e i file precedenti restano importabili. Collegamenti rigidi: tratto sottile e tratteggiato, senza sigla, e un pulsante dedicato accanto al collegamento flessibile. Barra della timeline: l\'icona accanto a «Vai» adatta lo zoom a tutto il progetto (come il doppio clic sulla barra di scorrimento) e il calendario è nella casella della data, con il riepilogo dei giorni solari, lavorativi e non lavorativi della selezione; la selezione sul calendario non porta più subito alla data: si conferma con Vai. Disegno rapido: premendo 1, 2, 3 o 4 con il puntatore sull\'area vuota della timeline, accanto al puntatore compare il simbolo del tipo che verrà disegnato (attività, milestone, indicazione, attesa); poi si disegna. Esc annulla la scelta.",
     "0.16.1: all\'avvio torna la finestra di benvenuto con le schede animate; alla sua chiusura compare il menu iniziale con Nuovo progetto, Apri da una cartella condivisa, Apri un file dal computer e Progetto di esempio. Le due caselle «Non mostrare più» sono ora separate (benvenuto e menu); la spunta salvata dalla 0.14 viene azzerata una sola volta. La scheda Roadmap porta l\'etichetta «In sviluppo» e un avviso: la timeline è in sola lettura.",
     "0.16.0: vista Roadmap completata nei simboli. Le scadenze diventano bandierine rosse con nome e data; le attese sono segmenti tratteggiati sull\'asse con la durata; i marker (inclusi Inizio e Fine lavori) sono linee tratteggiate con etichetta; i periodi sono fasce sul fondo, sopra la striscia degli anni; le attività sono capsule con avanzamento, visibili entro il livello scelto; una legenda riporta i soli simboli presenti. Le impostazioni di vista su marker e periodi e l\'occhio dei singoli elementi valgono anche qui.",
@@ -2703,7 +2704,7 @@ function editorEl(it, i, col){
   inp.addEventListener('keydown',function(ev){
     ev.stopPropagation();
     if((col.id === 'assignee' || col.id === 'hours') && sugKey(ev, inp)){ ev.preventDefault(); return; }
-    if(ev.key === 'Enter'){ ev.preventDefault(); endEdit(ev.shiftKey ? 'stay' : (ui.edit && ui.edit.fresh ? 'series' : 'down'), true); }
+    if(ev.key === 'Enter'){ ev.preventDefault(); endEdit(ev.ctrlKey || ev.altKey || ev.metaKey ? 'series' : (ev.shiftKey ? 'stay' : 'down'), true); }   /* Invio conferma e passa alla riga sotto, se esiste; Ctrl/Alt+Invio crea una nuova riga */
     else if(ev.key === 'Escape'){ ev.preventDefault(); var fr = ui.edit && ui.edit.fresh, fu = ui.edit && ui.edit.uid; endEdit('stay', false); if(fr) dropFresh(fu); }
     else if(ev.key === 'Tab'){ ev.preventDefault(); endEdit(ev.shiftKey ? 'prev' : 'next', true); }
   });
@@ -2878,9 +2879,8 @@ function endEdit(mode, save){
   } else renderItems();
   if(!okc){ renderItems(); return; }
   if(mode === 'down'){
-    var vrd = visRows().map(function(i){ return P.items[i].uid; }), kd = vrd.indexOf(ed.uid), itd = itemByUid(ed.uid);
+    var vrd = visRows().map(function(i){ return P.items[i].uid; }), kd = vrd.indexOf(ed.uid);
     if(kd >= 0 && kd < vrd.length - 1) setActive(vrd[kd + 1], ed.col, 'single');
-    else if(kd >= 0 && ed.col === 'name' && itd && itd.name.trim()){ ui.cell = { uid:ed.uid, col:'name' }; actInsert('below'); }
   }
   if(mode === 'series'){
     var its = itemByUid(ed.uid);
