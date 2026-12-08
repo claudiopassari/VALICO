@@ -2,6 +2,10 @@
 
 Elenco delle novità per versione (stesso testo mostrato in Valico, finestra Informazioni › Novità delle versioni).
 
+## 0.17.2
+
+Conteggio anonimo delle aperture, disattivato per impostazione e attivabile dall'autore con un solo interruttore; quando è attivo invia soltanto pagina e numero di versione, senza cookie, senza archivio nel browser e senza dati dei progetti, mai da file locale né con «Do Not Track»; la finestra Informazioni lo dichiara solo in quel caso.
+
 ## 0.17.1
 
 Scrittura del nome di una riga appena disegnata o inserita: Invio conferma il testo e passa alla riga sotto, se esiste; sull'ultima riga resta lì, pronto per disegnare ancora sulla timeline. Una nuova riga si crea solo con Ctrl+Invio o Alt+Invio (Ctrl+Invio su una riga vuota la elimina). Maiusc+Invio conferma e resta.

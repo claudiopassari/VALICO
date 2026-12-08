@@ -1020,7 +1020,7 @@ html[data-mob] #mnav .mmode{flex-basis:96px}
     <details class="abd" id="abPriv">
       <summary>Riservatezza e diritti</summary>
       <ol class="abpl">
-        <li><b>Funzionamento locale.</b> Valico non richiede account né registrazione, non si collega ad alcun server, non usa cookie e non raccoglie dati di utilizzo, statistiche o telemetria. Tutto avviene sul computer dell&rsquo;utente. È verificabile: negli strumenti per sviluppatori del browser, scheda Rete, non compare alcuna richiesta.</li>
+        <li id="abLocal"><b>Funzionamento locale.</b> Valico non richiede account né registrazione, non si collega ad alcun server, non usa cookie e non raccoglie dati di utilizzo, statistiche o telemetria. Tutto avviene sul computer dell&rsquo;utente. È verificabile: negli strumenti per sviluppatori del browser, scheda Rete, non compare alcuna richiesta.</li>
         <li><b>Dati dei progetti.</b> Sono scritti solo nei file che l&rsquo;utente sceglie di salvare. L&rsquo;autore non vi ha accesso.</li>
         <li><b>Dati nel browser.</b> Le preferenze (tema, carattere, nome dell&rsquo;autore delle revisioni, impostazioni di esportazione) sono conservate nella memoria locale del browser e si eliminano cancellando i dati del sito. Il nome dell&rsquo;autore entra in un file solo con l&rsquo;emissione di una revisione.</li>
         <li><b>Dati personali nei progetti.</b> Nomi di assegnatari e ogni altra informazione inserita restano sotto la responsabilità di chi li inserisce e li condivide. Valico non tratta dati per conto di terzi.</li>
@@ -1055,8 +1055,9 @@ html[data-mob] #mnav .mmode{flex-basis:96px}
 'use strict';
 
 /* ===================== Configurazione ===================== */
-var APP = { name:'Valico', version:'0.17.1', date:'2026-11-30', contact:'', schema:2, author:'Claudio Passari',
+var APP = { name:'Valico', version:'0.17.2', date:'2026-12-08', contact:'', stats:{ on:false, site:'' }, schema:2, author:'Claudio Passari',
   notes:[
+    "0.17.2: conteggio anonimo delle aperture, disattivato per impostazione e attivabile dall\'autore con un solo interruttore; quando è attivo invia soltanto pagina e numero di versione, senza cookie, senza archivio nel browser e senza dati dei progetti, mai da file locale né con «Do Not Track»; la finestra Informazioni lo dichiara solo in quel caso.",
     "0.17.1: scrittura del nome di una riga appena disegnata o inserita: Invio conferma il testo e passa alla riga sotto, se esiste; sull\'ultima riga resta lì, pronto per disegnare ancora sulla timeline. Una nuova riga si crea solo con Ctrl+Invio o Alt+Invio (Ctrl+Invio su una riga vuota la elimina). Maiusc+Invio conferma e resta.",
     "0.17.0: copia, taglia e incolla di righe (Ctrl+C, Ctrl+X, Ctrl+V dal numero di riga o dalla barra), gruppi compresi: la copia mantiene i collegamenti interni, il taglia sposta le righe con identificativi e collegamenti; negli appunti restano le righe come testo tabulato. Assistente AI ridisegnato: icona nella barra del pannello Item, una sola casella di testo e un solo pulsante, Copilot assistito come modalità predefinita, impostazioni e riservatezza in una sezione chiusa, nessuna attivazione preliminare. Il modello Excel è ora vergine (nessuna riga, assegnatario o calendario del progetto aperto), con la sola tabella degli item e le colonne riordinate (identificazione, pianificazione, logica, risorse, stato, testi); l\'importazione legge le intestazioni per nome e i file precedenti restano importabili. Collegamenti rigidi: tratto sottile e tratteggiato, senza sigla, e un pulsante dedicato accanto al collegamento flessibile. Barra della timeline: l\'icona accanto a «Vai» adatta lo zoom a tutto il progetto (come il doppio clic sulla barra di scorrimento) e il calendario è nella casella della data, con il riepilogo dei giorni solari, lavorativi e non lavorativi della selezione; la selezione sul calendario non porta più subito alla data: si conferma con Vai. Disegno rapido: premendo 1, 2, 3 o 4 con il puntatore sull\'area vuota della timeline, accanto al puntatore compare il simbolo del tipo che verrà disegnato (attività, milestone, indicazione, attesa); poi si disegna. Esc annulla la scelta.",
     "0.16.1: all\'avvio torna la finestra di benvenuto con le schede animate; alla sua chiusura compare il menu iniziale con Nuovo progetto, Apri da una cartella condivisa, Apri un file dal computer e Progetto di esempio. Le due caselle «Non mostrare più» sono ora separate (benvenuto e menu); la spunta salvata dalla 0.14 viene azzerata una sola volta. La scheda Roadmap porta l\'etichetta «In sviluppo» e un avviso: la timeline è in sola lettura.",
@@ -8615,7 +8616,31 @@ function openDiag(){
   var b = d.querySelector('.dlg-b'); if(b && dd) setTimeout(function(){ b.scrollTop = dd.offsetTop - 10; }, 30);
 }
 
+/* Conteggio anonimo delle aperture (disattivato per impostazione): si attiva con APP.stats = { on:true, site:'codice' } e invia solo pagina e versione a un contatore senza cookie né archivio nel browser; mai da file locale, né con «Do Not Track», né senza connessione */
+function statsConfigured(){ return !!(APP.stats && APP.stats.on && /^[a-z0-9][a-z0-9-]{0,38}$/.test(APP.stats.site || '')); }
+function statsActive(){
+  if(!statsConfigured()) return false;
+  try{
+    if(!/^https?:$/.test(location.protocol) || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return false;
+    if(navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.msDoNotTrack === '1' || navigator.onLine === false || navigator.webdriver) return false;
+  } catch(e){ return false; }
+  return true;
+}
+function statsPing(){
+  if(!statsActive()) return;
+  try{
+    var i = new Image(); i.referrerPolicy = 'no-referrer'; i.alt = '';
+    i.src = 'https://' + APP.stats.site + '.goatcounter.com/count?p=%2F&t=' + encodeURIComponent('Valico ' + APP.version) + '&rnd=' + Date.now();
+  } catch(e){}
+}
+function statsAboutText(){
+  var li = $('#abLocal'); if(!li) return;
+  if(!statsConfigured()){ if(li._orig) li.innerHTML = li._orig; return; }
+  if(!li._orig) li._orig = li.innerHTML;
+  li.innerHTML = '<b>Funzionamento locale.</b> Valico non richiede account né registrazione, non usa cookie e non salva nulla nel browser per le statistiche. Il lavoro sui progetti avviene sul computer dell&rsquo;utente. Unica eccezione, solo nella copia pubblicata sul web: a ogni apertura della pagina viene inviato un conteggio anonimo (pagina e numero di versione; nessun dato personale, nessun indirizzo IP conservato, nessun contenuto dei progetti). Non viene inviato nulla se il browser segnala &laquo;Do Not Track&raquo; o se il programma è aperto da un file locale.';
+}
 function openAbout(openPriv){
+  statsAboutText();
   var d = $('#dlgAbout'); var pv = $('#abPriv'); if(pv){ if(openPriv) pv.setAttribute('open',''); else pv.removeAttribute('open'); } var ml = $('#abMailLi'); if(ml){ ml.style.display = APP.contact ? '' : 'none'; if(APP.contact){ var mm = $('#abMail'); mm.textContent = ''; mm.appendChild(h('a',{ href:'mailto:'+APP.contact, text:APP.contact })); } } $('#abVer').textContent = APP.version+' ('+fmtDate(new Date(APP.date))+')'; $('#abAuth').textContent = APP.author; $('#abPill').textContent = 'v'+APP.version; var nw = $('#abNews'); if(nw) nw.removeAttribute('open'); $('#abSch').textContent = String(APP.schema);
   var ul = $('#abNotes'); ul.textContent = ''; APP.notes.forEach(function(n){ ul.appendChild(h('li',{ text:n })); });
   diagRefresh();
@@ -9543,6 +9568,7 @@ window.GanttApp = {
   act:{ expCanvas:expCanvas, expVecDoc:expVecDoc, expVecPlan:expVecPlan, expPrint:expPrint, expOpts:expOpts, expBuild:expBuild, expRun:expRun, tlFitAll:tlFitAll, loadExample:loadExample, openWelcome:openWelcome, closeWelcome:closeWelcome, pickColorFor:pickColorFor, openShortcuts:openShortcuts, openLog:openLog, setScale:setScale, setView:setView, tlGoToday:tlGoToday, openCalendar:openCalendar, openMarkers:openMarkers, openTlOpts:openTlOpts, openDatePicker:openDatePicker, pickDate:pickDate, saveFlow:saveFlow, layoutItemCmds:layoutItemCmds, layoutTlCmds:layoutTlCmds, deselectAll:deselectAll, tlEditLabel:tlEditLabel, startTitleEdit:startTitleEdit, insert:actInsert, del:actDelete, level:actLevel, move:actMove, dup:actDuplicate, lock:actLock, startEdit:startEdit, endEdit:endEdit, visRows:visRows }
 };
 init();
+statsPing();
 })();
 </script>
 </body>
