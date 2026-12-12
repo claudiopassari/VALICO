@@ -2,6 +2,8 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1900,height:1000}});const p=await c.newPage();let pass=0,fail=0;const ok=(c,m)=>{if(c)pass++;else{fail++;console.log('FAIL',m)}};
 const eq=(a,x,m)=>ok(JSON.stringify(a)===JSON.stringify(x),m+' | got '+JSON.stringify(a)+' exp '+JSON.stringify(x));
 const W=t=>p.waitForTimeout(t);const pe=[];p.on('pageerror',e=>{pe.push(e.message);console.log('ERR',e.message)});p.on('dialog',d=>d.accept());
+// Il progetto e la timeline dipendono dalla data odierna: la si fissa al giorno in cui le date del test sono state scelte
+await p.clock.setFixedTime(new Date('2026-11-26T09:00:00'));
 await p.addInitScript(()=>{try{if(!localStorage.getItem('gantt.prefs.v1'))localStorage.setItem('gantt.prefs.v1',JSON.stringify({detailsOpen:true,density:'normal',itemScale:100,gFrame:'round',gBar:'thin',gPar:'on',gRow:true,pv:2}))}catch(e){}});await p.goto('file://'+process.cwd()+'/app.html');await W(400);await p.evaluate(()=>GanttApp.act.loadExample());await W(500);
 const ev=(f,a)=>p.evaluate(f,a);
 // ---------- estensione con periodi e marker
@@ -133,7 +135,7 @@ ok(await p.locator('.cmenu .menuitem').filter({hasText:'Nuova indicazione'}).cou
 // etichetta: adattiva / a lato
 await ev(()=>{GanttApp.commit('t',q=>{const it=q.items.find(x=>x.type==='indication');it.name='Avviso importante';it.start='2026-11-30';it.end='2026-12-11'})});await W(300);
 const lab1=await ev(()=>{const e=document.querySelector('#tlBody .ind');const l=document.querySelector('#tlBody .blab[data-u="'+e.dataset.u+'"]');return {ind:e.className,lab:l.className}});
-ok(/gap/.test(lab1.ind)&&/inl/.test(lab1.lab),'indicazione lunga: etichetta sovrapposta '+JSON.stringify(lab1));
+ok(/gap/.test(lab1.ind)&&/inl/.test(lab1.lab),'indicazione lunga: etichetta nello spazio della linea interrotta, senza sovrapposizione '+JSON.stringify(lab1));
 await ev(()=>{GanttApp.commit('t',q=>{const it=q.items.find(x=>x.type==='indication');it.end='2026-12-01'})});await W(300);
 const lab2=await ev(()=>{const e=document.querySelector('#tlBody .ind');const l=document.querySelector('#tlBody .blab[data-u="'+e.dataset.u+'"]');const r=e.getBoundingClientRect(),q=l.getBoundingClientRect();return {ind:e.className,lab:l.className,above:q.bottom<=r.top+r.height+2,top:r.top,bot:q.bottom}});
 ok(/lo/.test(lab2.ind)&&/up/.test(lab2.lab)&&lab2.above,'indicazione corta: etichetta sopra la linea che scende '+JSON.stringify(lab2));

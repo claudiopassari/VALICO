@@ -6,7 +6,8 @@ const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.
 await p.addInitScript(()=>{try{if(!localStorage.getItem('gantt.prefs.v1'))localStorage.setItem('gantt.prefs.v1',JSON.stringify({detailsOpen:true,density:'normal',itemScale:100,gFrame:'round',gBar:'thin',gPar:'on',gRow:true,pv:2}))}catch(e){}});await p.goto('file://'+process.cwd()+'/app.html');await seed(p);
 const A=f=>p.evaluate(f);const AA=(f,a)=>p.evaluate(f,a);const W=ms=>p.waitForTimeout(ms);
 const calls=[];
-const openAi=async()=>{const bt=p.locator('#itemCmds [data-act="ai"]');if(await bt.isVisible()){await bt.click();return}await p.locator('[data-act="more"]').dispatchEvent('click');await W(150);await p.getByText('Assistente AI…').dispatchEvent('click');};
+// la barra comandi si impagina in modo asincrono: il comando può essere nella barra o nel menu Altro, quindi si riprova
+const openAi=async()=>{for(let k=0;k<5;k++){await W(200);const bt=p.locator('#itemCmds [data-act="ai"]');if(await bt.isVisible()){await bt.click();return}await p.locator('[data-act="more"]').first().dispatchEvent('click');await W(250);const it=p.getByText('Assistente AI…');if(await it.count()){await it.first().dispatchEvent('click');return}await p.keyboard.press('Escape');}throw new Error('comando Assistente AI non trovato');};
 const prov=async v=>{await A(()=>{const d=document.querySelector('#aiBody details');if(d)d.open=true});await p.selectOption('#aiProv',v);await W(100);};
 const CORS={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
 const answer={items:[{name:'Sopralluogo cabina',type:'task',level:1,start:'2026-12-14',duration:2,assignee:'Rossi',notes:'con il gestore'},{name:'Fornitura quadri',level:2,duration:5,predecessors:'1'},{name:'Collaudo',type:'milestone',level:1,start:'2026-12-23',predecessors:'2FS+1'},{name:'Riga con data sbagliata',level:1,start:'31/02/2026'}],warnings:['Manca il fornitore dei quadri']};
