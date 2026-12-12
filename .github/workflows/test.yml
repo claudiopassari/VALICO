@@ -24,10 +24,11 @@ jobs:
       - name: Dipendenze di sviluppo
         run: npm ci --no-audit --no-fund
 
-      - name: Chromium e poppler
+      - name: Chromium, poppler, font e openpyxl
         run: |
           npx playwright install --with-deps chromium
-          sudo apt-get install -y poppler-utils
+          sudo apt-get install -y poppler-utils fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation fonts-dejavu-core
+          pip install openpyxl
 
       - name: Build aggiornata (dist/ e docs/ coincidono con src/)
         run: node tools/build.js --check
