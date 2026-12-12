@@ -6,7 +6,7 @@ Autore: Claudio Passari. Versione corrente: vedi [CHANGELOG.md](CHANGELOG.md).
 
 ## Uso
 
-1. Scarica [`src/valico.html`](src/valico.html) (pulsante *Raw* → «Salva con nome») e aprilo con un browser recente (Chrome, Edge, Firefox, Safari).
+1. Scarica [`dist/valico.html`](dist/valico.html) (pulsante *Raw* → «Salva con nome») e aprilo con un browser recente (Chrome, Edge, Firefox, Safari).
 2. In alternativa apri la versione online: https://claudiopassari.github.io/VALICO/ (cartella `/docs` delle GitHub Pages). Il comportamento è identico e il programma viene comunque eseguito localmente nel browser: i dati del progetto non lasciano il dispositivo.
 3. Salva il progetto in JSON dal menu *File*; riaprilo con *Apri*.
 
@@ -28,15 +28,22 @@ Il PDF vettoriale è verificato con Chromium; in Safari la finestra di stampa pu
 
 ## Sviluppo
 
-Il progetto è un unico file (`src/valico.html`) in JavaScript senza dipendenze e senza fase di build. La cartella `tests/` contiene la suite di regressione basata su [Playwright](https://playwright.dev/) (Chromium).
+Il programma distribuito è un unico file HTML senza dipendenze. Il sorgente è diviso in moduli in `src/` (`template.html`, `css/`, `js/`) e viene ricomposto per semplice concatenazione, senza trasformazioni:
 
 ```bash
-npm install playwright
-cp src/valico.html app.html     # i test aprono ./app.html
-bash tests/runall.sh
+node tools/build.js           # scrive dist/valico.html e docs/index.html
+node tools/build.js --check   # verifica che siano aggiornati
 ```
 
-Alcuni test di esportazione PDF usano gli strumenti `pdfinfo`, `pdftotext` e `pdffonts` (pacchetto poppler).
+`dist/` e `docs/` non si modificano a mano: si rigenerano dopo ogni modifica a `src/` e si includono nello stesso commit. La cartella `tests/` contiene la suite di regressione basata su [Playwright](https://playwright.dev/) (Chromium) e jsdom.
+
+```bash
+npm ci
+npx playwright install chromium
+bash tests/runall.sh          # oppure: bash tests/runall.sh ui12 ui40
+```
+
+Alcuni test di esportazione PDF usano gli strumenti `pdfinfo`, `pdftotext` e `pdffonts` (pacchetto poppler). La GitHub Action `.github/workflows/test.yml` esegue verifica della build e suite completa a ogni push.
 
 ## Licenza
 

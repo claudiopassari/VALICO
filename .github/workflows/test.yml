@@ -1,0 +1,50 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: "Test da eseguire, separati da spazi (vuoto = tutti), es. ui22 ui62"
+        required: false
+        default: ""
+
+# Un nuovo push sullo stesso branch annulla l'esecuzione precedente ancora in corso
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Dipendenze di sviluppo
+        run: npm ci --no-audit --no-fund
+
+      - name: Chromium, poppler, font e openpyxl
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils fonts-inter fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation fonts-dejavu-core
+          # stesso carattere dell'ambiente in cui i test sono stati scritti: le larghezze decidono quali comandi entrano nelle barre
+          mkdir -p ~/.config/fontconfig
+          printf '%s\n' '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig>' \
+            '<alias><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>' \
+            '<alias><family>system-ui</family><prefer><family>Inter</family></prefer></alias>' \
+            '</fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-cache -f >/dev/null
+          fc-match system-ui
+          pip install openpyxl
+
+      - name: Build aggiornata (dist/ e docs/ coincidono con src/)
+        run: node tools/build.js --check
+
+      - name: Suite di regressione
+        run: bash tests/runall.sh ${{ github.event.inputs.tests }}

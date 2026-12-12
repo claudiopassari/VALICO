@@ -1,0 +1,11 @@
+/* Guide dell'albero */
+.gv,.gl,.gs,.ge{position:absolute;pointer-events:none;border:0 solid var(--guide);z-index:0}
+.gv{top:0;bottom:0;border-left-width:1px}
+.gl{top:50%;bottom:0;border-left-width:1px}
+.gs{top:calc(50% + 10px);bottom:0;border-left-width:1px}
+.ge{top:0;height:50%;border-left-width:1px;border-bottom-width:1px;border-bottom-left-radius:7px}
+.tdot{width:18px;height:18px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.tdot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.85}
+.row .c .chev,.row .c .dia,.row .c .tdot,.row .c .t{position:relative;z-index:1}
+.row .c .dots{z-index:3}
+

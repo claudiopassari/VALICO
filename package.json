@@ -1,0 +1,14 @@
+{
+  "name": "valico",
+  "private": true,
+  "description": "Strumenti di sviluppo di Valico (build e test). Il programma distribuito non ha dipendenze.",
+  "scripts": {
+    "build": "node tools/build.js",
+    "check": "node tools/build.js --check",
+    "test": "bash tests/runall.sh"
+  },
+  "devDependencies": {
+    "jsdom": "31.2.0",
+    "playwright": "1.63.0"
+  }
+}
