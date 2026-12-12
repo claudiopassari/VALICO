@@ -9,8 +9,10 @@ await p.locator('#tlCmds [data-act="gotoDay"]').click();await W(250);
 ok(await p.locator('.pop #gtFrom').count()===1&&await p.locator('.pop #gtTo').count()===1,'popover con i due campi data');
 ok(await p.evaluate(()=>document.getElementById('gtFrom').type)==='date','calendario nativo');
 // giorno singolo
-await p.fill('#gtFrom','2026-12-10');await p.click('.pop [data-g="go"]');await W(400);
-let g=await p.evaluate(()=>{const g=GanttApp.ui.geo,b=document.getElementById('tlBody');const t=Date.UTC(2026,11,10)/86400000;return {c:(b.scrollLeft+g.cw/2)/g.px+g.a,t,flash:document.querySelectorAll('.tgo').length,pop:!!document.querySelector('.pop')}});
+// giorno lontano dai bordi: il progetto di esempio dipende dalla data odierna, una data fissa finirebbe col tempo sul margine sinistro (non centrabile)
+const gday=await p.evaluate(()=>new Date((GanttApp.ui.geo.a+90)*86400000).toISOString().slice(0,10));
+await p.fill('#gtFrom',gday);await p.click('.pop [data-g="go"]');await W(400);
+let g=await p.evaluate((gday)=>{const g=GanttApp.ui.geo,b=document.getElementById('tlBody');const t=Date.parse(gday)/86400000;return {c:(b.scrollLeft+g.cw/2)/g.px+g.a,t,flash:document.querySelectorAll('.tgo').length,pop:!!document.querySelector('.pop')}},gday);
 ok(Math.abs(g.c-(g.t+0.5))<1.2,'giorno centrato '+JSON.stringify(g));ok(g.flash===1,'giorno evidenziato');ok(!g.pop,'popover chiuso');
 // intervallo
 await p.locator('#tlCmds [data-act="gotoDay"]').click();await W(250);
