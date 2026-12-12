@@ -24,7 +24,7 @@ for f in $list; do
   echo "$f: $r"
   if [ $code -ne 0 ]; then
     echo "  -> uscita con codice $code$([ $code -eq 124 ] && echo ' (tempo scaduto)')"; bad=$((bad+1))
-    printf '%s\n' "$out" | grep -vE '^\s+at ' | tail -15 | sed 's/^/     | /'
+    printf '%s\n' "$out" | grep -E 'Error|waiting for (locator|getBy)|FAIL' | head -6 | sed 's/^/     | /'
   elif printf '%s\n' "$out" | grep -qE 'fail [1-9]|FAIL'; then
     bad=$((bad+1))
     printf '%s\n' "$out" | grep -E 'FAIL' | head -10 | sed 's/^/     | /'

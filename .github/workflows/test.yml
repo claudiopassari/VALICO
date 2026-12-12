@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      tests:
+        description: "Test da eseguire, separati da spazi (vuoto = tutti), es. ui22 ui62"
+        required: false
+        default: ""
 
 # Un nuovo push sullo stesso branch annulla l'esecuzione precedente ancora in corso
 concurrency:
@@ -34,4 +39,4 @@ jobs:
         run: node tools/build.js --check
 
       - name: Suite di regressione
-        run: bash tests/runall.sh
+        run: bash tests/runall.sh ${{ github.event.inputs.tests }}
