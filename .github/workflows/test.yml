@@ -5,6 +5,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Un nuovo push sullo stesso branch annulla l'esecuzione precedente ancora in corso
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
