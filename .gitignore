@@ -10,3 +10,6 @@ Thumbs.db
 *.png
 app.html
 lay/
+_ex.json
+pv_*.html
+pv_*.pdf
