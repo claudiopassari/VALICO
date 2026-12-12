@@ -2,6 +2,15 @@
 
 Diagramma di Gantt e roadmap in un **unico file HTML** che funziona offline, senza server, account o dipendenze. Autore: Claudio Passari. Lingua del progetto: italiano (interfaccia, commenti, changelog, messaggi di commit).
 
+## Stato del progetto
+
+Fase attuale di sviluppo: **implementazione della vista Roadmap** (progetti di tipo Roadmap, `src/js/29-roadmap.js`; dalla 0.15 la vista è in sola lettura ed è marcata «In sviluppo»).
+
+**Attività prioritarie, da completare prima di nuove funzioni** (nell'ordine; togliere la voce da qui quando è fatta):
+1. Test UI indipendenti dalla data odierna: molti `tests/uiNN.js` usano date fisse mentre il progetto di esempio dipende dalla data corrente, quindi col tempo falliscono senza difetti del programma. Fissare la data del browser in tutti con `p.clock.setFixedTime(...)` prima di `p.goto` (vedi `ui62.js`) o calcolare le date dall'inizio della timeline (vedi `ui58.js`).
+2. Telemetria e README: `APP.stats` (`src/js/35-diagnostics.js`) può inviare pagina e versione a un contatore esterno, mentre il README afferma che nessun dato viene trasmesso a terzi. Allineare il README prima di attivarla, oppure rimuovere la funzione (decisione dell'autore).
+3. Test esclusi: `tests/runall.sh` esegue solo `uiNN.js`; file come `ui41d.js` non girano mai. Includerli se validi, altrimenti eliminarli.
+
 ## Vincoli che non si violano
 
 - Il file distribuito (`dist/valico.html`) resta **unico e autonomo**: nessuna libreria esterna, CDN, font remoto o fase di build che trasformi il codice. Tutto ciò che serve è scritto nei moduli di `src/`.
