@@ -32,7 +32,15 @@ jobs:
       - name: Chromium, poppler, font e openpyxl
         run: |
           npx playwright install --with-deps chromium
-          sudo apt-get install -y poppler-utils fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation fonts-dejavu-core
+          sudo apt-get install -y poppler-utils fonts-inter fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation fonts-dejavu-core
+          # stesso carattere dell'ambiente in cui i test sono stati scritti: le larghezze decidono quali comandi entrano nelle barre
+          mkdir -p ~/.config/fontconfig
+          printf '%s\n' '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig>' \
+            '<alias><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>' \
+            '<alias><family>system-ui</family><prefer><family>Inter</family></prefer></alias>' \
+            '</fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-cache -f >/dev/null
+          fc-match system-ui
           pip install openpyxl
 
       - name: Build aggiornata (dist/ e docs/ coincidono con src/)
