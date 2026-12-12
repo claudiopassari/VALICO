@@ -1,0 +1,66 @@
+/* ===== Smartphone (0.8.10): un pannello alla volta con barra inferiore. Attivo solo con data-mob; il layout per PC non viene toccato ===== */
+#mnav{display:none}
+html[data-mob] #app{grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);width:100vw;max-width:100%;overflow:hidden}
+html[data-mob],html[data-mob] body{overflow-x:hidden;max-width:100vw}
+html[data-mob] #hdr{flex-wrap:wrap;height:auto;padding:6px 10px;gap:6px 8px}
+html[data-mob] #brandName,html[data-mob] #hdr>.sep,html[data-mob] #verPill{display:none}
+html[data-mob] .fileinfo{flex:1 1 0}
+html[data-mob] #fileName{max-width:46vw}
+html[data-mob] .hbtns{order:3;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;gap:6px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+html[data-mob] .hbtns::-webkit-scrollbar{display:none}
+html[data-mob] .hbtns>*{flex:none}
+html[data-mob] .btn .lbl{display:none}
+html[data-mob] .btn{padding:0 11px;min-height:40px}
+html[data-mob] .tbtn{min-width:40px;min-height:40px}
+html[data-mob] #panels{display:block;position:relative;transition:none}
+html[data-mob] .panel{position:absolute!important;inset:0;visibility:hidden;border-right:0}
+html[data-mob][data-tab="items"] #pItems,html[data-mob][data-tab="tl"] #pTimeline,html[data-mob][data-tab="det"] #pDetails{visibility:visible}
+html[data-mob] #tgDetails,html[data-mob] #tgItems,html[data-mob] #itemsResizer,html[data-mob] .shortcuts,html[data-mob] #status,html[data-mob] #izoom{display:none}
+html[data-mob] #mnav{display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#mnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:56px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mnav button.on{color:var(--accent);font-weight:650}
+#mnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-height:520px){
+html[data-mob] #hdr{flex-wrap:nowrap;padding:4px 8px}
+html[data-mob] .hbtns{order:0;flex:1 1 0;min-width:0}
+html[data-mob] .fileinfo{flex:0 1 26vw}
+html[data-mob] #mnav button{height:40px;flex-direction:row;gap:6px}
+html[data-mob] .phead{min-height:0}
+html[data-mob] .btn,html[data-mob] .tbtn{min-height:34px}
+}
+html[data-mob] .pop{left:8px!important;right:8px!important;top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;min-width:0!important;max-height:68dvh;overflow:auto}
+html[data-mob] .cols{height:calc(38px*var(--k))}
+html[data-mob] #toast{bottom:calc(72px + env(safe-area-inset-bottom));max-width:92vw}
+html[data-mob] input,html[data-mob] select,html[data-mob] textarea{font-size:16px}
+html[data-mob] #tlBody,html[data-mob] #tlHead{-webkit-touch-callout:none}
+#tlBody{touch-action:pan-x pan-y}
+.saopt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.saopt input{margin-top:3px}.saopt span{display:flex;flex-direction:column;gap:2px}.saopt small{color:var(--muted);font-size:12px;line-height:1.4}
+.saopt:has(input:checked){border-color:var(--accent);background:var(--accent2)}
+.tgo{position:absolute;top:0;bottom:0;pointer-events:none;z-index:6;background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 0 0 2px var(--accent);animation:tgofade 3.6s ease-out forwards}
+@keyframes tgofade{0%,60%{opacity:1}100%{opacity:0}}
+.gotop{min-width:250px}.gtf{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-size:12.5px}.gtf .inp{min-height:32px}
+@media (prefers-reduced-motion:reduce){.tgo{animation:none}}
+/* guida scenari e diagnostica (0.8.13) */
+.gsc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--panel2,transparent)}
+.gsc h4{margin:0 0 4px;font-size:14px}.gsc p{margin:0 0 6px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.gsc ol{margin:4px 0 6px 18px;padding:0;font-size:12.5px;line-height:1.45}.gsc .gset{font-size:12px;color:var(--muted);background:var(--accent2);border-radius:8px;padding:6px 9px;margin:6px 0;line-height:1.5}
+.gsc .gb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gtips{margin:8px 0 0 18px;padding:0;font-size:12.5px;line-height:1.5}.gtips li{margin:3px 0}
+.dgbox{width:100%;box-sizing:border-box;min-height:150px;font:12px/1.45 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:8px;resize:vertical}
+#msheet,#mwarn{display:none}
+html[data-mob] #app{grid-template-rows:auto minmax(0,1fr) auto auto}
+html[data-mob] #mwarn:not(:empty){display:block;background:color-mix(in srgb,var(--warn,#d98a00) 18%,var(--panel));color:var(--text);border-top:1px solid var(--line);font-size:12px;line-height:1.3;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-mob] #msheet.on{display:block;position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:45;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px}
+#msheet .mst{display:flex;align-items:center;gap:8px}#msheet .mst b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#msheet .msm{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.4}#msheet .msn{margin-top:4px;font-size:12.5px;max-height:3.9em;overflow:hidden}
+#msheet .msb{display:flex;gap:8px;margin-top:8px}#msheet .msb .btn{min-height:36px}#msheet .msx{flex:none;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;padding:2px 8px}
+#mnav .mmode{flex:0 0 78px;border-left:1px solid var(--line)}
+html[data-mob][data-consult] #itemCmds,html[data-mob][data-consult] #pItems>.phead{display:none}
+html[data-mob] #mwarn:not(:empty)~#msheet.on{bottom:calc(92px + env(safe-area-inset-bottom))}
+html[data-mob][data-consult] #pDetails input,html[data-mob][data-consult] #pDetails select,html[data-mob][data-consult] #pDetails textarea{pointer-events:none;opacity:.8}
+@media (max-height:520px){
+html[data-mob] #msheet.on{bottom:calc(46px + env(safe-area-inset-bottom))}
+html[data-mob] #mwarn:not(:empty)~#msheet.on{bottom:calc(72px + env(safe-area-inset-bottom))}
+html[data-mob] #mnav .mmode{flex-basis:96px}
+}

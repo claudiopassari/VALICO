@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!-- Valico - Autore: Claudio Passari - Copyright (c) 2026 Claudio Passari. -->
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Valico</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c9aff'/%3E%3Cpolygon points='4,21 11.5,8.5 16,15.5 21,6.5 28,21' fill='%23fff'/%3E%3Crect x='6' y='23.5' width='13' height='2.6' rx='1.3' fill='%23fff' opacity='.9'/%3E%3Crect x='12' y='27.2' width='14' height='2.6' rx='1.3' fill='%23fff' opacity='.6'/%3E%3C/svg%3E">
+<meta name="author" content="Claudio Passari">
+<style>
+/*@css*/
+</style>
+</head>
+<body>
+<noscript>Questa applicazione richiede JavaScript.</noscript>
+<div id="app">
+  <header id="hdr">
+    <div class="brand" data-tip="Valico: ostacolo e traguardo"><span id="brandIcon"></span><span id="brandName"></span></div>
+    <span class="sep"></span>
+    <div class="fileinfo">
+      <button class="ptitle" id="projTitle" type="button" data-tip="Nome del progetto: clic per modificarlo"><span id="fileName"></span></button><span class="dirty" id="dirty" data-tip="Nessuna modifica"></span><button class="asv" id="autoBtn" type="button" aria-pressed="false" aria-label="Salvataggio automatico"></button>
+      <button class="pill" id="verPill" data-tip="Dettagli della revisione e registro delle revisioni"></button>
+    </div>
+    <div class="hbtns" id="hbtns"></div>
+  </header>
+  <main id="panels">
+    <section class="panel" id="pDetails">
+      <div class="phead"><h2>Dettagli e modifica</h2><button class="tbtn" id="tgDetails"></button></div>
+      <span class="vt">Dettagli e modifica</span>
+      <div class="pbody" id="detailsBody"></div>
+      <div class="shortcuts" id="scDet">Invio o uscita dal campo: applica la modifica · Ctrl+Z: annulla · le regole dei lucchetti sono quelle dell'elenco</div>
+    </section>
+    <section class="panel" id="pItems" style="position:relative">
+      <div class="phead"><h2>Item</h2><span class="vsep"></span><div class="icmds" id="itemCmds"></div><span class="sp"></span><label class="izoom" id="izoom" data-tip="Zoom del pannello Item (80–140%). Doppio clic: 100%. Ctrl + rotella sul pannello."><button type="button" class="izb" id="itemZoomM" aria-label="Riduci lo zoom del pannello Item" data-tip="Riduci (−5%)">−</button><output id="itemZoomV" data-tip="Clic: 100%">100%</output><button type="button" class="izb" id="itemZoomP" aria-label="Aumenta lo zoom del pannello Item" data-tip="Aumenta (+5%)">+</button></label><button class="tbtn" id="tgItems"></button></div>
+      <div class="iwrap" id="itemsWrap">
+        <div class="cols" id="itemsCols"></div>
+        <div id="itemsBody"></div>
+      </div>
+      <div class="shortcuts" id="scItems">Invio o F2: modifica · Ctrl+Maiusc+Invio: inserisce sopra · Ctrl+Invio: sotto · Alt+Invio: in fondo · Ctrl+↑ ↓: sposta · Ctrl+← →: livello · Canc: elimina · Ctrl+Z / Ctrl+Y: annulla e ripristina · Ctrl+S: salva</div>
+      <span class="vt" id="vtItems">Item</span>
+      <div class="resizer" id="itemsResizer" data-tip="Trascina per cambiare la larghezza dell'elenco. Doppio clic: larghezza automatica."></div>
+    </section>
+    <section class="panel" id="pTimeline">
+      <div class="phead"><h2>Timeline</h2><span class="vsep"></span><div class="icmds" id="tlCmds"></div><span class="sp"></span></div>
+      <div class="tlhead" id="tlHead"></div>
+      <div class="body" id="tlBody"></div>
+      <div class="rmview" id="rmView" aria-label="Roadmap"></div>
+      <div class="zoombar" data-tip="Trascina il corpo per scorrere; trascina una maniglia per lo zoom (con Ctrl in modo simmetrico); doppio clic: tutta la timeline nella vista, di nuovo: vista precedente"><div class="zbtrack" id="zbTrack"><div class="zbthumb" id="zbThumb"><i class="zh zl"></i><i class="zh zr"></i></div></div></div>
+      <div class="shortcuts" id="scTl">Trascina la barra: sposta (con più barre selezionate le sposta tutte; Alt+Maiusc+←/→: un giorno lavorativo) · bordi: ridimensiona (con Ctrl in modo simmetrico) · Ctrl+trascina in verticale: riordina · tieni premuto Maiusc: punti di collegamento · doppio clic: etichetta · tasto destro: menu · rotella: scorre in verticale · Alt+rotella: in orizzontale · Ctrl+rotella: zoom · Esc: annulla il gesto</div>
+    </section>
+  </main>
+  <div id="mwarn" role="status"></div>
+  <div id="msheet" role="dialog" aria-label="Riepilogo dell'item selezionato"></div>
+  <nav id="mnav" aria-label="Sezioni"></nav>
+  <footer id="status"></footer>
+</div>
+
+<dialog id="dlgSc" class="dlgx dlgsc"><div class="dlg-h">Scorciatoie da tastiera</div><div class="dlg-b" id="scBody"></div><div class="dlg-f" id="scFoot"></div></dialog>
+<dialog id="dlgRep" class="dlgx dlgrep"><div class="dlg-h">Report ore e maestranze</div><div class="dlg-b" id="repBody"></div><div class="dlg-f" id="repFoot"></div></dialog>
+<dialog id="dlgExp" class="dlgx dlgexp"><div class="dlg-h">Esporta</div><div class="dlg-b" id="expBody"></div><div class="dlg-f" id="expFoot"></div></dialog>
+
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<input type="file" id="xlsxInput" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+
+<dialog id="dlgVer"><form id="frmVer" method="dialog">
+  <div class="dlg-h">Aggiorna revisione</div>
+  <div class="dlg-b">
+    <p id="vFirst" style="margin:0 0 12px;display:none">Prima emissione del progetto: <b>Rev. 1.0</b>.</p>
+    <div id="vOpts">
+    <label class="opt"><input type="radio" name="kind" value="major"><span>Incremento maggiore</span><em id="vMajor"></em></label>
+    <label class="opt"><input type="radio" name="kind" value="minor" checked><span>Incremento minore</span><em id="vMinor"></em></label>
+    </div>
+    <label class="fld"><span>Autore (facoltativo)</span><input type="text" id="vAuthor" maxlength="80" autocomplete="off"></label>
+    <label class="fld"><span>Società o ente (facoltativo)</span><input type="text" id="vCompany" maxlength="80" autocomplete="off" placeholder="Sigla (es. ES) o denominazione completa"></label>
+    <label class="fld"><span>Nota (facoltativa, fino a 10 righe)</span><textarea id="vNote" rows="5" maxlength="1500"></textarea></label>
+  </div>
+  <div class="dlg-f"><button type="button" class="btn" id="vCancel">Annulla</button><button type="submit" class="btn primary">Emetti la revisione</button></div>
+</form></dialog>
+
+<dialog id="dlgAct" style="width:min(720px,94vw)">
+  <div class="dlg-h">Registro delle attività</div>
+  <div class="dlg-b"><div id="actBody"></div><div class="note" style="margin-top:8px;color:var(--muted)">Ultime 200 attività di questa sessione, dalla più recente (pari alla cronologia di annullamento). Non è salvato nel file di progetto.</div></div>
+  <div class="dlg-f"><button type="button" class="btn primary" id="actClose">Chiudi</button></div>
+</dialog>
+
+<dialog id="dlgLog">
+  <div class="dlg-h">Registro delle revisioni</div>
+  <div class="dlg-b"><div class="logwrap" id="logBody"></div></div>
+  <div class="dlg-f"><div class="swrow" style="margin-right:auto;gap:10px"><span style="color:var(--muted)">Modifica del registro</span><button class="switch" id="logEdit" role="switch" aria-checked="false"></button></div><button type="button" class="btn primary" id="logClose">Chiudi</button></div>
+</dialog>
+
+<dialog id="dlgWelcome" aria-labelledby="wlTitle">
+  <div class="dlg-b"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="wlar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs></svg>
+    <div class="abhero"><span class="ablogo" id="wlLogo"></span><div class="abhead"><span class="abname" id="wlTitle">Benvenuto in Valico</span><span class="abpill" id="wlPill"></span></div>
+    <div class="abtag">Pianificazione con diagramma di Gantt, in un solo file, per lavorare sui tuoi progetti senza dipendere da nessuno.</div></div>
+    <div class="wl-strip"><span>Nessun account</span><span>Nessuna registrazione</span><span>Nessuna raccolta di dati</span><span>Funziona sul tuo computer</span><span>Un solo file, senza installazione</span></div>
+    <div id="wlRows"></div>
+    <details class="abd" id="wlName">
+      <summary>Il nome e l&rsquo;icona</summary>
+      <p class="abp">Il valico è il punto in cui un percorso supera una catena montuosa: è l&rsquo;ostacolo e, insieme, il traguardo. Un progetto si affronta allo stesso modo: si supera programmando, un passo alla volta, e si supera in squadra.</p>
+      <p class="abp">L&rsquo;icona riprende questa immagine: la montagna con il passo nel mezzo e, sotto, due barre sfalsate di un diagramma di Gantt.</p>
+    </details>
+    <div class="wl-dev">Autore: <b>Claudio Passari</b> &middot; Copyright &copy; 2026 &middot; <button type="button" class="wl-link" id="wlPriv">Riservatezza e diritti</button></div>
+  </div>
+  <div class="dlg-f wl-f">
+    <label class="wl-chk"><input type="checkbox" id="wlNever"> Non mostrare più all&rsquo;avvio</label>
+    <button type="button" class="btn" id="wlExample">Apri il progetto di esempio</button>
+    <button type="button" class="btn primary" id="wlStart">Inizia</button>
+  </div>
+</dialog>
+
+<dialog id="dlgStart" aria-labelledby="stTitle">
+  <div class="dlg-b">
+    <div class="abhero"><span class="ablogo" id="stLogo"></span><div class="abhead"><span class="abname" id="stTitle">Valico</span><span class="abpill" id="stPill"></span></div>
+    <div class="abtag">Che cosa vuoi fare?</div></div>
+    <div class="stlist" id="stList"></div>
+    <div class="wl-strip"><span>Nessun account</span><span>Nessuna raccolta di dati</span><span>Funziona sul tuo computer</span><span>Un solo file, senza installazione</span></div>
+  </div>
+  <div class="dlg-f wl-f">
+    <label class="wl-chk"><input type="checkbox" id="stNever"> Non mostrare più all&rsquo;avvio</label>
+    <button type="button" class="btn" id="stClose">Chiudi</button>
+  </div>
+</dialog>
+
+<dialog id="dlgNew" aria-labelledby="nwTitle">
+  <div class="dlg-h" id="nwTitle">Nuovo progetto</div>
+  <div class="dlg-b">
+    <p class="abp" id="nwInfo"></p>
+    <div class="kcards" id="nwCards" role="radiogroup" aria-label="Tipo di progetto"></div>
+    <div class="note" id="nwSoon" style="display:none"><b>Roadmap è in fase di sviluppo e per ora non funziona in modo completo.</b> La timeline è in sola lettura: si modifica dalla tabella, non dal grafico. Il tipo viene già salvato nel file e il passaggio a Cronoprogramma ripristina il Gantt.</div>
+  </div>
+  <div class="dlg-f"><button type="button" class="btn" id="nwCancel">Annulla</button><button type="button" class="btn primary" id="nwGo">Crea progetto</button></div>
+</dialog>
+
+<dialog id="dlgXlPrev" aria-labelledby="xlpTitle">
+  <div class="dlg-h" id="xlpTitle">Importa da Excel</div>
+  <div class="dlg-b" id="xlpBody"></div>
+  <div class="dlg-f"><button type="button" class="btn" id="xlpNo">Annulla</button><button type="button" class="btn primary" id="xlpGo">Importa come nuovo progetto</button></div>
+</dialog>
+
+<dialog id="dlgAi" aria-labelledby="aiTitle" class="dlgai">
+  <div class="dlg-h" id="aiTitle">Assistente AI</div>
+  <div class="dlg-b" id="aiBody"></div>
+  <div class="dlg-f" id="aiFoot"></div>
+</dialog>
+
+<dialog id="dlgSaveAs" aria-labelledby="saTitle">
+  <div class="dlg-h" id="saTitle">Salva con nome</div>
+  <div class="dlg-b">
+    <p class="abp" id="saInfo"></p>
+    <label class="saopt"><input type="radio" name="saMode" value="copy" checked><span><b>Copia dello stesso progetto</b><small>Mantiene identità, revisione e registro delle revisioni. Adatta per archiviare uno stato del progetto o per spostare il file.</small></span></label>
+    <label class="saopt"><input type="radio" name="saMode" value="derive"><span><b>Nuovo progetto derivato da questo</b><small>Parte come bozza: nuovo identificativo, nessuna revisione emessa e registro azzerato. Il file attuale non viene modificato.</small></span></label>
+    <div id="saDer" hidden>
+      <label class="gtf"><span>Titolo del nuovo progetto</span><input type="text" class="inp" id="saTitleIn" maxlength="120"></label>
+      <label class="wl-chk" style="margin-top:8px"><input type="checkbox" id="saReset" checked> Azzera avanzamento e baseline (le date e la struttura restano)</label>
+    </div>
+  </div>
+  <div class="dlg-f"><button type="button" class="btn" id="saCancel">Annulla</button><button type="button" class="btn primary" id="saGo">Continua</button></div>
+</dialog>
+
+<dialog id="dlgAbout">
+  <div class="dlg-h">Informazioni</div>
+  <div class="dlg-b">
+    <div class="abhero"><span class="ablogo" id="abLogo"></span><div class="abhead"><span class="abname">Valico</span><span class="abpill" id="abPill"></span></div>
+    <div class="abtag">Programma di pianificazione con progetti in file separati, utilizzabile senza connessione.</div></div>
+    <dl class="abkv">
+      <dt>Autore</dt><dd><b id="abAuth"></b></dd>
+      <dt>Versione</dt><dd><b id="abVer"></b></dd>
+      <dt data-tip="Numero che identifica la struttura interna dei file di progetto (.json). Serve alla compatibilità: Valico apre i file con schema uguale o precedente, convertendoli, e rifiuta quelli con schema più recente, creati da una versione successiva del programma.">Formato dei file</dt><dd>schema <b id="abSch"></b> <span style="color:var(--muted)">(struttura dei file di progetto)</span></dd>
+    </dl>
+    <details class="abd">
+      <summary>Il nome e l&rsquo;icona</summary>
+      <p class="abp">Il valico è il punto in cui un percorso supera una catena montuosa: è l&rsquo;ostacolo e, insieme, il traguardo. Un progetto si affronta allo stesso modo. Si supera programmando, un passo alla volta, e si supera in squadra.</p>
+      <p class="abp">L&rsquo;icona riprende questa immagine: la montagna con il passo nel mezzo e, sotto, due barre sfalsate di un diagramma di Gantt.</p>
+    </details>
+    <details class="abd" id="abPriv">
+      <summary>Riservatezza e diritti</summary>
+      <ol class="abpl">
+        <li id="abLocal"><b>Funzionamento locale.</b> Valico non richiede account né registrazione, non si collega ad alcun server, non usa cookie e non raccoglie dati di utilizzo, statistiche o telemetria. Tutto avviene sul computer dell&rsquo;utente. È verificabile: negli strumenti per sviluppatori del browser, scheda Rete, non compare alcuna richiesta.</li>
+        <li><b>Dati dei progetti.</b> Sono scritti solo nei file che l&rsquo;utente sceglie di salvare. L&rsquo;autore non vi ha accesso.</li>
+        <li><b>Dati nel browser.</b> Le preferenze (tema, carattere, nome dell&rsquo;autore delle revisioni, impostazioni di esportazione) sono conservate nella memoria locale del browser e si eliminano cancellando i dati del sito. Il nome dell&rsquo;autore entra in un file solo con l&rsquo;emissione di una revisione.</li>
+        <li><b>Dati personali nei progetti.</b> Nomi di assegnatari e ogni altra informazione inserita restano sotto la responsabilità di chi li inserisce e li condivide. Valico non tratta dati per conto di terzi.</li>
+        <li><b>Distribuzione.</b> Se il programma è aperto o scaricato da un sito (per esempio GitHub), il gestore del sito può registrare l&rsquo;accesso secondo la propria informativa; una volta caricato, Valico non invia nulla.</li>
+        <li><b>Diritto d&rsquo;uso.</b> L&rsquo;uso è concesso gratuitamente, a titolo personale e professionale, anche in ambito aziendale, in modo non esclusivo e non trasferibile, fino a diversa comunicazione dell&rsquo;autore. Senza autorizzazione scritta non sono consentiti la modifica, la ridistribuzione e la rivendita del programma.</li>
+        <li><b>Diritti riservati.</b> Copyright &copy; 2026 Claudio Passari. Tutti i diritti sul programma, sul nome e sull&rsquo;icona sono riservati. I progetti creati con Valico appartengono a chi li crea.</li>
+        <li><b>Esclusione di garanzia.</b> Il programma è fornito &laquo;così com&rsquo;è&raquo;, senza garanzie. L&rsquo;utente verifica i risultati (date, percorso critico, report) e salva regolarmente.</li>
+        <li id="abMailLi"><b>Contatti.</b> <span id="abMail"></span></li>
+      </ol>
+    </details>
+    <details class="abd" id="abDiag">
+      <summary>Diagnostica</summary>
+      <p class="abp">Se qualcosa non funziona, copia questo riepilogo e invialo all&rsquo;autore. Contiene solo versione, ambiente (browser e schermo), numero di righe del progetto, tipo delle ultime azioni ed errori tecnici. <b>Non contiene nomi di item, assegnatari, note né altri contenuti del progetto</b>, e non viene inviato a nessuno: viene solo copiato negli appunti.</p>
+      <textarea class="dgbox" id="dgText" readonly aria-label="Riepilogo diagnostico"></textarea>
+      <div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="btn" id="dgCopy">Copia diagnostica</button><button type="button" class="btn" id="dgClear">Azzera gli errori</button></div>
+    </details>
+    <details class="abd" id="abNews">
+      <summary>Novità delle versioni</summary>
+      <ul id="abNotes"></ul>
+    </details>
+    <div class="abcopy">Copyright &copy; 2026 Claudio Passari.</div>
+  </div>
+  <div class="dlg-f"><button type="button" class="btn primary" id="abClose">Chiudi</button></div>
+</dialog>
+
+
+<div id="tip"></div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+
+/*@js*/
+})();
+</script>
+</body>
+</html>
