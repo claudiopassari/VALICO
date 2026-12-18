@@ -1,5 +1,5 @@
 /* ===================== Configurazione ===================== */
-var APP = { name:'Valico', version:'0.17.2', date:'2026-12-08', contact:'', stats:{ on:false, site:'' }, schema:2, author:'Claudio Passari',
+var APP = { name:'Valico', version:'0.17.2', date:'2026-12-08', contact:'passari.lab@gmail.com', stats:{ on:false, site:'' }, schema:2, author:'Claudio Passari',
   notes:[
     "0.17.2: conteggio anonimo delle aperture, disattivato per impostazione e attivabile dall\'autore con un solo interruttore; quando è attivo invia soltanto pagina e numero di versione, senza cookie, senza archivio nel browser e senza dati dei progetti, mai da file locale né con «Do Not Track»; la finestra Informazioni lo dichiara solo in quel caso.",
     "0.17.1: scrittura del nome di una riga appena disegnata o inserita: Invio conferma il testo e passa alla riga sotto, se esiste; sull\'ultima riga resta lì, pronto per disegnare ancora sulla timeline. Una nuova riga si crea solo con Ctrl+Invio o Alt+Invio (Ctrl+Invio su una riga vuota la elimina). Maiusc+Invio conferma e resta.",

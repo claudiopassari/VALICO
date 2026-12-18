@@ -42,7 +42,8 @@ await p.locator('#wlPriv').click();await W(400);
 ok(await p.evaluate(()=>document.getElementById('dlgAbout').open&&document.getElementById('abPriv').open),'Informazioni aperto con la sezione Riservatezza');
 const pv=await p.locator('#abPriv').textContent();
 ['Funzionamento locale','Dati dei progetti','Dati nel browser','Dati personali nei progetti','Distribuzione','Diritto d’uso','Diritti riservati','Esclusione di garanzia','Copyright © 2026 Claudio Passari','non compare alcuna richiesta'].forEach(t=>ok(pv.includes(t),'testo: '+t));
-ok(!(await p.locator('#abMailLi').isVisible()),'contatti nascosti finché non impostati');
+const contactLink=p.locator('#abMail a');
+ok(await contactLink.isVisible() && await contactLink.textContent()==='passari.lab@gmail.com' && await contactLink.getAttribute('href')==='mailto:passari.lab@gmail.com','contatto email visibile e corretto');
 await p.locator('#abClose').click();await W(200);
 ok(await dlg.evaluate(d=>d.open),'si torna al benvenuto');
 // Informazioni normale: sezione chiusa
